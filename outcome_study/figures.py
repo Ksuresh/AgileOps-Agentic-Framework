@@ -47,6 +47,8 @@ SHOW = [
     ("D-SRE", "SRE expert (rules)", "Single domain"),
     ("L-Sec", "Security expert (LLM)", "Single domain"),
     ("L-SRE", "SRE expert (LLM)", "Single domain"),
+    ("L-DevOps", "DevOps expert (LLM)", "Single domain"),
+    ("L-FinOps", "FinOps expert (LLM)", "Single domain"),
 ]
 FAMILY_STYLE = {  # validated categorical slots 1-4 (reference palette) + distinct markers for grayscale print
     "AAF": ("#2a78d6", "D"), "LLM decides": ("#eb6834", "o"), "Fixed policy": ("#1baf7a", "s"), "Single domain": ("#6250d6", "^")}
