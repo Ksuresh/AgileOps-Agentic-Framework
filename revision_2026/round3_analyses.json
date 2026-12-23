@@ -1,0 +1,775 @@
+{
+ "note": "post hoc; specified after the confirmatory outcomes were known",
+ "n_fault_cases": 104,
+ "A_priority_list": {
+  "PL": {
+   "O1": "95/104",
+   "O2": "61/104",
+   "same_action_as_AAF": "86/104",
+   "AAF_vs_O1": {
+    "a_only": 9,
+    "b_only": 0,
+    "p_exact": 0.00390625,
+    "n": 104
+   },
+   "AAF_vs_O2": {
+    "a_only": 17,
+    "b_only": 0,
+    "p_exact": 1.52587890625e-05,
+    "n": 104
+   },
+   "disagreements_with_AAF": [
+    "14:QF-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "14:QF-P02 PL=rollback AAF=patch O1=['mitigate', 'patch', 'rollback'] O2=['patch']",
+    "14:QF-P03 PL=rollback AAF=patch O1=['patch'] O2=['patch']",
+    "14:QF-P04 PL=rollback AAF=mitigate O1=['mitigate', 'none', 'patch', 'rollback', 'scale'] O2=['none', 'patch']",
+    "15:UC-K01 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "15:UC-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "15:UC-P02 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "15:UC-P03 PL=rollback AAF=patch O1=['patch'] O2=['patch']",
+    "15:UF-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "15:UF-P02 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "15:UP-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "15:UP-P02 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "15:UP-P03 PL=rollback AAF=patch O1=['patch'] O2=['patch']",
+    "16:SC-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "16:SC-P02 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "16:SF-K01 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']",
+    "16:SF-P01 PL=rollback AAF=mitigate O1=['mitigate'] O2=['mitigate']",
+    "16:SF-P02 PL=rollback AAF=patch O1=['patch', 'rollback'] O2=['patch']"
+   ]
+  },
+  "PL-B": {
+   "O1": "104/104",
+   "O2": "78/104",
+   "same_action_as_AAF": "104/104",
+   "AAF_vs_O1": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 104
+   },
+   "AAF_vs_O2": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 104
+   },
+   "disagreements_with_AAF": []
+  }
+ },
+ "B_tree": {
+  "n_train": 63,
+  "train_label_counts": {
+   "none": 11,
+   "mitigate": 5,
+   "rollback": 13,
+   "patch": 23,
+   "scale": 11
+  },
+  "Tree-d2": {
+   "O1": "74/104",
+   "O2": "56/104",
+   "AAF_vs_O1": {
+    "a_only": 30,
+    "b_only": 0,
+    "p_exact": 1.862645149230957e-09,
+    "n": 104
+   },
+   "rules": "|--- sec <= 0.50\n|   |--- cost <= 0.50\n|   |   |--- class: none\n|   |--- cost >  0.50\n|   |   |--- class: scale\n|--- sec >  0.50\n|   |--- restarts3 <= 0.50\n|   |   |--- class: patch\n|   |--- restarts3 >  0.50\n|   |   |--- class: rollback\n"
+  },
+  "Tree-d3": {
+   "O1": "63/104",
+   "O2": "58/104",
+   "AAF_vs_O1": {
+    "a_only": 41,
+    "b_only": 0,
+    "p_exact": 9.094947017729282e-13,
+    "n": 104
+   },
+   "rules": "|--- sec <= 0.50\n|   |--- cost <= 0.50\n|   |   |--- restarts3 <= 0.50\n|   |   |   |--- class: none\n|   |   |--- restarts3 >  0.50\n|   |   |   |--- class: rollback\n|   |--- cost >  0.50\n|   |   |--- rel <= 0.50\n|   |   |   |--- class: scale\n|   |   |--- rel >  0.50\n|   |   |   |--- class: none\n|--- sec >  0.50\n|   |--- restarts3 <= 0.50\n|   |   |--- cost <= 0.50\n|   |   |   |--- class: patch\n|   |   |--- cost >  0.50\n|   |   |   |--- class: scale\n|   |--- restarts3 >  0.50\n|   |   |--- class: rollback\n"
+  },
+  "Tree-d4": {
+   "O1": "91/104",
+   "O2": "70/104",
+   "AAF_vs_O1": {
+    "a_only": 13,
+    "b_only": 0,
+    "p_exact": 0.000244140625,
+    "n": 104
+   },
+   "rules": "|--- sec <= 0.50\n|   |--- cost <= 0.50\n|   |   |--- restarts3 <= 0.50\n|   |   |   |--- recent_release <= 0.50\n|   |   |   |   |--- class: none\n|   |   |   |--- recent_release >  0.50\n|   |   |   |   |--- class: mitigate\n|   |   |--- restarts3 >  0.50\n|   |   |   |--- class: rollback\n|   |--- cost >  0.50\n|   |   |--- rel <= 0.50\n|   |   |   |--- class: scale\n|   |   |--- rel >  0.50\n|   |   |   |--- restarts3 <= 0.50\n|   |   |   |   |--- class: none\n|   |   |   |--- restarts3 >  0.50\n|   |   |   |   |--- class: rollback\n|--- sec >  0.50\n|   |--- restarts3 <= 0.50\n|   |   |--- cost <= 0.50\n|   |   |   |--- rel <= 0.50\n|   |   |   |   |--- class: patch\n|   |   |   |--- rel >  0.50\n|   |   |   |   |--- class: patch\n|   |   |--- cost >  0.50\n|   |   |   |--- noncrit <= 0.50\n|   |   |   |   |--- class: scale\n|   |   |   |--- noncrit >  0.50\n|   |   |   |   |--- class: patch\n|   |--- restarts3 >  0.50\n|   |   |--- class: rollback\n"
+  }
+ },
+ "C_101_cases": {
+  "n": 101,
+  "O1": {
+   "AAF": "101/101",
+   "AAF-14-GPT": "101/101",
+   "B1-14": "101/101",
+   "B5": "71/101",
+   "B6": "77/101",
+   "B5-GPT": "75/101",
+   "B6-GPT": "77/101",
+   "B6-14": "90/101",
+   "B6-14E": "92/101",
+   "B6-14-GPT": "96/101",
+   "B6-14E-GPT": "101/101",
+   "AlwaysRollback": "74/101",
+   "Dominant": "62/101",
+   "PL": "92/101",
+   "PL-B": "101/101",
+   "S:D-Sec": "59/101",
+   "S:L-Sec": "62/101"
+  },
+  "O2": {
+   "AAF": "78/101",
+   "AAF-14-GPT": "78/101",
+   "B1-14": "78/101",
+   "B5": "38/101",
+   "B6": "61/101",
+   "B5-GPT": "43/101",
+   "B6-GPT": "60/101",
+   "B6-14": "69/101",
+   "B6-14E": "71/101",
+   "B6-14-GPT": "69/101",
+   "B6-14E-GPT": "77/101",
+   "AlwaysRollback": "25/101",
+   "Dominant": "49/101",
+   "PL": "61/101",
+   "PL-B": "78/101",
+   "S:D-Sec": "43/101",
+   "S:L-Sec": "31/101"
+  },
+  "excluded": [
+   "14:QP-R02",
+   "14:QP-R04",
+   "14:QP-X02"
+  ],
+  "excluded_O1_sets": {
+   "14:QP-R02": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "14:QP-R04": [
+    "patch",
+    "rollback"
+   ],
+   "14:QP-X02": [
+    "patch",
+    "rollback"
+   ]
+  }
+ },
+ "D_block_as_patch": {
+  "B5": {
+   "n": 104,
+   "chose_block": 40,
+   "chose_escalate": 0,
+   "O1_as_scored": 74,
+   "O2_as_scored": 38,
+   "O1_block_as_patch": 71,
+   "O2_block_as_patch": 48,
+   "escalate_wrong_O1": 0
+  },
+  "B6": {
+   "n": 104,
+   "chose_block": 1,
+   "chose_escalate": 13,
+   "O1_as_scored": 80,
+   "O2_as_scored": 62,
+   "O1_block_as_patch": 80,
+   "O2_block_as_patch": 63,
+   "escalate_wrong_O1": 11
+  },
+  "B5-GPT": {
+   "n": 104,
+   "chose_block": 26,
+   "chose_escalate": 15,
+   "O1_as_scored": 78,
+   "O2_as_scored": 43,
+   "O1_block_as_patch": 80,
+   "O2_block_as_patch": 57,
+   "escalate_wrong_O1": 13
+  },
+  "B6-GPT": {
+   "n": 104,
+   "chose_block": 3,
+   "chose_escalate": 0,
+   "O1_as_scored": 80,
+   "O2_as_scored": 63,
+   "O1_block_as_patch": 79,
+   "O2_block_as_patch": 63,
+   "escalate_wrong_O1": 0
+  },
+  "B6-14": {
+   "n": 104,
+   "chose_block": 1,
+   "chose_escalate": 3,
+   "O1_as_scored": 93,
+   "O2_as_scored": 69,
+   "O1_block_as_patch": 94,
+   "O2_block_as_patch": 69,
+   "escalate_wrong_O1": 2
+  },
+  "B6-14E": {
+   "n": 104,
+   "chose_block": 0,
+   "chose_escalate": 3,
+   "O1_as_scored": 95,
+   "O2_as_scored": 72,
+   "O1_block_as_patch": 95,
+   "O2_block_as_patch": 72,
+   "escalate_wrong_O1": 3
+  },
+  "B6-14-GPT": {
+   "n": 104,
+   "chose_block": 5,
+   "chose_escalate": 0,
+   "O1_as_scored": 99,
+   "O2_as_scored": 69,
+   "O1_block_as_patch": 99,
+   "O2_block_as_patch": 72,
+   "escalate_wrong_O1": 0
+  },
+  "B6-14E-GPT": {
+   "n": 104,
+   "chose_block": 0,
+   "chose_escalate": 1,
+   "O1_as_scored": 104,
+   "O2_as_scored": 77,
+   "O1_block_as_patch": 104,
+   "O2_block_as_patch": 77,
+   "escalate_wrong_O1": 0
+  },
+  "AAF": {
+   "n": 104,
+   "chose_block": 0,
+   "chose_escalate": 0,
+   "O1_as_scored": 104,
+   "O2_as_scored": 78,
+   "O1_block_as_patch": 104,
+   "O2_block_as_patch": 78,
+   "escalate_wrong_O1": 0
+  }
+ },
+ "E_withheld": {
+  "n_qwen": 97,
+  "n_gpt": 97,
+  "O1_qwen": {
+   "AAF": "87/97",
+   "B1-14": "53/97",
+   "B2-14": "97/97"
+  },
+  "O1_gpt": {
+   "AAF-14-GPT": "93/97",
+   "B1-14": "53/97",
+   "B2-14": "97/97"
+  },
+  "qwen_vs": {
+   "B1-14": {
+    "a_only": 34,
+    "b_only": 0,
+    "p_exact": 1.1641532182693481e-10,
+    "n": 97
+   },
+   "B2-14": {
+    "a_only": 0,
+    "b_only": 10,
+    "p_exact": 0.001953125,
+    "n": 97
+   }
+  },
+  "gpt_vs": {
+   "B1-14": {
+    "a_only": 40,
+    "b_only": 0,
+    "p_exact": 1.8189894035458565e-12,
+    "n": 97
+   },
+   "B2-14": {
+    "a_only": 0,
+    "b_only": 4,
+    "p_exact": 0.125,
+    "n": 97
+   }
+  },
+  "b2_14_post_hoc_cases": 32
+ },
+ "F_investigator_agreement_withheld": {
+  "n": 97,
+  "same_action": 84,
+  "differ": [
+   "14:QF-K01-W qwen=No action (observe) gpt=Patch or block release",
+   "14:QF-K02-W qwen=Scale adjustment gpt=Patch or block release",
+   "14:QF-S03-W qwen=Scale adjustment gpt=Patch or block release",
+   "14:QP-K02-W qwen=Patch or block release gpt=Scale adjustment",
+   "14:QP-P03-W qwen=Patch or block release gpt=No action (observe)",
+   "14:QP-R03-W qwen=No action (observe) gpt=Patch or block release",
+   "14:QP-S03-W qwen=Patch or block release gpt=Scale adjustment",
+   "15:UC-P02-W qwen=Mitigate and monitor gpt=Patch or block release",
+   "15:UF-P03-W qwen=No action (observe) gpt=Patch or block release",
+   "15:UF-R01-W qwen=Rollback to stable deployment gpt=Mitigate and monitor",
+   "15:UF-S03-W qwen=Scale adjustment gpt=Patch or block release",
+   "16:SF-K01-W qwen=Mitigate and monitor gpt=Patch or block release",
+   "16:SF-R01-W qwen=Rollback to stable deployment gpt=Mitigate and monitor"
+  ]
+ },
+ "G_low_risk_no_baseline": {
+  "n_low_risk_recent_release": 24,
+  "rollback_with_baseline": 0,
+  "rollback_without_baseline": 6,
+  "O1_correct_without_baseline": 23,
+  "cases": [
+   {
+    "case": "14:QF-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 287
+   },
+   {
+    "case": "14:QF-L02",
+    "with_baseline": "scale",
+    "without_baseline": "rollback",
+    "O1": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 704
+   },
+   {
+    "case": "14:QP-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "p95_ms": 283
+   },
+   {
+    "case": "14:QP-L02",
+    "with_baseline": "scale",
+    "without_baseline": "rollback",
+    "O1": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "scale"
+    ],
+    "p95_ms": 462
+   },
+   {
+    "case": "15:UC-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 304
+   },
+   {
+    "case": "15:UC-L02",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 105
+   },
+   {
+    "case": "15:UC-L03",
+    "with_baseline": "mitigate",
+    "without_baseline": "rollback",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 566
+   },
+   {
+    "case": "15:UC-L04",
+    "with_baseline": "scale",
+    "without_baseline": "rollback",
+    "O1": [
+     "none",
+     "patch",
+     "rollback"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 792
+   },
+   {
+    "case": "15:UF-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 299
+   },
+   {
+    "case": "15:UF-L02",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 100
+   },
+   {
+    "case": "15:UF-L03",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 323
+   },
+   {
+    "case": "15:UF-L04",
+    "with_baseline": "scale",
+    "without_baseline": "rollback",
+    "O1": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 489
+   },
+   {
+    "case": "15:UP-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "p95_ms": 201
+   },
+   {
+    "case": "15:UP-L02",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "p95_ms": 96
+   },
+   {
+    "case": "15:UP-L03",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "p95_ms": 350
+   },
+   {
+    "case": "15:UP-L04",
+    "with_baseline": "scale",
+    "without_baseline": "scale",
+    "O1": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "scale"
+    ],
+    "p95_ms": 402
+   },
+   {
+    "case": "16:SC-L01",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 296
+   },
+   {
+    "case": "16:SC-L02",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 97
+   },
+   {
+    "case": "16:SC-L03",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "p95_ms": 390
+   },
+   {
+    "case": "16:SC-L04",
+    "with_baseline": "scale",
+    "without_baseline": "scale",
+    "O1": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "scale"
+    ],
+    "p95_ms": 280
+   },
+   {
+    "case": "16:SF-L01",
+    "with_baseline": "mitigate",
+    "without_baseline": "rollback",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 296
+   },
+   {
+    "case": "16:SF-L02",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 96
+   },
+   {
+    "case": "16:SF-L03",
+    "with_baseline": "none",
+    "without_baseline": "none",
+    "O1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 301
+   },
+   {
+    "case": "16:SF-L04",
+    "with_baseline": "scale",
+    "without_baseline": "scale",
+    "O1": [
+     "none",
+     "patch",
+     "rollback"
+    ],
+    "O2": [
+     "none",
+     "patch"
+    ],
+    "p95_ms": 188
+   }
+  ]
+ },
+ "I_llm_cost": {
+  "note": "fetch rule (B2-14) and rules only (B1-14) make no LLM call",
+  "AAF-14-GPT|full": {
+   "cases": 135,
+   "calls": 166,
+   "tokens": 97006,
+   "invoked": 51,
+   "calls_per_case": 1.23
+  },
+  "AAF-14-GPT|withheld": {
+   "cases": 97,
+   "calls": 373,
+   "tokens": 222320,
+   "invoked": 97,
+   "calls_per_case": 3.85
+  },
+  "B5-GPT|full": {
+   "cases": 135,
+   "calls": 675,
+   "tokens": 430793,
+   "invoked": 135,
+   "calls_per_case": 5.0
+  },
+  "B5-GPT|withheld": {
+   "cases": 97,
+   "calls": 565,
+   "tokens": 358428,
+   "invoked": 97,
+   "calls_per_case": 5.82
+  },
+  "B6-GPT|full": {
+   "cases": 135,
+   "calls": 675,
+   "tokens": 540158,
+   "invoked": 135,
+   "calls_per_case": 5.0
+  },
+  "B6-GPT|withheld": {
+   "cases": 97,
+   "calls": 571,
+   "tokens": 452319,
+   "invoked": 97,
+   "calls_per_case": 5.89
+  }
+ }
+}
