@@ -1,0 +1,9 @@
+regression, previous clean (both roll back)          v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
+C1 regression onto vulnerable previous               v1.4=Rollback to stable deployment    v1.5=Mitigate and monitor
+C1 regression onto previous with secret              v1.4=Rollback to stable deployment    v1.5=Mitigate and monitor
+C1 not when current equally vulnerable               v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
+restart burst, previous vulnerable (both roll back)  v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
+C2 restarts predate release                          v1.4=Rollback to stable deployment    v1.5=No action (observe)
+restarts new (pre 0)                                 v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
+no new fields = v1.4                                 v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
+baseline missing = v1.4 fallback                     v1.4=Rollback to stable deployment    v1.5=Rollback to stable deployment
