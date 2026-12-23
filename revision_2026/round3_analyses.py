@@ -79,7 +79,9 @@ FEATS = ["recent_release", "restarts3", "rel", "regress", "sec", "cost", "noncri
 
 
 def dev_training():
-    """Full-evidence fault cases of the development Studies 9, 12, 13 with their measured O2 action."""
+    """All full-evidence cases (fault and non-fault) of the development Studies 9, 12, 13. Label: the first listed
+    O2-best action (alphabetical when several tie). Note: no development case has a pre-release baseline, so the
+    'regress' feature is 0 throughout and the trees cannot learn the release-regression test."""
     from outcome_study.analyze_gpt import load
     X, y = [], []
     for st in ("outcome_study", "outcome_study12", "outcome_study13"):
@@ -126,7 +128,8 @@ def main() -> None:
     # B. decision trees fitted on development studies only
     from sklearn.tree import DecisionTreeClassifier, export_text
     X, y = dev_training()
-    out["B_tree"] = {"n_train": len(X), "train_label_counts": dict(Counter(y))}
+    out["B_tree"] = {"n_train": len(X), "train_label_counts": dict(Counter(y)),
+                     "regress_feature_nonzero_in_training": sum(x[FEATS.index("regress")] for x in X)}
     for depth in (2, 3, 4):
         clf = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X, y)
         name = f"Tree-d{depth}"
@@ -170,6 +173,14 @@ def main() -> None:
                          "qwen_vs": CS.compare(W, "AAF", ["B1-14", "B2-14"], adjust=False),
                          "gpt_vs": CS.compare(WG, "AAF-14-GPT", ["B1-14", "B2-14"], adjust=False),
                          "b2_14_post_hoc_cases": sum(1 for r in wh if r.get("b2_14_post_hoc"))}
+    # E2. same comparisons on the pre-specified variants only (Studies 15-16; B2-14 post hoc for Study 14)
+    Wp = [r for r in W if not r.get("b2_14_post_hoc")]
+    WGp = [r for r in WG if not r.get("b2_14_post_hoc")]
+    out["E2_withheld_prespecified_only"] = {
+        "n": len(Wp), "O1_qwen": {d: f"{sum(r['correct'][d] for r in Wp)}/{len(Wp)}" for d in ("AAF", "B1-14", "B2-14")},
+        "O1_gpt": f"{sum(r['correct']['AAF-14-GPT'] for r in WGp)}/{len(WGp)}",
+        "qwen_vs": CS.compare(Wp, "AAF", ["B1-14", "B2-14"], adjust=False),
+        "gpt_vs": CS.compare(WGp, "AAF-14-GPT", ["B1-14", "B2-14"], adjust=False)}
 
     # F. investigator agreement on withheld variants (actions)
     dec_actions = {}
@@ -217,6 +228,25 @@ def main() -> None:
     for a in cost.values():
         a["calls_per_case"] = round(a["calls"] / a["cases"], 2)
     out["I_llm_cost"] = {"note": "fetch rule (B2-14) and rules only (B1-14) make no LLM call", **cost}
+    # I2. pre-specified Qwen3-8B investigator (AAF-14), per run, from the raw decision shards
+    q = {}
+    for st in CS.STUDIES:
+        for f in sorted((ROOT / st / "decisions").glob("llm_shard_*.jsonl")):
+            for line in f.read_text().splitlines():
+                rec = json.loads(line)
+                if rec.get("decider") != "AAF-14":
+                    continue
+                a = q.setdefault("withheld" if rec["case"].endswith("-W") else "full", {"runs": 0, "calls": 0, "tokens": 0, "invoked": 0, "latency_s": 0.0})
+                a["runs"] += 1; a["calls"] += rec.get("n_calls") or 0
+                a["tokens"] += (rec.get("usage") or {}).get("total_tokens") or 0
+                a["invoked"] += int(bool(rec.get("agentic_invoked"))); a["latency_s"] += (rec.get("latency_ms") or 0) / 1000
+    for a in q.values():
+        a["calls_per_run"] = round(a["calls"] / a["runs"], 2); a["tokens_per_run"] = round(a["tokens"] / a["runs"])
+        a["latency_s_per_run"] = round(a["latency_s"] / a["runs"], 1); a["latency_s"] = round(a["latency_s"])
+    out["I2_qwen_investigator_cost"] = q
+    # J. AAF on the low-risk releases (O1)
+    out["J_low_risk_AAF"] = {"n": len(low), "O1_correct": sum(r["correct"]["AAF"] for r in low),
+                             "misses": [f"{r['study'][-2:]}:{r['case']} AAF={r['action']['AAF']} O1={r['O1']}" for r in low if not r["correct"]["AAF"]]}
 
     (ROOT / "revision_2026" / "round3_analyses.json").write_text(json.dumps(out, indent=1, default=str))
     short = {k: v for k, v in out.items() if k not in ("G_low_risk_no_baseline",)}

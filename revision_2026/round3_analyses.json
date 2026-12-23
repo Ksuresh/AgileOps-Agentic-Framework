@@ -67,6 +67,7 @@
    "patch": 23,
    "scale": 11
   },
+  "regress_feature_nonzero_in_training": 0,
   "Tree-d2": {
    "O1": "74/104",
    "O2": "56/104",
@@ -298,6 +299,43 @@
    }
   },
   "b2_14_post_hoc_cases": 32
+ },
+ "E2_withheld_prespecified_only": {
+  "n": 65,
+  "O1_qwen": {
+   "AAF": "60/65",
+   "B1-14": "35/65",
+   "B2-14": "65/65"
+  },
+  "O1_gpt": "64/65",
+  "qwen_vs": {
+   "B1-14": {
+    "a_only": 25,
+    "b_only": 0,
+    "p_exact": 5.960464477539063e-08,
+    "n": 65
+   },
+   "B2-14": {
+    "a_only": 0,
+    "b_only": 5,
+    "p_exact": 0.0625,
+    "n": 65
+   }
+  },
+  "gpt_vs": {
+   "B1-14": {
+    "a_only": 29,
+    "b_only": 0,
+    "p_exact": 3.725290298461914e-09,
+    "n": 65
+   },
+   "B2-14": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 65
+   }
+  }
  },
  "F_investigator_agreement_withheld": {
   "n": 97,
@@ -771,5 +809,35 @@
    "invoked": 97,
    "calls_per_case": 5.89
   }
+ },
+ "I2_qwen_investigator_cost": {
+  "withheld": {
+   "runs": 291,
+   "calls": 1109,
+   "tokens": 676244,
+   "invoked": 291,
+   "latency_s": 45600,
+   "calls_per_run": 3.81,
+   "tokens_per_run": 2324,
+   "latency_s_per_run": 156.7
+  },
+  "full": {
+   "runs": 405,
+   "calls": 498,
+   "tokens": 314504,
+   "invoked": 153,
+   "latency_s": 22623,
+   "calls_per_run": 1.23,
+   "tokens_per_run": 777,
+   "latency_s_per_run": 55.9
+  }
+ },
+ "J_low_risk_AAF": {
+  "n": 24,
+  "O1_correct": 22,
+  "misses": [
+   "15:UC-L04 AAF=Scale adjustment O1=['none', 'patch', 'rollback']",
+   "16:SF-L04 AAF=Scale adjustment O1=['none', 'patch', 'rollback']"
+  ]
  }
 }
