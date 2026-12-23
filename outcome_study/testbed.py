@@ -17,12 +17,14 @@ from pathlib import Path
 
 from runtime_validation.run_online_boutique_case import measure_http
 
-URL = os.environ.get("MEASURE_URL", "http://127.0.0.1:8080/")  # Study 16 (Sock Shop): http://127.0.0.1:8080/catalogue
+_DEFAULT_URL = os.environ.get("MEASURE_URL", "http://127.0.0.1:8080/")  # Study 16 (Sock Shop): http://127.0.0.1:8080/catalogue
 LABEL = os.environ.get("LABEL_KEY", "app")  # Sock Shop labels pods with name=<service>
 FRONT = os.environ.get("FRONT_DEPLOY", "frontend")  # storefront deployment (Sock Shop: front-end)
 CRASH_MODE = os.environ.get("CRASH_MODE", "port")  # "command": an entrypoint that does not exist (services without a PORT setting)
 KEEP_MEMORY = bool(os.environ.get("KEEP_MEMORY"))  # keep the manifest's memory settings (Sock Shop's Node and Java services)
 TARGET = os.environ.get("TARGET_SERVICE", "frontend")  # Study 14 also uses productcatalogservice
+# Study 17: per-service measurement path (JSON {service: url}); earlier studies use MEASURE_URL for every service
+URL = json.loads(os.environ.get("SERVICE_URLS") or "{}").get(TARGET, _DEFAULT_URL)
 STATE = Path(f"/tmp/aaf_outcome_state_{TARGET}.json")
 BASE_CPU_REQ_M = 100
 SECRET_RE = re.compile(r"(?i)(secret|passw|token|api[_-]?key)")

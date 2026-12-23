@@ -1,0 +1,194 @@
+"""Study 17 deciders (outcome_study17a/b; PROTOCOL.md). Reads only replicate-1 incident snapshots; never reads outcomes.
+
+Variants per case: full evidence; withheld evidence (Studies 9-16 rule: the first applicable decisive field group is
+withheld and returned by its mapped tool); no-baseline (S3: the pre-release p95 and error rate removed; deterministic
+deciders only). Study 17 evidence adds the previous release's state (deploy.restart_loops_pre_release,
+sec.previous_release_critical_cves, sec.previous_release_policy_violation), measured before the release.
+
+Deterministic deciders (shard 0, run 0): B1-14, B2-14 (v1.4 rules; + fetch rule), B1-15, B2-15 (v1.5), PL-B, PL (frozen
+priority lists), Dominant, AlwaysRollback, AlwaysNone, BlockAnyCVE, single-domain experts with v1.4 domain rules.
+LLM arms, KIND=qwen (Qwen3-8B, three runs, sharded): AAF-14, AAF-15 (rules decide, selective investigation);
+B5-AD, B6-AD (LLM decides; B6 with the v1.0 policy and thinking); B6-14E-AD (full v1.4 policy + raw evidence).
+LLM arms, KIND=gpt (GPT-5.6 Luna, one run): B5-AD-GPT, B6-AD-GPT, B6-14E-AD-GPT.
+"-AD": the standard action definitions (revision_2026/action_definitions.py) are appended to the agent and coordinator
+prompts. Resumable: completed rows are not rerun.
+Usage: OUTCOME_DIR=outcome_study17a KIND=qwen|gpt|det [ARMS=...] [SHARD NSHARDS] python outcome_study/decide17.py"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import random
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("STUDY", os.environ.get("OUTCOME_DIR", "outcome_study17a"))
+from agentic_experiments import agentic_runtime as AR  # noqa: E402
+from agentic_experiments.hybrid import run_agentic_only  # noqa: E402
+from agentic_experiments.rules_v14 import deterministic_assessment_v14 as V14, run_hybrid_v14  # noqa: E402
+from agentic_experiments.rules_v15 import deterministic_assessment_v15 as V15, run_hybrid_v15  # noqa: E402
+from orchestrator.decision_baselines import choose_dominant_domain_action  # noqa: E402
+from outcome_study import decide as D  # noqa: E402
+from outcome_study import decide_b6v14 as B6  # noqa: E402
+from revision_2026 import run_llm_arms as RA  # noqa: E402
+from revision_2026 import priority_list as PL  # noqa: E402
+from revision_2026.action_definitions import ACTION_DEFINITIONS  # noqa: E402
+
+HERE = ROOT / os.environ.get("OUTCOME_DIR", "outcome_study17a")
+OUT = HERE / "decisions"
+KIND = os.environ.get("KIND", "det")
+PRE_FIELDS = ("p95_pre_release_ms", "error_rate_pre_release_pct")
+
+
+def m(status: str, src: str) -> dict:
+    return {"status": status, "source": src}
+
+
+def add_previous_state(ev: dict, snap: dict) -> dict:
+    pre = snap.get("pre_release") or {}
+    if "restarts" not in pre:
+        return ev
+    ev["deploy"]["restart_loops_pre_release"] = pre["restarts"]
+    ev["deploy"]["_evidence"]["restart_loops_pre_release"] = m("measured", "container restart count before the release")
+    ev["sec"]["previous_release_critical_cves"] = pre["critical_cves_new"]
+    ev["sec"]["previous_release_policy_violation"] = bool(pre["secret_in_config"])
+    ev["sec"]["_evidence"]["previous_release_critical_cves"] = m("measured", "trivy scan of the previous release's image")
+    ev["sec"]["_evidence"]["previous_release_policy_violation"] = m("measured", "previous release's configuration policy check")
+    return ev
+
+
+def build_variants() -> list[dict]:
+    out = []
+    for p in sorted((HERE / "measurements" / "rep1").glob("*.json")):
+        d = json.loads(p.read_text())
+        case, snap = d["case"], d["snapshot"]  # resolved case (service, images) as measured
+        vs = D.variants(case, snap)
+        for v in vs:
+            v["evidence"] = add_previous_state(v["evidence"], snap)
+            v["stratum17"] = case.get("stratum")
+            v["service"] = case.get("service")
+        nb = copy.deepcopy(vs[0])
+        if any(f in nb["evidence"]["sre"] for f in PRE_FIELDS):
+            for f in PRE_FIELDS:
+                nb["evidence"]["sre"].pop(f, None)
+                nb["evidence"]["sre"]["_evidence"].pop(f, None)
+            nb.update(id=case["id"] + "-NB", variant="nobaseline")
+            vs.append(nb)
+        out += vs
+    return out
+
+
+def deterministic_rows(v: dict) -> list[dict]:
+    ev = v["evidence"]
+    rows = {"B1-14": V14(copy.deepcopy(ev))["selected_action"], "B2-14": D.b2(v, V14),
+            "B1-15": V15(copy.deepcopy(ev))["selected_action"], "B2-15": D.b2(v, V15),
+            "PL-B": PL.decide(ev, True), "PL": PL.decide(ev, False),
+            "Dominant": choose_dominant_domain_action(copy.deepcopy(ev))[0],
+            "AlwaysRollback": "Rollback to stable deployment", "AlwaysNone": "No action (observe)"}
+    anysec = (ev["sec"].get("critical_cves") or 0) > 0 or (ev["sec"].get("noncritical_cves") or 0) > 0 or bool(ev["sec"].get("policy_violation"))
+    rows["BlockAnyCVE"] = "Patch or block release" if anysec else "No action (observe)"
+    for name, block in D.BLOCK_OF.items():
+        rows[name + "-14"] = V14({block: copy.deepcopy(ev[block])})["selected_action"]
+    return [{"decider": k, "case": v["id"], "variant": v["variant"], "run": 0, "action": str(a), "error": None} for k, a in rows.items()]
+
+
+def make_runtime(gpt: bool, think: bool, coord_system: str, with_evidence: bool = False):
+    """Unchanged bounded runtime; the action definitions are appended to the agent and coordinator prompts."""
+    if gpt:
+        base, args = RA.Runtime, ("medium" if think else "none", coord_system + ACTION_DEFINITIONS)
+    else:
+        from model_replication.run_qwen import QwenRuntime
+        base, args = QwenRuntime, (think, coord_system + ACTION_DEFINITIONS)
+
+    class Runtime(base):
+        coord_evidence = None
+
+        def _call(self, instructions, payload):
+            if instructions == AR.AGENT_SYSTEM:
+                instructions = AR.AGENT_SYSTEM + ACTION_DEFINITIONS
+            elif instructions == AR.COORDINATOR_SYSTEM and with_evidence and self.coord_evidence is not None:
+                payload = dict(payload, incident_evidence=self.coord_evidence)
+            return super()._call(instructions, payload)
+    return Runtime(*args)
+
+
+def arm_fn(arm: str, gpt: bool):
+    if arm == "AAF-14":
+        from model_replication.run_qwen import QwenRuntime
+        return lambda c: run_hybrid_v14(c, QwenRuntime(False))
+    if arm == "AAF-15":
+        from model_replication.run_qwen import QwenRuntime
+        return lambda c: run_hybrid_v15(c, QwenRuntime(False))
+    if arm == "B5-AD":
+        return lambda c: run_agentic_only(c, make_runtime(gpt, False, AR.COORDINATOR_SYSTEM))
+    if arm == "B6-AD":
+        return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
+    if arm == "B6-14E-AD":
+        return lambda c: B6.run_b6(c, make_runtime(gpt, True, B6.COORD_B6_V14, True), True)
+    raise ValueError(arm)
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    shard, nshards = int(os.environ.get("SHARD", "0")), int(os.environ.get("NSHARDS", "1"))
+    vpath = OUT / "variants.json"
+    if KIND == "det" or not vpath.exists():
+        allv = build_variants()
+        vpath.write_text(json.dumps(allv, indent=1, default=str))
+        rows = [r for v in allv for r in deterministic_rows(v)]
+        (OUT / "deterministic.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+        print(f"{len(allv)} variants, {len(rows)} deterministic rows", flush=True)
+        if KIND == "det":
+            return
+    allv = [v for v in json.loads(vpath.read_text()) if v["variant"] in ("full", "withheld")]
+    gpt = KIND == "gpt"
+    arms = os.environ.get("ARMS", "B5-AD B6-AD B6-14E-AD" if gpt else "AAF-14 AAF-15 B5-AD B6-AD B6-14E-AD").split()
+    runs = (1,) if gpt else (1, 2, 3)
+    suffix = "-GPT" if gpt else ""
+    path = OUT / ("gpt_rows.jsonl" if gpt else f"llm_shard_{shard:02d}.jsonl")
+    done = set()
+    if path.exists():
+        done = {(r["decider"], r["case"], r["run"]) for r in map(json.loads, path.read_text().splitlines()) if r.get("error") is None}
+    jobs = [(arm, v, run) for v in allv for arm in arms for run in runs]
+    random.Random(17).shuffle(jobs)
+    jobs = [j for j in (jobs if gpt else jobs[shard::nshards]) if (j[0] + suffix, j[1]["id"], j[2]) not in done]
+    print(f"{HERE.name} {KIND}: {len(jobs)} jobs", flush=True)
+    fns = {a: arm_fn(a, gpt) for a in arms}
+
+    def one(job):
+        arm, v, run = job
+        name = arm + suffix
+        try:
+            if gpt and RA.BUDGET.stopped:
+                raise RuntimeError(f"budget stop: {RA.BUDGET.stopped}")
+            res = fns[arm](v)
+            return {"decider": name, "case": v["id"], "variant": v["variant"], "run": run, "action": res["selected_action"],
+                    **RA.slim(res), "trigger": (res.get("trigger") or {}).get("reasons"),
+                    "model": RA.MODEL if gpt else os.environ.get("QWEN_MODEL", "qwen3:8b"), "error": None}
+        except Exception as exc:
+            return {"decider": name, "case": v["id"], "variant": v["variant"], "run": run, "action": None,
+                    "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+
+    with path.open("a") as fh:
+        if gpt:
+            RA.Runtime("none")._call("Reply with a JSON object {\"ok\": true}.", {"ping": 1})
+            serial = [j for j in jobs if j[0].startswith("AAF")]
+            par = [j for j in jobs if not j[0].startswith("AAF")]
+            with ThreadPoolExecutor(int(os.environ.get("WORKERS", "6"))) as ex:
+                for row in list(map(one, serial)) + list(ex.map(one, par)):
+                    fh.write(json.dumps(row, default=str) + "\n"); fh.flush()
+                    print(row["decider"], row["case"], row["action"] or row["error"], flush=True)
+            (OUT / f"gpt_budget_{os.environ.get('GITHUB_RUN_ID', 'local')}.json").write_text(json.dumps(
+                {"calls": RA.BUDGET.calls, "tokens": RA.BUDGET.tokens, "stopped": RA.BUDGET.stopped, "model": RA.MODEL}, indent=1))
+        else:
+            for job in jobs:
+                row = one(job)
+                fh.write(json.dumps(row, default=str) + "\n"); fh.flush()
+                print(row["decider"], row["case"], row["run"], row["action"] or row["error"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
