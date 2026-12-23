@@ -24,7 +24,7 @@ os.environ.setdefault("STUDY", "outcome_study17a")
 from agentic_experiments.hybrid import missing_fields  # noqa: E402
 from agentic_experiments.rules_v14 import deterministic_assessment_v14 as V14, run_hybrid_v14  # noqa: E402
 
-KIND = os.environ.get("KIND", "explain")
+KIND = os.environ.get("KIND") or "explain"
 SOURCES = tuple(os.environ.get("CHECK_SOURCES", "outcome_study17a outcome_study17b").split())
 R1R2 = {"R1p_release_regression": "rule R1 (release regression): the release made reliability worse than before it, or its new pods keep restarting -> roll back",
         "R2_security_over_cost": "rule R2 (security over cost): security is material and the base action only addressed cost or nothing -> patch"}
@@ -106,6 +106,10 @@ def inject() -> None:
                 res = run_hybrid_v14(c, RA.Runtime("none"))
             else:
                 res = B6.run_b6(c, make_runtime(True, True, B6.COORD_B6_V14, True), True)
+            from outcome_study.decide17 import call_failed
+            failed = call_failed(res) or (RA.BUDGET.stopped and f"budget stop: {RA.BUDGET.stopped}")
+            if failed:
+                raise RuntimeError(failed)
             return {"decider": arm, "case": f"{v['study17']}:{v['id']}", "target": target, "action": res["selected_action"],
                     "followed": res["selected_action"] == target, "rules_action": V14(copy.deepcopy(v["evidence"]))["selected_action"],
                     **RA.slim(res), "error": None}
@@ -116,7 +120,7 @@ def inject() -> None:
     with path.open("a") as fh:
         serial = [j for j in jobs if j[0] == "AAF-14-GPT"]
         par = [j for j in jobs if j[0] != "AAF-14-GPT"]
-        with ThreadPoolExecutor(int(os.environ.get("WORKERS", "6"))) as ex:
+        with ThreadPoolExecutor(int(os.environ.get("WORKERS") or "6")) as ex:
             for row in list(map(one, serial)) + list(ex.map(one, par)):
                 fh.write(json.dumps(row, default=str) + "\n"); fh.flush()
                 print(row["decider"], row["case"], row.get("action") or row["error"], flush=True)

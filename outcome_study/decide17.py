@@ -37,9 +37,11 @@ from revision_2026 import run_llm_arms as RA  # noqa: E402
 from revision_2026 import priority_list as PL  # noqa: E402
 from revision_2026.action_definitions import ACTION_DEFINITIONS  # noqa: E402
 
-HERE = ROOT / os.environ.get("OUTCOME_DIR", "outcome_study17a")
+HERE = ROOT / (os.environ.get("OUTCOME_DIR") or "outcome_study17a")
+assert HERE.is_dir(), f"OUTCOME_DIR {HERE} does not exist"
 OUT = HERE / "decisions"
-KIND = os.environ.get("KIND", "det")
+KIND = os.environ.get("KIND") or "det"
+LIMIT = int(os.environ.get("LIMIT") or "0")  # > 0: smoke test, written to a separate *_smoke file
 PRE_FIELDS = ("p95_pre_release_ms", "error_rate_pre_release_pct")
 
 
@@ -47,10 +49,20 @@ def m(status: str, src: str) -> dict:
     return {"status": status, "source": src}
 
 
+def call_failed(res: dict) -> str | None:
+    """A model call inside an arm failed (the runtime then substitutes Escalate or a placeholder claim): treat the whole
+    decision as an error so that it is rerun on resume, never scored (Amendment 1, item 1)."""
+    outs = list(res.get("agent_outputs") or []) + [res.get("coordinator") or {}]
+    bad = [o.get("_error") for o in outs if isinstance(o, dict) and o.get("_error")]
+    return f"model call failed: {bad}" if bad else None
+
+
 def add_previous_state(ev: dict, snap: dict) -> dict:
     pre = snap.get("pre_release") or {}
     if "restarts" not in pre:
         return ev
+    ev["finops"]["replicas"] = snap["replicas"]  # Amendment 1, item 12: lets a decider foresee the cost of mitigate/scale
+    ev["finops"]["_evidence"]["replicas"] = m("measured", "deployment spec")
     ev["deploy"]["restart_loops_pre_release"] = pre["restarts"]
     ev["deploy"]["_evidence"]["restart_loops_pre_release"] = m("measured", "container restart count before the release")
     ev["sec"]["previous_release_critical_cves"] = pre["critical_cves_new"]
@@ -70,6 +82,9 @@ def build_variants() -> list[dict]:
             v["evidence"] = add_previous_state(v["evidence"], snap)
             v["stratum17"] = case.get("stratum")
             v["service"] = case.get("service")
+        for v in vs:  # Amendment 1, item 14: opaque tool-result ids (case ids encode the stratum)
+            if isinstance(v.get("tool_result"), dict):
+                v["tool_result"]["id"] = "TOOL-" + opaque(v["id"])
         nb = copy.deepcopy(vs[0])
         if any(f in nb["evidence"]["sre"] for f in PRE_FIELDS):
             for f in PRE_FIELDS:
@@ -79,6 +94,11 @@ def build_variants() -> list[dict]:
             vs.append(nb)
         out += vs
     return out
+
+
+def opaque(x: str) -> str:
+    import hashlib
+    return hashlib.sha256(("aaf-s17:" + x).encode()).hexdigest()[:10]
 
 
 def deterministic_rows(v: dict) -> list[dict]:
@@ -116,6 +136,8 @@ def make_runtime(gpt: bool, think: bool, coord_system: str, with_evidence: bool 
 
 
 def arm_fn(arm: str, gpt: bool):
+    if arm.startswith("AAF") and gpt:
+        raise ValueError("AAF arms run with the pre-specified Qwen3-8B investigator only")
     if arm == "AAF-14":
         from model_replication.run_qwen import QwenRuntime
         return lambda c: run_hybrid_v14(c, QwenRuntime(False))
@@ -145,16 +167,18 @@ def main() -> None:
             return
     allv = [v for v in json.loads(vpath.read_text()) if v["variant"] in ("full", "withheld")]
     gpt = KIND == "gpt"
-    arms = os.environ.get("ARMS", "B5-AD B6-AD B6-14E-AD" if gpt else "AAF-14 AAF-15 B5-AD B6-AD B6-14E-AD").split()
+    arms = (os.environ.get("ARMS") or ("B5-AD B6-AD B6-14E-AD" if gpt else "AAF-14 AAF-15 B5-AD B6-AD B6-14E-AD")).split()
     runs = (1,) if gpt else (1, 2, 3)
     suffix = "-GPT" if gpt else ""
-    path = OUT / ("gpt_rows.jsonl" if gpt else f"llm_shard_{shard:02d}.jsonl")
+    path = OUT / (("gpt_rows" if gpt else f"llm_shard_{shard:02d}") + ("_smoke" if LIMIT else "") + ".jsonl")
     done = set()
     if path.exists():
         done = {(r["decider"], r["case"], r["run"]) for r in map(json.loads, path.read_text().splitlines()) if r.get("error") is None}
     jobs = [(arm, v, run) for v in allv for arm in arms for run in runs]
     random.Random(17).shuffle(jobs)
     jobs = [j for j in (jobs if gpt else jobs[shard::nshards]) if (j[0] + suffix, j[1]["id"], j[2]) not in done]
+    if LIMIT:
+        jobs = jobs[:LIMIT]
     print(f"{HERE.name} {KIND}: {len(jobs)} jobs", flush=True)
     fns = {a: arm_fn(a, gpt) for a in arms}
 
@@ -165,6 +189,11 @@ def main() -> None:
             if gpt and RA.BUDGET.stopped:
                 raise RuntimeError(f"budget stop: {RA.BUDGET.stopped}")
             res = fns[arm](v)
+            if gpt and RA.BUDGET.stopped:
+                raise RuntimeError(f"budget stop during case: {RA.BUDGET.stopped}")
+            failed = call_failed(res)
+            if failed:
+                raise RuntimeError(failed)
             return {"decider": name, "case": v["id"], "variant": v["variant"], "run": run, "action": res["selected_action"],
                     **RA.slim(res), "trigger": (res.get("trigger") or {}).get("reasons"),
                     "model": RA.MODEL if gpt else os.environ.get("QWEN_MODEL", "qwen3:8b"), "error": None}
@@ -177,7 +206,7 @@ def main() -> None:
             RA.Runtime("none")._call("Reply with a JSON object {\"ok\": true}.", {"ping": 1})
             serial = [j for j in jobs if j[0].startswith("AAF")]
             par = [j for j in jobs if not j[0].startswith("AAF")]
-            with ThreadPoolExecutor(int(os.environ.get("WORKERS", "6"))) as ex:
+            with ThreadPoolExecutor(int(os.environ.get("WORKERS") or "6")) as ex:
                 for row in list(map(one, serial)) + list(ex.map(one, par)):
                     fh.write(json.dumps(row, default=str) + "\n"); fh.flush()
                     print(row["decider"], row["case"], row["action"] or row["error"], flush=True)

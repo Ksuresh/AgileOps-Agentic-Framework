@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from external_validation.expert_study.analyze import holm, mcnemar, wilson  # noqa: E402
 from outcome_study.analyze import STATE_OF  # noqa: E402
-from outcome_study.analyze17 import maj, outcome_table  # noqa: E402
+from outcome_study.analyze17 import load_decisions, maj_state as maj_runs, outcome_table  # noqa: E402
 
 OUT = ROOT / os.environ.get("S18_OUT", "outcome_study18")
 SOURCES = os.environ.get("S18_SOURCES", "outcome_study17a outcome_study17b").split()
@@ -41,11 +41,14 @@ def main() -> None:
                 gate[r["id"]] = r["invoke"]
                 continue
             for rule in ("v14", "v15", "PL-B"):
-                rows[(r["arm"], rule)][r["id"]].append(r[rule])
+                rows[(r["arm"], rule)][r["id"]].append((r.get("run", 0), r[rule]))
             if r["arm"].startswith("AGENT"):
-                meta[r["arm"]].append({"tools": len(r["tools"]), "tokens": r["usage"]["total_tokens"], "latency_ms": r["latency_ms"],
-                                       "valid_steps": all(s["valid"] or s["tool"] is None for s in r["steps"])})
-    act = {k: {i: maj(xs) for i, xs in d.items()} for k, d in rows.items()}
+                meta[r["arm"]].append({"type": r["type"], "tool_list": r["tools"], "tools": len(r["tools"]), "tokens": r["usage"]["total_tokens"],
+                                       "latency_ms": r["latency_ms"], "valid_steps": all(s["valid"] or s["tool"] is None for s in r["steps"])})
+            elif r["arm"] in ("PLAY-S", "PLAY-G", "ALL", "NONE"):
+                meta[r["arm"]].append({"type": r["type"], "tool_list": r["tools"], "tools": len(r["tools"]), "tokens": 0, "latency_ms": 0.0,
+                                       "valid_steps": True})
+    act = {k: {i: maj_runs(xs) for i, xs in d.items()} for k, d in rows.items()}
     for rule in ("v14", "v15", "PL-B"):  # AAF: NONE when its trigger does not fire, AGENT's action when it does
         act[("AAF", rule)] = {i: (act.get(("AGENT", rule), {}).get(i) if gate.get(i) else act[("NONE", rule)].get(i))
                               for i in variants if i in act.get(("NONE", rule), {})}
@@ -70,17 +73,33 @@ def main() -> None:
         sec[b] = dict(mcnemar(c[("AGENT", "v14")], c[(b, "v14")], common), n=len(common)) if common else None
     res["H18_secondary_AGENT_vs"] = sec
     res["AAF_gate_fired"] = {t: f"{sum(gate.get(i, False) for i, v in variants.items() if v['type'] == t)}/{sum(1 for v in variants.values() if v['type'] == t)}" for t in types}
-    res["agent_cost"] = {arm: {"runs": len(m), "mean_tools": round(sum(x["tools"] for x in m) / len(m), 2), "mean_tokens": round(sum(x["tokens"] for x in m) / len(m)),
-                               "mean_latency_s": round(sum(x["latency_ms"] for x in m) / len(m) / 1000, 1),
-                               "all_steps_valid": sum(x["valid_steps"] for x in m)} for arm, m in meta.items() if m}
-    # flagged vs unflagged: Study 17 withheld variants (-W, flagged missing) vs Study 18 H variants (same case, unflagged)
-    flag = {}
+    cost = {}
+    for arm, m in meta.items():
+        for t in types + ["all"]:
+            mm = [x for x in m if t == "all" or x["type"] == t]
+            if mm:
+                cost.setdefault(arm, {})[t] = {"runs": len(mm), "mean_tools": round(sum(x["tools"] for x in mm) / len(mm), 2),
+                                               "mean_tokens": round(sum(x["tokens"] for x in mm) / len(mm)),
+                                               "mean_llm_latency_s": round(sum(x["latency_ms"] for x in mm) / len(mm) / 1000, 1),
+                                               "all_steps_valid": sum(x["valid_steps"] for x in mm),
+                                               "tool_choice": dict(Counter(tl for x in mm for tl in x["tool_list"]))}
+    res["cost_and_tools"] = cost
+    # flagged vs unflagged on the same cases (item 24): Study 17 withheld variant (-W, field marked missing) decided by
+    # AAF-14 / B1-14 / B2-14 vs the Study 18 H variant (same field silently absent) decided by AAF, NONE, PLAY-S, AGENT
+    pair = {}
     for st in SOURCES:
-        a17 = json.loads(((ROOT / st) if not st.startswith("/") else Path(st)).joinpath("analysis17.json").read_text()) if \
-            ((ROOT / st) if not st.startswith("/") else Path(st)).joinpath("analysis17.json").exists() else None
-        if a17:
-            flag[st] = a17.get("withheld", {}).get("summary", {}).get("AAF-14")
-    res["flagged_withheld_AAF14_study17"] = flag
+        here = (ROOT / st) if not st.startswith("/") else Path(st)
+        d17 = load_decisions(here)
+        for i, v in variants.items():
+            if v["type"] != "H" or v["study17"] != st:
+                continue
+            o1 = tables[st][v["case17"]]["O1"]
+            w = v["case17"] + "-W"
+            row = {f"S17W:{d}": STATE_OF.get(d17.get(d, {}).get(w)) in o1 for d in ("AAF-14", "B1-14", "B2-14") if d17.get(d, {}).get(w)}
+            row.update({f"S18H:{a}": c[(a, "v14")][i] for a in ("AAF", "NONE", "PLAY-S", "AGENT") if i in c.get((a, "v14"), {})})
+            pair[i] = row
+    keys = sorted({k for r in pair.values() for k in r})
+    res["flagged_vs_unflagged_same_cases"] = {k: f"{sum(r[k] for r in pair.values() if k in r)}/{sum(1 for r in pair.values() if k in r)}" for k in keys}
     (OUT / "analysis18.json").write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps({k: res[k] for k in ("n_variants", "H18_1", "AAF_gate_fired")}, default=str))
     print(json.dumps(res["rules"]["v14"], default=str)[:3000])

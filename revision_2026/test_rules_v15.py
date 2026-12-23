@@ -28,5 +28,22 @@ cases = {
  "no new fields = v1.4": ev(),
  "baseline missing = v1.4 fallback": ev(p95_0=None),
 }
+EXPECT15 = {"regression, previous clean (both roll back)": "Rollback to stable deployment",
+            "C1 regression onto vulnerable previous": "Mitigate and monitor",
+            "C1 regression onto previous with secret": "Mitigate and monitor",
+            "C1 not when current equally vulnerable": "Rollback to stable deployment",
+            "restart burst, previous vulnerable (both roll back)": "Rollback to stable deployment",
+            "restarts new (pre 0)": "Rollback to stable deployment",
+            "no new fields = v1.4": "Rollback to stable deployment",
+            "baseline missing = v1.4 fallback": "Rollback to stable deployment",
+            "current CVEs unknown: C1 not applied": "Rollback to stable deployment"}
+unk = ev(prev_cves=3); unk["sec"]["critical_cves"] = None
+cases["current CVEs unknown: C1 not applied"] = unk
 for name, e in cases.items():
-    print(f"{name:52s} v1.4={act(V14,e):32s} v1.5={act(V15,e)}")
+    a14, a15 = act(V14, e), act(V15, e)
+    print(f"{name:52s} v1.4={a14:32s} v1.5={a15}")
+    if name in EXPECT15:
+        assert a15 == EXPECT15[name], (name, a15)
+    assert a14 == "Rollback to stable deployment" or name.startswith("C2"), (name, a14)
+assert act(V15, cases["C2 restarts predate release"]) != "Rollback to stable deployment"
+print("all assertions passed")

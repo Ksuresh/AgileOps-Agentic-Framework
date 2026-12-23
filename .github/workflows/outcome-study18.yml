@@ -7,7 +7,7 @@ on:
       nshards: {description: "Number of parallel shards", default: "24"}
       limit: {description: "Jobs per shard (0 = all; small number = smoke test)", default: "0"}
       run_label: {description: "Results folder label", default: "main"}
-      ollama_version: {description: "Ollama release (empty = latest, recorded)", default: ""}
+      ollama_version: {description: "Ollama release (pinned by the protocol)", default: "0.40.9"}
   push:
     branches: [text-evidence-pilot]
     paths: ["outcome_study18/DECIDE"]
@@ -37,7 +37,7 @@ jobs:
           M="${{ inputs.model }}"; [ -z "$M" ] && M=$(get MODEL); M=${M:-qwen3:8b}
           L="${{ inputs.limit }}"; [ -z "$L" ] && L=$(get LIMIT); L=${L:-0}
           R="${{ inputs.run_label }}"; [ -z "$R" ] && R=$(get RUN_LABEL); R=${R:-main}
-          V="${{ inputs.ollama_version }}"; [ -z "$V" ] && V=$(get OLLAMA_VERSION); V=${V:-}
+          V="${{ inputs.ollama_version }}"; [ -z "$V" ] && V=$(get OLLAMA_VERSION); V=${V:-0.40.9}
           echo "shards=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> $GITHUB_OUTPUT
           echo "nshards=$N" >> $GITHUB_OUTPUT; echo "model=$M" >> $GITHUB_OUTPUT; echo "limit=$L" >> $GITHUB_OUTPUT
           echo "label=$R" >> $GITHUB_OUTPUT; echo "over=$V" >> $GITHUB_OUTPUT; echo "arms=$(get ARMS)" >> $GITHUB_OUTPUT; echo "study=$(get STUDY)" >> $GITHUB_OUTPUT

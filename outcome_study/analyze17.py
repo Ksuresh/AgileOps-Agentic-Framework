@@ -6,7 +6,10 @@ path; errors > 1%), security = critical CVEs above the stable image or an expose
 times the normalised healthy footprint). Escalation is scored as no immediate change and also reported separately.
 Fault cases (by design, as Studies 15-16 groups R, P, S, K, D, X): the measured (resolved) current release carries perf,
 crash, vuln or secret, or the service runs 5 replicas (the cost condition; footprint 500m against 300m). LLM arms with three runs are
-scored by their majority action (ties: alphabetically first label, as in Studies 9-16).
+scored by their majority scored action (Amendment 1, item 11): the state (rollback, patch, mitigate, scale, none) chosen by
+most completed runs; if no state has a majority, the state of the lowest-numbered completed run. Sensitivity: the
+Studies 9-16 rule (majority label, ties alphabetical) and errors scored as escalation. Strata are recomputed from the
+measured (resolved) composition with grid17.stratum (item 5); design strata are also reported.
 Writes <dir>/analysis17.json for each application and outcome_study17a/analysis17_pooled.json."""
 from __future__ import annotations
 
@@ -19,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from external_validation.expert_study.analyze import holm, mcnemar, wilson  # noqa: E402
 from outcome_study.analyze import STATE_OF  # noqa: E402
+from outcome_study.grid17 import stratum as grid_stratum, s1p  # noqa: E402
+import random  # noqa: E402
 
 DIRS = [d for d in sys.argv[1:]] or ["outcome_study17a", "outcome_study17b"]
 FAULT_MODS = {"perf", "crash", "vuln", "secret"}
@@ -63,13 +68,18 @@ def outcome_table(here: Path, cal: dict) -> dict:
                       + (m["critical_cves_new"] > 0 or m["secret_in_config"]) + (m["footprint_cpu_m"] > 300.0))(d["outcomes"][a]) for a in acts}
             per_rep_o1.append(sorted(a for a in nv if nv[a] == min(nv.values())))
         case = ds[0]["case"]
+        gs = grid_stratum(case)
+        measured_stratum = "S1P" if case.get("stratum") == "S1P" and s1p(case) else gs.split("_")[0]
         table[cid] = {"actions": acts, "O1": o1, "O2": o2, "n_reps": len(ds), "min_violations": best,
-                      "fault": bool(FAULT_MODS & set(case["current"])) or int(case["replicas"]) >= 5, "stratum": case.get("stratum"), "service": svc,
+                      "fault": bool(FAULT_MODS & set(case["current"])) or int(case["replicas"]) >= 5,
+                      "stratum": measured_stratum, "design_stratum": case.get("stratum"), "service": svc,
+                      "design": cid.split("-")[0][:2] + "-" + cid.split("-")[1], "none_has_violation": acts["none"]["n_violations"] > 0,
                       "discriminating": len(o1) < 5, "reps_agree_O1": len(per_rep_o1) == 2 and per_rep_o1[0] == per_rep_o1[1]}
     return table
 
 
 def maj(xs):
+    """Studies 9-16 rule (sensitivity): majority label, ties alphabetically first."""
     c = Counter(x for x in xs if x)
     if not c:
         return None
@@ -77,7 +87,20 @@ def maj(xs):
     return sorted(a for a, n in top if n == top[0][1])[0]
 
 
-def load_decisions(here: Path) -> dict:
+def maj_state(runs):
+    """Primary rule: majority scored state over completed runs [(run, label)]; no majority -> lowest-numbered run's."""
+    runs = sorted((r, a) for r, a in runs if a)
+    if not runs:
+        return None
+    c = Counter(STATE_OF.get(a) for _, a in runs)
+    top = c.most_common()
+    if len(top) == 1 or top[0][1] > top[1][1]:
+        state = top[0][0]
+        return next(a for _, a in runs if STATE_OF.get(a) == state)
+    return runs[0][1]
+
+
+def load_decisions(here: Path, rule: str = "primary") -> dict:
     dec = defaultdict(lambda: defaultdict(list))
     ddir = here / "decisions"
     for f in [ddir / "deterministic.jsonl", *sorted(ddir.glob("llm_shard_*.jsonl")), ddir / "gpt_rows.jsonl"]:
@@ -86,8 +109,27 @@ def load_decisions(here: Path) -> dict:
         for line in f.read_text().splitlines():
             r = json.loads(line)
             if r.get("error") is None and r.get("action"):
-                dec[r["decider"]][r["case"]].append(r["action"])
-    return {d: {c: maj(xs) for c, xs in cs.items()} for d, cs in dec.items()}
+                dec[r["decider"]][r["case"]].append((r.get("run", 0), r["action"]))
+            elif rule == "errors_as_escalation" and r.get("decider"):
+                dec[r["decider"]][r["case"]].append((r.get("run", 0), ESC))
+    if rule == "studies_9_16":
+        return {d: {c: maj([a for _, a in xs]) for c, xs in cs.items()} for d, cs in dec.items()}
+    return {d: {c: maj_state(xs) for c, xs in cs.items()} for d, cs in dec.items()}
+
+
+def llm_cost(here: Path) -> dict:
+    out = defaultdict(lambda: {"rows": 0, "tokens": 0, "calls": 0})
+    ddir = here / "decisions"
+    for f in [*sorted(ddir.glob("llm_shard_*.jsonl")), ddir / "gpt_rows.jsonl"]:
+        if f.exists():
+            for line in f.read_text().splitlines():
+                r = json.loads(line)
+                if r.get("error") is None:
+                    o = out[r["decider"]]
+                    o["rows"] += 1
+                    o["tokens"] += (r.get("usage") or {}).get("total_tokens", 0)
+                    o["calls"] += len(r.get("call_audit") or [])
+    return dict(out)
 
 
 def score(dec: dict, table: dict, ids: list[str], suffix: str = "") -> dict:
@@ -107,9 +149,11 @@ def score(dec: dict, table: dict, ids: list[str], suffix: str = "") -> dict:
 
 
 def compare(sc: dict, a: str, others: list[str], ids: list[str], adjust: bool = True) -> dict:
+    """Exact McNemar; Holm over the full pre-specified family (a missing decider counts as p = 1; item 10)."""
     res = {}
     for b in others:
         if a not in sc or b not in sc:
+            res[b] = {"missing": True, "p_exact": 1.0, "n": 0}
             continue
         common = [i for i in ids if i in sc[a]["O1"] and i in sc[b]["O1"]]
         res[b] = dict(mcnemar(sc[a]["O1"], sc[b]["O1"], common), n=len(common))
@@ -117,6 +161,29 @@ def compare(sc: dict, a: str, others: list[str], ids: list[str], adjust: bool = 
         for b, p in zip(res, holm([r["p_exact"] for r in res.values()])):
             res[b]["p_holm"] = p
     return res
+
+
+def design_bootstrap(sc: dict, a: str, b: str, ids: list[str], design: dict, B: int = 10000) -> dict | None:
+    """Sensitivity (item 9): cluster bootstrap over designs (NEW and ANCHOR copies of a design resampled together) of the
+    difference in O1 accuracy a - b; seed 1717."""
+    if a not in sc or b not in sc:
+        return None
+    ids = [i for i in ids if i in sc[a]["O1"] and i in sc[b]["O1"]]
+    by = defaultdict(list)
+    for i in ids:
+        by[design[i]].append(sc[a]["O1"][i] - sc[b]["O1"][i])
+    keys = sorted(by)
+    if not keys:
+        return None
+    rng = random.Random(1717)
+    est = sum(sum(v) for v in by.values()) / len(ids)
+    boots = []
+    for _ in range(B):
+        pick = [by[keys[rng.randrange(len(keys))]] for _ in keys]
+        n = sum(len(p) for p in pick)
+        boots.append(sum(sum(p) for p in pick) / n)
+    boots.sort()
+    return {"diff": round(est, 3), "ci95": [round(boots[int(0.025 * B)], 3), round(boots[int(0.975 * B) - 1], 3)], "n_designs": len(keys)}
 
 
 def summary(sc: dict, ids: list[str]) -> dict:
@@ -142,6 +209,21 @@ def analyse(table: dict, dec: dict) -> dict:
     res["H17_1"] = {"same_action": f"{len(same)}/{len(fault)}", "mcnemar": compare(sc, "AAF-14", ["PL-B"], fault, adjust=False)}
     res["H17_2"] = compare(sc, "AAF-14", EXPERTS + FIXED, fault)
     res["H17_3"] = compare(sc, "AAF-14", LLM, fault)
+    design = {c: table[c]["design"] for c in table}
+    res["design_bootstrap_AAF14_minus"] = {b: design_bootstrap(sc, "AAF-14", b, fault, design) for b in EXPERTS + FIXED + LLM + ["PL-B", "AAF-15"]}
+    # grid-weighted accuracy (item 9): each sampled design weighted by its stratum's grid size / designs sampled from it
+    gsize = {"S1": 96, "S2": 96, "S4": 240}
+    def weighted(d):
+        num = den = 0.0
+        for s, n_grid in gsize.items():
+            ids = [c for c in fault if table[c]["design_stratum"] == s and c in sc.get(d, {}).get("O1", {})]
+            if ids:
+                w = n_grid / len(ids)
+                num += w * sum(sc[d]["O1"][c] for c in ids); den += w * len(ids)
+        return round(num / den, 3) if den else None
+    res["grid_weighted_O1_fault"] = {d: weighted(d) for d in ALL if d in sc}
+    res["fault_cases_where_none_violates"] = f"{sum(table[c]['none_has_violation'] for c in fault)}/{len(fault)}"
+    res["cases_with_2_replicates"] = f"{sum(t['n_reps'] == 2 for t in table.values())}/{len(table)}"
     strata = defaultdict(list)
     for c in fault:
         strata[table[c]["stratum"]].append(c)
@@ -149,12 +231,22 @@ def analyse(table: dict, dec: dict) -> dict:
     res["H17_6"] = {"all_fault": compare(sc, "AAF-15", ["AAF-14"], fault, adjust=False),
                     "rules_alone": compare(sc, "B1-15", ["B1-14"], fault, adjust=False),
                     "S1_S2": compare(sc, "AAF-15", ["AAF-14"], strata.get("S1", []) + strata.get("S2", []), adjust=False)}
-    # H17.5 no-baseline variants: rollback rate on healthy releases (non-fault cases) and O1 on all cases
+    # H17.5 (Amendment 1, item 6) no-baseline variants: rollbacks where rollback is not O1-correct, by stratum; rollbacks of
+    # healthy releases; O1 on all cases; full-evidence vs no-baseline O1 (McNemar)
     nb = score(dec, table, sorted(table), "-NB")
-    healthy = [c for c in table if not table[c]["fault"] and dec.get("B1-14", {}).get(c + "-NB")]
-    res["H17_5"] = {d: {"rollbacks_on_healthy": sum(STATE_OF.get(dec[d].get(c + "-NB")) == "rollback" for c in healthy),
-                        "n_healthy": len(healthy), "O1_all": f"{sum(nb[d]['O1'].values())}/{len(nb[d]['O1'])}"}
-                    for d in ("B1-14", "B1-15", "PL-B", "PL") if d in nb}
+    h175 = {}
+    for d in ("B1-14", "B1-15", "PL-B", "PL"):
+        if d not in nb:
+            continue
+        wrong_rb = defaultdict(int)
+        for c in table:
+            a = dec[d].get(c + "-NB")
+            if a and STATE_OF.get(a) == "rollback" and "rollback" not in table[c]["O1"]:
+                wrong_rb[table[c]["stratum"] if table[c]["fault"] else "healthy"] += 1
+        both = [c for c in nb[d]["O1"] if c in sc[d]["O1"]]
+        h175[d] = {"wrong_rollbacks_by_stratum": dict(wrong_rb), "O1_all_nobaseline": f"{sum(nb[d]['O1'].values())}/{len(nb[d]['O1'])}",
+                   "full_vs_nobaseline": mcnemar(sc[d]["O1"], nb[d]["O1"], both)}
+    res["H17_5"] = h175
     # Withheld evidence (Studies 9-16 design)
     wh = score(dec, table, sorted(table), "-W")
     wids = sorted(set().union(*[set(v["O1"]) for v in wh.values()])) if wh else []
@@ -176,6 +268,7 @@ def main() -> None:
         cal = json.loads((here / "calibration" / "calibration.json").read_text())
         tables[d], decs[d] = outcome_table(here, cal), load_decisions(here)
         res = analyse(tables[d], decs[d])
+        res["llm_cost"] = llm_cost(here)
         (here / "analysis17.json").write_text(json.dumps(res, indent=1, default=str))
         print(d, json.dumps({k: res[k] for k in ("n_cases", "n_fault", "n_discriminating_fault", "H17_1")}, default=str))
     pooled_t = {f"{d}:{c}": t for d in DIRS for c, t in tables[d].items()}
@@ -185,6 +278,15 @@ def main() -> None:
             for c, a in acts.items():
                 pooled_d[name][f"{d}:{c}"] = a
     res = analyse(pooled_t, pooled_d)
+    for rule in ("studies_9_16", "errors_as_escalation"):  # sensitivity of the majority rule (item 11)
+        alt = defaultdict(dict)
+        for d in DIRS:
+            here = ROOT / d if not d.startswith("/") else Path(d)
+            for name, acts in load_decisions(here, rule).items():
+                for c, a in acts.items():
+                    alt[name][f"{d}:{c}"] = a
+        r2 = analyse(pooled_t, alt)
+        res[f"sensitivity_{rule}"] = {k: r2[k] for k in ("fault_cases", "H17_2", "H17_3", "H17_6")}
     out = (ROOT / DIRS[0]) if not DIRS[0].startswith("/") else Path(DIRS[0])
     (out / "analysis17_pooled.json").write_text(json.dumps(res, indent=1, default=str))
     print("pooled", json.dumps({k: res[k] for k in ("n_cases", "n_fault", "H17_1", "H17_2", "H17_3")}, default=str)[:3000])

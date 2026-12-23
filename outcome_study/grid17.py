@@ -37,6 +37,8 @@ class _NoAlias(yaml.SafeDumper):
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261224
+SEED_S1P = 20261225  # Amendment 1 (item 7), drawn before any measurement: supplementary stratum S1P
+QUOTA_S1P = 4
 FAULTS = ("perf", "crash", "vuln", "secret")
 QUOTA = {"S1": 6, "S2": 6, "S4_fault": 6, "S4_nofault": 2}
 SIZES = ({"replicas": 1, "load": "normal"}, {"replicas": 5, "load": "low"})
@@ -86,10 +88,23 @@ def sample(rng: random.Random) -> list[dict]:
     return picked, {s: len(v) for s, v in by.items()}
 
 
+def s1p(c: dict) -> bool:
+    """S1 compositions in which the release adds a reliability degradation (perf, not crash): the only S1 designs in which
+    rule set v1.5's change C1 can act."""
+    prev, cur = set(c["previous"]), set(c["current"])
+    return stratum(c) == "S1" and "perf" in cur - prev
+
+
 def main() -> None:
     rng = random.Random(SEED)
+    rng_p = random.Random(SEED_S1P)
     for d, (tag, app) in APPS.items():
         designs, sizes = sample(rng)
+        key = lambda c: (tuple(c["previous"]), tuple(c["current"]), c["replicas"], c["load"])
+        taken = {key(c) for c in designs}
+        pool = [c for c in grid() if s1p(c) and key(c) not in taken]
+        designs += [dict(c, stratum="S1P") for c in rng_p.sample(pool, QUOTA_S1P)]
+        sizes["S1P_pool"] = len(pool)
         cases = []
         for slot in ("NEW", "ANCHOR"):
             for i, c in enumerate(designs, 1):

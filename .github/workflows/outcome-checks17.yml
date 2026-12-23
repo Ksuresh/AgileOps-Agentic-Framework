@@ -1,0 +1,43 @@
+name: Study 17 - implementation checks (explanations, injection; GPT-5.6 Luna)
+
+on:
+  push:
+    branches: [text-evidence-pilot]
+    paths: ["outcome_study17a/CHECKS_RUN"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      OPENAI_MODEL: gpt-5.6-luna
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - id: cfg
+        run: |
+          get() { grep -E "^$1=" outcome_study17a/CHECKS_RUN | cut -d= -f2-; }
+          echo "KIND=$(get KIND)" >> $GITHUB_ENV; echo "MAX_CALLS=$(get MAX_CALLS)" >> $GITHUB_ENV
+          echo "MAX_TOKENS=$(get MAX_TOKENS)" >> $GITHUB_ENV; echo "ARMS=$(get ARMS)" >> $GITHUB_ENV; echo "WORKERS=$(get WORKERS)" >> $GITHUB_ENV
+      - name: Run
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          mkdir -p outcome_study17a/checks
+          python outcome_study/checks17.py 2>&1 | tail -c 60000 > outcome_study17a/checks/run_log_${KIND}_${GITHUB_RUN_ID}.txt; exit ${PIPESTATUS[0]}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f outcome_study17a/checks external_validation/explanations/results
+          git commit -m "Study 17 checks ($KIND): run ${GITHUB_RUN_ID} [skip ci]" || echo "nothing"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*9)); done

@@ -45,3 +45,10 @@ A null result or a loss for the LLM is reported as such.
 
 ## Budget
 GPT-5.6 Luna caps: 1,500 calls / 1.5M tokens. Resumed with identical settings if a cap or runner limit is hit.
+
+## Amendment 1 (23 Dec 2026, before any run): see Study 17 Amendment 1, items 1, 2, 9, 13, 14 (failed calls are errors;
+run-file defaults; dependence reported per variant type; investigator told the expected fields and what the rules read,
+ordinary source labels and observation times on reliability fields, saturation not expected, thinking off; opaque tool
+ids). H variants also hide noncritical_cves when critical CVEs are hidden. The flagged-vs-unflagged comparison uses the
+same cases: Study 17 withheld variants (AAF-14, B1-14, B2-14) vs Study 18 H variants (AAF, NONE, PLAY-S, AGENT).
+Cost and tool choice are reported per variant type.

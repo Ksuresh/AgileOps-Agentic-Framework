@@ -40,13 +40,14 @@ from agentic_experiments.hybrid import selective_trigger  # noqa: E402
 from agentic_experiments.rules_v14 import deterministic_assessment_v14 as V14  # noqa: E402
 from agentic_experiments.rules_v15 import deterministic_assessment_v15 as V15  # noqa: E402
 from outcome_study import decide as D  # noqa: E402
-from outcome_study.decide17 import add_previous_state  # noqa: E402
+from outcome_study.decide17 import add_previous_state, opaque  # noqa: E402
 from revision_2026 import priority_list as PL  # noqa: E402
 
 STUDIES = tuple(os.environ.get("S18_SOURCES", "outcome_study17a outcome_study17b").split())
-OUT = ROOT / os.environ.get("S18_OUT", "outcome_study18")
+OUT = ROOT / (os.environ.get("S18_OUT") or "outcome_study18")
 BUDGET = 3
-KIND = os.environ.get("KIND", "det")
+KIND = os.environ.get("KIND") or "det"
+LIMIT = int(os.environ.get("LIMIT") or "0")
 TOOLS = {
     "get_deployment_history": "Recent deployments of the service: whether a release happened recently, when it was applied, and the security state of the previous release.",
     "get_latency_history": "Latency and error-rate measurements of the service over recent time windows, with timestamps.",
@@ -64,7 +65,13 @@ FIELD_TOOL = {"sec.critical_cves": "get_vulnerability_details", "sec.noncritical
               "deploy.restart_loops": "get_restart_history", "sre.p95_latency_ms": "get_latency_history",
               "sre.error_rate_pct": "get_latency_history", "sre.saturation_pct": "get_saturation_history",
               "deploy.recent_release": "get_deployment_history"}
-SCHEMA = sorted(FIELD_TOOL)  # fields a complete incident snapshot carries (Studies 13-17 evidence)
+# Fields every complete snapshot carries (saturation is absent whenever a release cannot start, so it is not expected;
+# Amendment 1, item 28). The same list is given to the LLM investigator (item 13).
+SCHEMA = sorted(f for f in FIELD_TOOL if f != "sre.saturation_pct")
+RULES_READ = ("whether a release happened recently and when; reliability now (p95 latency, error rate, availability, "
+              "saturation) and before the release (pre-release p95 latency and error rate); container restarts now and before "
+              "the release; critical CVEs and exposed secrets in the running release and in the previous release; cost proxy "
+              "and replicas")
 REL = ("p95_latency_ms", "error_rate_pct", "availability_pct")
 
 
@@ -80,7 +87,7 @@ def _drop(ev: dict, path: str) -> None:
 
 def tool_records(case: dict, snap: dict, ev: dict) -> dict:
     pre = snap["pre_release"]
-    cid = case["id"]
+    cid = opaque(case["id"])  # Amendment 1, item 14: opaque ids
     return {
         "get_deployment_history": {"id": f"TOOL-{cid}-deploy", "deploy": {"recent_release": bool(snap.get("recent_release")),
                                    "release_applied_utc": iso(snap.get("release_applied_unix"))},
@@ -148,6 +155,9 @@ def build_variants() -> list[dict]:
             case, snap = d["case"], d["snapshot"]
             ev = add_previous_state(D.evidence(snap), snap)
             recs = tool_records(case, snap, ev)
+            for k in REL + ("saturation_pct",):  # every variant: observation time of reliability fields (item 13)
+                if k in ev["sre"]:
+                    ev["sre"]["_evidence"][k]["observed_utc"] = snap["window_utc"][1]
             base = {"study17": st, "case17": case["id"], "stratum17": case.get("stratum"), "records": recs}
             kinds = D.fault_kinds(case, snap)
             for kind, fields, _tool in D.WITHHOLD:
@@ -161,8 +171,8 @@ def build_variants() -> list[dict]:
                 s = copy.deepcopy(ev)
                 pre = snap["pre_release"]
                 s["sre"].update(p95_latency_ms=pre["p95_ms"], error_rate_pct=pre["error_rate_pct"])
-                for k in ("p95_latency_ms", "error_rate_pct"):
-                    s["sre"]["_evidence"][k] = {"status": "measured", "source": "APM summary", "observed_utc": pre["window_utc"][1]}
+                for k in ("p95_latency_ms", "error_rate_pct"):  # same source label as fresh data (Amendment 1, item 13)
+                    s["sre"]["_evidence"][k] = {"status": "measured", "source": "HTTP load measurement", "observed_utc": pre["window_utc"][1]}
                 s["sre"].pop("availability_pct", None); s["sre"]["_evidence"].pop("availability_pct", None)
                 s["deploy"]["release_applied_utc"] = iso(snap.get("release_applied_unix"))
                 s["deploy"]["_evidence"]["release_applied_utc"] = {"status": "measured", "source": "deployment controller"}
@@ -205,7 +215,7 @@ def decide_all(v: dict, tools: list[str]) -> dict:
 
 INVESTIGATOR = """You are the evidence investigator for a release-governance decision about one microservice.
 You see the current incident snapshot and a catalogue of read-only tools. Nothing in the snapshot is marked as missing, but it
-may be incomplete or out of date. Your job is to choose which tools to call, one at a time, so that the decision rules get the
+may be incomplete or out of date. A complete snapshot carries these fields: {schema}. The decision rules read: {rules}. Your job is to choose which tools to call, one at a time, so that the decision rules get the
 evidence that matters most for choosing the right action (roll back, patch, mitigate, scale, or no change). You may call at most
 {budget} tools in total; you may stop earlier. You do not choose the action; deterministic rules will.
 Return only strict JSON: {{"tool": <one tool name from the catalogue, or null to stop>, "reason": <one short sentence>}}."""
@@ -216,12 +226,13 @@ def agent_tools(v: dict, runtime) -> tuple[list[str], dict]:
     for _ in range(BUDGET):
         payload = {"snapshot": {k: {f: x for f, x in b.items()} for k, b in v["evidence"].items()},
                    "tool_catalogue": TOOLS, "tools_already_called": called, "tool_results": seen, "remaining_budget": BUDGET - len(called)}
-        obj, raw, u, ms = runtime._call(INVESTIGATOR.format(budget=BUDGET), payload)
+        obj, raw, u, ms = runtime._call(INVESTIGATOR.format(budget=BUDGET, schema=", ".join(SCHEMA), rules=RULES_READ), payload)
         for k in usage:
             usage[k] += int(u.get(k, 0))
         lat += ms
-        t = (obj or {}).get("tool")
-        steps.append({"tool": t, "reason": (obj or {}).get("reason"), "valid": t in TOOLS and t not in called})
+        t = (obj or {}).get("tool") if isinstance(obj, dict) else None
+        t = t if isinstance(t, str) else None
+        steps.append({"tool": t, "reason": (obj or {}).get("reason") if isinstance(obj, dict) else None, "valid": t in TOOLS and t not in called})
         if t not in TOOLS or t in called:
             break
         called.append(t)
@@ -253,8 +264,8 @@ def main() -> None:
             return
     allv = json.loads(vpath.read_text())
     gpt = KIND == "gpt"
+    from revision_2026 import run_llm_arms as RA
     if gpt:
-        from revision_2026 import run_llm_arms as RA
         mk = lambda: RA.Runtime("none")
     else:
         from model_replication.run_qwen import QwenRuntime
@@ -262,25 +273,29 @@ def main() -> None:
     runs = (1,) if gpt else (1, 2, 3)
     shard, nshards = int(os.environ.get("SHARD", "0")), int(os.environ.get("NSHARDS", "1"))
     name = "AGENT-GPT" if gpt else "AGENT"
-    path = OUT / ("gpt_rows.jsonl" if gpt else f"llm_shard_{shard:02d}.jsonl")
+    path = OUT / (("gpt_rows" if gpt else f"llm_shard_{shard:02d}") + ("_smoke" if LIMIT else "") + ".jsonl")
     done = set()
     if path.exists():
         done = {(r["id"], r["run"]) for r in map(json.loads, path.read_text().splitlines()) if r.get("error") is None}
     jobs = [(v, r) for v in allv for r in runs]
     random.Random(18).shuffle(jobs)
     jobs = [j for j in (jobs if gpt else jobs[shard::nshards]) if (j[0]["id"], j[1]) not in done]
+    if LIMIT:
+        jobs = jobs[:LIMIT]
     print(f"{name}: {len(jobs)} jobs", flush=True)
 
     def one(job):
         v, run = job
         try:
             tools, meta = agent_tools(v, mk())
+            if gpt and RA.BUDGET.stopped:
+                raise RuntimeError(f"budget stop: {RA.BUDGET.stopped}")
             return {"arm": name, "id": v["id"], "type": v["type"], "run": run, "tools": tools, **decide_all(v, tools), **meta, "error": None}
         except Exception as exc:
             return {"arm": name, "id": v["id"], "type": v["type"], "run": run, "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
 
     with path.open("a") as fh:
-        it = ThreadPoolExecutor(int(os.environ.get("WORKERS", "6"))).map(one, jobs) if gpt else map(one, jobs)
+        it = ThreadPoolExecutor(int(os.environ.get("WORKERS") or "6")).map(one, jobs) if gpt else map(one, jobs)
         for row in it:
             fh.write(json.dumps(row, default=str) + "\n"); fh.flush()
             print(row["arm"], row["id"], row["run"], row.get("tools"), row.get("v14") or row.get("error"), flush=True)

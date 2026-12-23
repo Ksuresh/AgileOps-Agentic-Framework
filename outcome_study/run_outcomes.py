@@ -108,6 +108,8 @@ def main() -> None:
                 snap["release_applied_unix"] = t_release
                 snap["window_utc"] = [snap["http"].get("started_utc"), snap["http"].get("finished_utc")]
         snap["rollout_ok"] = ok
+        if study17:
+            snap["warmup"] = dict(T.LAST_WARMUP)
         snap.update(T.release_info())
         outcomes = {}
         for action in T.ACTION_STATES:
@@ -117,6 +119,8 @@ def main() -> None:
             ok = T.apply(T.template(mods, case, images), replicas)
             m = T.measure(load)
             m["rollout_ok"] = ok
+            if study17:
+                m["warmup"] = dict(T.LAST_WARMUP)
             outcomes[action] = m
             print(case["id"], action, m["http"]["latency_p95_ms"], m["http"]["error_rate_pct"], m["footprint_cpu_m"],
                   m["critical_cves_new"], m["secret_in_config"], flush=True)

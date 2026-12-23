@@ -29,6 +29,10 @@ STATE = Path(f"/tmp/aaf_outcome_state_{TARGET}.json")
 BASE_CPU_REQ_M = 100
 SECRET_RE = re.compile(r"(?i)(secret|passw|token|api[_-]?key)")
 MEASURE_S = 45
+ROLLOUT_TIMEOUT = int(os.environ.get("ROLLOUT_TIMEOUT") or "150")  # Study 17: 300 (JVM services start slowly)
+WARMUP_S = int(os.environ.get("WARMUP_S") or "0")  # Study 17: 120
+LAST_WARMUP: dict = {}
+TRIVY_FLAGS = ["--skip-db-update"] if os.environ.get("TRIVY_SKIP_UPDATE") else []  # Study 17: one cached DB for all runs
 _trivy_cache: dict[str, int] = {}
 _trivy_nc_cache: dict[str, int] = {}
 
@@ -103,10 +107,11 @@ def template(mods: list[str], case: dict, images: dict[str, str]) -> dict:
 
 
 def apply(dep: dict, replicas: int) -> bool:
+    LAST_WARMUP.clear()
     dep = copy.deepcopy(dep)
     dep["spec"]["replicas"] = int(replicas)
     subprocess.run(["kubectl", "replace", "-f", "-"], input=json.dumps(dep), text=True, check=True, capture_output=True)
-    ok = subprocess.run(["kubectl", "rollout", "status", f"deployment/{TARGET}", "--timeout=150s"], capture_output=True, text=True).returncode == 0
+    ok = subprocess.run(["kubectl", "rollout", "status", f"deployment/{TARGET}", f"--timeout={ROLLOUT_TIMEOUT}s"], capture_output=True, text=True).returncode == 0
     time.sleep(8 if ok else 20)
     if TARGET != FRONT and os.environ.get("RESTART_FRONTEND"):
         # Study 15: a fresh storefront connection after every backend change, so a measurement is not contaminated by the
@@ -114,6 +119,17 @@ def apply(dep: dict, replicas: int) -> bool:
         subprocess.run(["kubectl", "rollout", "restart", f"deployment/{FRONT}"], capture_output=True, text=True)
         subprocess.run(["kubectl", "rollout", "status", f"deployment/{FRONT}", "--timeout=150s"], capture_output=True, text=True)
         time.sleep(8)
+    if WARMUP_S and ok:  # Study 17: wait until the measured path serves 5 consecutive HTTP 200 (cap WARMUP_S seconds)
+        t0, streak = time.time(), 0
+        while time.time() - t0 < WARMUP_S and streak < 5:
+            try:
+                import urllib.request
+                with urllib.request.urlopen(URL, timeout=3) as r:
+                    streak = streak + 1 if r.status == 200 else 0
+            except Exception:
+                streak = 0
+                time.sleep(2)
+        LAST_WARMUP["s"], LAST_WARMUP["ready"] = round(time.time() - t0, 1), streak >= 5
     return ok
 
 
@@ -135,7 +151,7 @@ def top_cpu_m() -> list[float]:
 
 def critical_cves(image: str) -> int:
     if image not in _trivy_cache:
-        out = sh(["trivy", "image", "--quiet", "--severity", "CRITICAL", "--format", "json", image], timeout=900)
+        out = sh(["trivy", "image", "--quiet", *TRIVY_FLAGS, "--severity", "CRITICAL", "--format", "json", image], timeout=900)
         doc = json.loads(out)
         ids = {v["VulnerabilityID"] for r in doc.get("Results", []) or [] for v in r.get("Vulnerabilities", []) or []}
         _trivy_cache[image] = len(ids)
@@ -145,7 +161,7 @@ def critical_cves(image: str) -> int:
 def noncritical_cves(image: str) -> int:
     """HIGH + MEDIUM vulnerabilities (distinct ids) in the image (Study 13 onward)."""
     if image not in _trivy_nc_cache:
-        out = sh(["trivy", "image", "--quiet", "--severity", "HIGH,MEDIUM", "--format", "json", image], timeout=900)
+        out = sh(["trivy", "image", "--quiet", *TRIVY_FLAGS, "--severity", "HIGH,MEDIUM", "--format", "json", image], timeout=900)
         doc = json.loads(out)
         _trivy_nc_cache[image] = len({v["VulnerabilityID"] for r in doc.get("Results", []) or [] for v in r.get("Vulnerabilities", []) or []})
     return _trivy_nc_cache[image]

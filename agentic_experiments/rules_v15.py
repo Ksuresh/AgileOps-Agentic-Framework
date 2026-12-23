@@ -69,11 +69,11 @@ def deterministic_assessment_v15(evidence: dict[str, Any]) -> dict[str, Any]:
         reliability_regression = bool((p95 is not None and p95_0 is not None and p95 >= 450 and p95 >= 2 * p95_0)
                                       or (err is not None and err_0 is not None and err >= 8 and err >= err_0 + 5))
 
-    cur_cves = _num(sec, "critical_cves") or 0.0
+    cur_cves = _num(sec, "critical_cves")  # Amendment 1 to Study 17 (item 21): unknown current CVEs are not compared
     prev_cves = _num(sec, "previous_release_critical_cves")
     cur_secret = bool(_bool(sec, "policy_violation"))
     prev_secret = _bool(sec, "previous_release_policy_violation")
-    previous_less_secure = bool((prev_cves is not None and prev_cves > cur_cves)
+    previous_less_secure = bool((prev_cves is not None and cur_cves is not None and prev_cves > cur_cves)
                                 or (prev_secret is True and not cur_secret))
 
     action, rule = det["selected_action"], None

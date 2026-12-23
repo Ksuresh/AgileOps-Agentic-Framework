@@ -37,8 +37,7 @@ CFG = {
            "anchor": ("frontend", "/"),
            "candidates": [("cartservice", "/"), ("recommendationservice", "/product/OLJCESPC7Z")],
            "fallback": None,
-           "registries": OB_REG, "tags": {s: OB_TAGS for s in ("frontend", "cartservice", "recommendationservice")},
-           "used": {"frontend": {"v0.8.0", "v0.7.0", "v0.6.0", "v0.5.0", "v0.4.0", "v0.3.0"}}},
+           "registries": OB_REG, "tags": {s: OB_TAGS for s in ("frontend", "cartservice", "recommendationservice")}},
     "SS": {"dir": "outcome_study17b", "app": "Weaveworks Sock Shop", "base_url": "http://127.0.0.1:8080",
            "anchor": ("front-end", "/catalogue"),
            "candidates": [("carts", "/cart")],
@@ -46,10 +45,33 @@ CFG = {
            "registries": ["docker.io/weaveworksdemos"],
            "tags": {"front-end": ["0.3.11", "0.3.10", "0.3.9", "0.3.8", "0.3.7", "0.3.6", "0.3.5", "0.3.4", "0.3.3", "0.3.1", "0.3.0"],
                     "carts": ["0.4.7", "0.4.6", "0.4.5", "0.4.4", "0.4.3", "0.4.2", "0.4.1", "0.4.0", "0.3.0"],
-                    "catalogue": ["0.3.4", "0.3.3", "0.3.2", "0.3.1", "0.3.0", "0.2.0"]},
-           "used": {}},
+                    "catalogue": ["0.3.4", "0.3.3", "0.3.2", "0.3.1", "0.3.0", "0.2.0"]}},
 }[APP]
 PERF = ["50m", "30m", "20m", "10m", "5m"]
+
+
+def used_tags() -> dict[str, set[str]]:
+    """Image tags any earlier study selected (every outcome_study*/calibration/calibration.json except Study 17's),
+    by service (Amendment 1, item 3)."""
+    import glob
+    import re
+    used: dict[str, set[str]] = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str):
+            m = re.match(r"^(?:[\w.\-]+/)+([\w\-]+):([\w.\-]+)$", o)
+            if m:
+                used.setdefault(m.group(1), set()).add(m.group(2))
+    for f in glob.glob(str(ROOT / "outcome_study*" / "calibration" / "calibration.json")):
+        if "outcome_study17" not in f:
+            walk(json.loads(Path(f).read_text()).get("vuln_images", {}))
+    return used
 LOAD = 20
 
 
@@ -78,6 +100,7 @@ def on_path(service: str, url: str) -> dict:
     T.save_base()
     rec = {"service": service, "url": url, "stable_rollout_ok": T.apply(T.template([], {}, {}), 1)}
     rec["stable_serves"] = serves(T)
+    rec["stable_warmup"] = dict(T.LAST_WARMUP)
     m = T.measure(LOAD)
     rec["stable_error_pct"] = m["http"]["error_rate_pct"]
     rec["crash_rollout_ok"] = T.apply(T.template(["crash"], {}, {}), 1)
@@ -118,7 +141,7 @@ def calibrate(service: str, url: str) -> dict:
     st = {"image": stable, "critical_cves": T.critical_cves(stable), "noncritical_cves": T.noncritical_cves(stable)}
     out = {"url": url, "healthy_p95_ms": p95s, "healthy_error_pct": [m["http"]["error_rate_pct"] for m in ms],
            "p95_threshold_ms": thr, "stable": st, "vuln_scans": [], "lowrisk_scans": [], "perf_scans": [], "images": {}}
-    used = CFG["used"].get(service, set())
+    used = used_tags().get(service, set())
     tags = CFG["tags"][service]
     out["images"]["V1"] = None
     for tag in [t for t in tags if t not in used] + [t for t in tags if t in used]:

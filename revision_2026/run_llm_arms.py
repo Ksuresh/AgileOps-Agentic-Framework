@@ -34,8 +34,8 @@ from agentic_experiments import agentic_runtime as AR  # noqa: E402
 from agentic_experiments.hybrid import deterministic_assessment, run_agentic_only, run_hybrid  # noqa: E402
 
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-5.6-luna")
-MAX_CALLS = int(os.environ.get("MAX_CALLS", "2600"))
-MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "4000000"))
+MAX_CALLS = int(os.environ.get("MAX_CALLS") or "2600")
+MAX_TOKENS = int(os.environ.get("MAX_TOKENS") or "4000000")
 ART = ROOT / "paper_results" / "frozen_artifacts"
 STUDIES = {"primary": ("cases_v1.yaml", "agentic_primary_34428945881"), "replication": ("cases_replication_v1.yaml", "agentic_replication_34432645600")}
 

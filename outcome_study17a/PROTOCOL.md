@@ -103,3 +103,50 @@ explanations as the original study. A run stopped by a cap is resumed with ident
 rerun. Runs that hit GitHub runner limits are resumed with identical settings. Calibration, then two measurement
 replicates, then deterministic deciders (committed variants), then LLM deciders, then analysis. Execution notes are
 appended below.
+
+## Amendment 1 (23 Dec 2026, before calibration, any measurement or any decision; from an independent pre-run audit)
+1. Failed model calls. The bounded runtime substitutes "Escalate" (coordinator) or a placeholder claim (agent) when a
+   model call fails. Any decision containing a failed call, or made after a budget stop, is now an error row (rerun on
+   resume, never scored) in decide17.py, study18.py and checks17.py.
+2. Empty run-file values fall back to the defaults; OUTCOME_DIR must exist; LIMIT > 0 writes to separate *_smoke files.
+   GPT arms never run the AAF arms (AAF uses the pre-specified Qwen3-8B investigator).
+3. "Tags not used before" is computed from every earlier calibration file (all images selected in Studies 9-16).
+4. Every state change waits until the measured path serves 5 consecutive HTTP 200 (cap 120 s; time and readiness
+   recorded); rollout timeout 300 s (slow-starting JVM services). If carts does not qualify, the Sock Shop NEW slot is
+   catalogue, which Study 16 used; then only one service (cartservice) is new to the evaluation, and the paper says so.
+5. Strata for H17.4 and H17.6 are recomputed from the measured (resolved) composition with grid17.stratum; the design
+   strata are also reported.
+6. H17.5 is redefined: on the no-baseline variants, the number of rollbacks where rollback is not O1-correct, by stratum
+   (S1, S1P, S2, S4, healthy), plus O1 on all cases and McNemar full vs no-baseline evidence, for v1.4, v1.5, PL-B, PL.
+7. Supplementary stratum S1P (C1 coverage): only S1 designs in which the release adds a degradation (perf, not crash) can
+   show v1.5's change C1, and only 3 of the 12 sampled S1 designs are such. Four S1P designs per application were drawn
+   from the remaining S1 compositions with perf added by the release (seed 20261225) and instantiated for both services:
+   16 cases (OBN/OBA/SSN/SSA-21..24). The original 80 cases are unchanged. All S1P cases are fault cases: the analysis set
+   is 90 fault cases, 6 healthy releases. S1P enters H17.4 and H17.6 as its own stratum; H17.6 is also reported on S1 + S1P.
+8. Power, corrected: with Holm over 7 (H17.2) a comparison needs at least 9 discordant cases all in one direction
+   (2/2^9 = 0.004 < 0.05/7); over 6 (H17.3), 8; unadjusted, 6.
+9. Dependence: each design appears for two services. Sensitivity analyses, pre-specified: a cluster bootstrap over designs
+   (10,000 resamples, seed 1717) of the accuracy difference AAF-14 minus each comparator; grid-weighted accuracy over S1,
+   S2 and S4 (weights = grid size / designs sampled). Study 18 variants of one case are not independent either; its
+   analysis reports per variant type.
+10. H17.2 family, named: D-DevOps-14, D-SRE-14, D-FinOps-14, D-Sec-14, AlwaysRollback, Dominant (most-severe domain),
+    BlockAnyCVE; Holm over 7 always (a missing decider counts as p = 1). AlwaysNone is a lower bound, not tested.
+11. Majority rule: the state chosen by most completed runs; with no majority, the lowest-numbered completed run's.
+    Sensitivity: the Studies 9-16 rule (majority label, ties alphabetical) and failed runs scored as escalation.
+12. finops.replicas is added to the Study 17 evidence so that a decider can foresee the cost of mitigate and scale (it
+    changes no rule decision or trigger: 0 differences). The share of fault cases in which no action is needed (none leaves
+    no violation) is reported.
+13. Study 18 fairness: the LLM investigator is told which fields a complete snapshot carries and what the rules read (the
+    strong playbook uses the same list); stale data carry the ordinary source label; every reliability field carries its
+    observation time, so staleness is visible only by comparing times. Saturation is not an expected field (absent
+    whenever a release cannot start). The investigator runs with thinking off.
+14. Tool-result ids are opaque hashes (case ids encode the stratum). Withholding or hiding a field still signals which
+    domain is affected; this is inherited from Studies 9-16 and reported as a limitation.
+15. One cached trivy vulnerability database for every Study 17 run (--skip-db-update; version logged).
+16. Ollama pinned to 0.40.9 in the workflows.
+17. Rule set v1.5: when the current release's critical-CVE count is unknown (withheld), C1 does not compare CVEs. This is
+    a correction of an edge case, made before any Study 17 data; v1.5 still decides identically to v1.4 on all Studies
+    9-16 evidence, and its unit checks now assert the expected actions.
+18. Action definitions: patch also replaces an image with lower-severity findings; scale makes no change when CPU use
+    cannot be measured.
+19. Workflow for the implementation checks: .github/workflows/outcome-checks17.yml (trigger outcome_study17a/CHECKS_RUN).

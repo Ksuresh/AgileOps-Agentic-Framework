@@ -12,12 +12,13 @@ Action definitions (what each allowed action does when it is applied to the serv
   previous release had.
 - "Block release and fix pipeline": has the same immediate effect as rollback (the previous release is restored and the
   feature is withdrawn).
-- "Patch or block release": keep the current release and its feature; replace a vulnerable image with the patched stable
-  image and remove exposed secrets from the configuration. Does not change resources and does not repair a release that
-  cannot start.
+- "Patch or block release": keep the current release and its feature; run the patched stable image (replacing a
+  vulnerable image or an image with lower-severity findings) and remove exposed secrets from the configuration. Does not
+  change resources and does not repair a release that cannot start.
 - "Mitigate and monitor": keep the current release and its feature; remove the reliability degradation by restoring CPU
   resources (request 200m, limit 500m). Does not fix vulnerabilities, secrets or a release that cannot start.
-- "Scale adjustment": change only the replica count, to the number that brings CPU use to 60% of the request (1 to 6).
+- "Scale adjustment": change only the replica count, to the number that brings CPU use to 60% of the request (1 to 6);
+  no change if CPU use cannot be measured.
 - "Review scaling policy", "No action (observe)": no change.
 - "Escalate for evidence/human review": no change now; the decision is deferred to a person.
 How decisions are evaluated: after the chosen action is applied, the service is measured. The best action leaves the

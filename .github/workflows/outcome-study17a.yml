@@ -51,6 +51,9 @@ jobs:
       APP: OB
       MEASURE_NONCRITICAL: "1"
       MEASURE_PRE_RELEASE: "1"
+      ROLLOUT_TIMEOUT: "300"
+      WARMUP_S: "120"
+      TRIVY_SKIP_UPDATE: "1"
       RESTART_FRONTEND: "1"
       CRASH_MODE: command
       KEEP_MEMORY: "1"
@@ -65,6 +68,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Cached trivy vulnerability DB (one DB for every Study 17 run; Amendment 1, item 15)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/trivy
+          key: trivy-db-study17-v1
       - name: Tools (kind, trivy)
         run: |
           curl -Lo /tmp/kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64 && chmod +x /tmp/kind && sudo mv /tmp/kind /usr/local/bin/kind
@@ -94,7 +102,8 @@ jobs:
           kubectl -n kube-system wait --for=condition=available deployment/metrics-server --timeout=300s
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 3; done
           for i in $(seq 1 40); do kubectl top pods -l app=frontend >/dev/null 2>&1 && break; sleep 6; done
-          trivy image --download-db-only --quiet
+          [ -f ~/.cache/trivy/db/trivy.db ] || trivy image --download-db-only --quiet
+          trivy version 2>&1 | tee outcome_study17a/ci_logs/trivy_db_rep${REP}_${SHARD}.txt
       - name: Calibrate
         if: needs.plan.outputs.mode == 'calibrate'
         run: python outcome_study/calibrate17.py 2>&1 | tee outcome_study17a/ci_logs/calibrate.txt; exit ${PIPESTATUS[0]}
