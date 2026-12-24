@@ -310,6 +310,10 @@ def analyse(table: dict, dec: dict) -> dict:
     res = {"n_cases": len(table), "n_fault": len(fault), "n_fault_designs": len({design[c] for c in fault}),
            "n_fault_all_incl_S1P": len(fault_all), "n_discriminating_fault": len(disc),
            "replicate_O1_agreement": f"{sum(t['reps_agree_O1'] for t in table.values())}/{len(table)}",
+           # Amendment 13: agreement per service, so a narrow-margin service (Sock Shop catalogue) is visible on its own
+           "replicate_O1_agreement_by_service": {sv: f"{sum(t['reps_agree_O1'] for t in table.values() if t['service'] == sv)}/"
+                                                     f"{sum(1 for t in table.values() if t['service'] == sv)}"
+                                                 for sv in sorted({t["service"] for t in table.values()})},
            "fault_cases": summary(sc, fault), "discriminating": summary(sc, disc)}
     # H17.1 priority list vs AAF v1.4
     same = [c for c in fault if dec.get("PL-B", {}).get(c) and STATE_OF.get(dec["PL-B"][c]) == STATE_OF.get(dec.get("AAF-14", {}).get(c))]

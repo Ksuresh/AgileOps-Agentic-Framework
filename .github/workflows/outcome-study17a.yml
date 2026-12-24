@@ -116,6 +116,7 @@ jobs:
           kubectl get pods -o wide > /tmp/pods.txt 2>&1 || true
           # Amendment 9: image digests of every image used on this runner, and the final pod state, kept with the data
           mkdir -p outcome_study17a/ci_logs
+          { echo "runner_name=$RUNNER_NAME"; echo "runner_os=$RUNNER_OS $RUNNER_ARCH"; echo "image_version=$ImageVersion"; echo "run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"; echo "commit=$GITHUB_SHA"; nproc; free -m; date -u; } > outcome_study17a/ci_logs/runner_${{ needs.plan.outputs.mode }}_rep${REP}_${SHARD}.txt 2>&1 || true
           cp /tmp/pods.txt outcome_study17a/ci_logs/pods_${{ needs.plan.outputs.mode }}_rep${REP}_${SHARD}.txt 2>/dev/null || true
           for n in $(kind get nodes --name "$(kind get clusters | head -1)" 2>/dev/null); do docker exec "$n" crictl images --digests; done > outcome_study17a/ci_logs/images_${{ needs.plan.outputs.mode }}_rep${REP}_${SHARD}.txt 2>&1 || true
           git config user.name "github-actions[bot]"

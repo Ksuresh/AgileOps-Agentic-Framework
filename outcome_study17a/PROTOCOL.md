@@ -350,3 +350,22 @@ authors' framing sheet revised 24 Dec after the frozen commit (not part of it). 
 3f74d9b271c3335d6fe1287c9ca08f40d901acce9a3f752c9995f8c0d1536bd8; companion SHA256
 fed4ede7ad7cfcb2c6ddfe9ba4f30a090069655e1f19627b002ef473e3ec5664. Version 1.0 (10.5281/zenodo.25586340) remains the
 earliest timestamp.
+
+## Amendment 13 (24 Dec 2026; before any Sock Shop measurement and before any outcome was inspected)
+Sock Shop calibration accepted by the author and the external reviewer; measurement approved under Amendment 9's
+conditions. Added and recorded:
+1. Reporting (analysis only): replicate O1 agreement is reported per service as well as overall, so instability in a
+   narrow-margin service (Sock Shop catalogue: 212 ms degraded vs 190.4 ms threshold) is visible. Validity rule 6a
+   (80% overall) is unchanged; no threshold or CPU level is changed after outcomes are seen.
+2. Logging (workflow only): each job also keeps runner metadata (runner name, OS, image version, run id and attempt,
+   commit, CPU count, memory, time).
+3. Generalisation is reported on three dimensions, not claimed broadly: unseen release compositions (both applications);
+   cross-application performance (Online Boutique and Sock Shop, both studied before); unseen services (Online Boutique
+   cartservice only).
+4. The security oracle measures incremental deterioration relative to the stable image, not absolute compliance; an
+   outcome-correct action does not mean the deployment is free of critical vulnerabilities (stable images carry some).
+   The paper states this.
+5. The low-risk substitution affects 34 of 84 ANCHOR executions (Online Boutique 16, Sock Shop 18); the registered
+   sensitivity analysis reports results without them, with the remaining sample composition and effect sizes.
+6. As for Online Boutique, Sock Shop replicate 2 starts after replicate 1 completes, with identical settings, so both
+   applications follow the same procedure. Study 19 is not started; whether it is needed is decided after Studies 17-18.
