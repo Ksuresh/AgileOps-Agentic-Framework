@@ -1,0 +1,18 @@
+outcome_study17a cases 84 cases with infra failures 22 (26.2%) states 73
+   ('OBN-02', 'snapshot', True, {'s': 120.5, 'ready': False})
+   ('OBN-02', 'none', True, {'s': 120.4, 'ready': False})
+   ('OBN-02', 'scale', True, {'s': 120.4, 'ready': False})
+   ('OBN-03', 'snapshot', False, {})
+   ('OBN-03', 'none', False, {})
+   ('OBN-03', 'patch', False, {})
+   ('OBN-03', 'scale', False, {})
+   ('OBN-04', 'rollback', False, {})
+   ('OBN-07', 'snapshot', False, {})
+   ('OBN-07', 'none', False, {})
+   ('OBN-07', 'rollback', False, {})
+   ('OBN-07', 'patch', False, {})
+   ('OBN-07', 'scale', False, {})
+   ('OBN-08', 'snapshot', True, {'s': 120.5, 'ready': False})
+   ('OBN-08', 'none', True, {'s': 120.4, 'ready': False})
+
+Note (recorded at completion, before any decision was computed or outcome compared): all 73 flagged states are cartservice states whose release carries the perf modifier; 0 of 74 non-perf cartservice states and 0 of 166 frontend states are flagged. Amendment 9 item 4a recorded that perf on cartservice produces availability loss. Classification under rule 6a is referred to the author.
