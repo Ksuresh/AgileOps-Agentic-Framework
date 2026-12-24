@@ -1,0 +1,15 @@
+NAME                            READY   STATUS      RESTARTS         AGE    IP             NODE                   NOMINATED NODE   READINESS GATES
+carts-778f4b564f-4psfp          1/1     Running     0                3h6m   10.244.0.10    aaf-ss-control-plane   <none>           <none>
+carts-db-676c6b5865-q8jbv       1/1     Running     0                3h6m   10.244.0.11    aaf-ss-control-plane   <none>           <none>
+catalogue-86b59d64f7-rv4kx      1/1     Running     0                96m    10.244.0.54    aaf-ss-control-plane   <none>           <none>
+catalogue-db-c948fd796-cxfzr    0/1     OOMKilled   40 (5m11s ago)   3h6m   10.244.0.14    aaf-ss-control-plane   <none>           <none>
+front-end-5846b74c8c-5bxn4      1/1     Running     0                41s    10.244.0.159   aaf-ss-control-plane   <none>           <none>
+orders-595bcdb56f-fqw5r         1/1     Running     0                3h6m   10.244.0.17    aaf-ss-control-plane   <none>           <none>
+orders-db-658fc79675-4spv8      1/1     Running     0                3h6m   10.244.0.18    aaf-ss-control-plane   <none>           <none>
+payment-84bbbfd97f-smpmj        1/1     Running     0                3h6m   10.244.0.5     aaf-ss-control-plane   <none>           <none>
+queue-master-76c64bb55f-gzglm   1/1     Running     0                3h6m   10.244.0.6     aaf-ss-control-plane   <none>           <none>
+rabbitmq-556cb847-z8hhn         2/2     Running     0                3h6m   10.244.0.9     aaf-ss-control-plane   <none>           <none>
+session-db-74fdf96645-h9wt8     1/1     Running     0                3h6m   10.244.0.7     aaf-ss-control-plane   <none>           <none>
+shipping-69d4b778b9-cjhv6       1/1     Running     0                3h6m   10.244.0.15    aaf-ss-control-plane   <none>           <none>
+user-574f64957c-l56xk           1/1     Running     0                3h6m   10.244.0.8     aaf-ss-control-plane   <none>           <none>
+user-db-7f98f68489-wz66d        1/1     Running     0                3h6m   10.244.0.13    aaf-ss-control-plane   <none>           <none>
