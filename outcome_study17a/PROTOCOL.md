@@ -631,3 +631,12 @@ author's; neither it nor the AI review is represented as independent human or in
 **Limitation (stated in the paper).** Changing a validity criterion after measurement began is a methodological
 limitation even with the evidence above; both validity assessments (original: Study 17a replicate 1 22/84, 26.2%;
 amended: 0/84) are reported, for every replicate, and the magnitude of the change is stated.
+
+## Amendment 21 (24 Dec 2026; registry record, no change to the protocol)
+Zenodo version 1.3, DOI 10.5281/zenodo.25603541, published 24 Dec 2026, after both replicate 1 runs and while both
+replicate 2 runs were in progress, before any decider was run on Study 17 or Study 18 material and before any outcome was
+compared: every file added or changed since 2659ddd as at commit 5341161 (Amendments 17-20, explanation-checker v1/v2,
+infrastructure and attribution scripts and outputs, the frozen Safeguard B script, Study 17a/17b replicate 1 measurements
+and logs, refreshed MANIFEST.sha256, CHRONOLOGY.txt), zip SHA256
+c0c6e5bbf2ba08b759e4dee0a341b45d3c955546742d25c7570883d2f4345d19. Versions 1.0-1.2 are unchanged; concept DOI
+10.5281/zenodo.25586339.
