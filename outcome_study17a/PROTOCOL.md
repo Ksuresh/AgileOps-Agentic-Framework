@@ -223,3 +223,22 @@ appended below.
    results are reported as "not detected", never as equivalence.
 8. C3 stays rejected; the paper states that v1.5 does not resolve the missing-baseline problem (S3 results reported).
 9. Leave-one-domain-out is part of the protocol (Amendment 3, item 1; H17.8).
+
+## Amendment 5 (24 Dec 2026, before any measurement or decision; sample enlarged for power)
+1. Reason: Amendment 4's clustered power simulation showed power of about 0.31 for a 20-point difference with 37 fault
+   designs. Decided with the author before any outcome exists.
+2. Enlargement draw: per application, 6 further designs in each of S1, S2 and S4 (fault), seed 20261226, drawn without
+   replacement from grid designs not already drawn (including S1P). They are appended after all earlier cases (ids 25-42
+   per slot; marked "sample: A5"); every earlier case is unchanged (verified field by field).
+3. New totals: 84 designs (42 per application) and 168 executions. Primary analysis set: about 73 original-strata fault
+   designs (first draw plus enlargement); S1P (8 designs) stays supplementary; 4 healthy designs. These supersede the
+   counts in Amendment 4, items 1, 3 and 7.
+4. Power (revision_2026/power17.py, same assumptions, 73 designs): Holm over 7, about 0.79 for a 20-point difference and
+   0.36 for 15 points; over 3, 0.87 and 0.47. Differences under about 15 points are reported as "not detected", never as
+   equivalence.
+5. Reported descriptively: first draw vs enlargement draw (same strata, different seed).
+6. Correction found while doing this: the grid weight for S4 in the fault-case grid-weighted accuracy is 192 (the S4
+   fault grid), not 240 (which included healthy designs). Corrected in analyze17.py; no data existed.
+7. Measurement uses more shards (NSHARDS set in the RUN file) to keep runner time per job unchanged. Study 18 is built
+   on Study 17's measured cases and grows with it (see outcome_study18/PROTOCOL.md, Amendment 4). The GPT cost estimate
+   and caps are revised at the GPT checkpoint, with the author's approval, before any GPT run.

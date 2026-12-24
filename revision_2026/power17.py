@@ -27,9 +27,10 @@ def power(delta, q=0.75, rho=0.8, designs=37, m=7, sims=4000, seed=17):
         hit += sign_p(pos, neg) < 0.05 / m and pos > neg  # Holm's first step (the strictest), conservative
     return hit / sims
 
-out = {"assumptions": {"designs": 37, "executions_per_design": 2, "comparator_accuracy": 0.75, "within_design_agreement": 0.8,
+DESIGNS = 73  # Amendment 5 (was 37)
+out = {"assumptions": {"designs": DESIGNS, "executions_per_design": 2, "comparator_accuracy": 0.75, "within_design_agreement": 0.8,
                        "test": "exact sign test over designs", "alpha": 0.05, "holm_first_step_m": [7, 6, 4, 3]}}
 for m in (7, 6, 4, 3):
-    out[f"m={m}"] = {f"delta={d}": round(power(d, m=m), 3) for d in (0.10, 0.15, 0.20, 0.25)}  # q + delta <= 1
+    out[f"m={m}"] = {f"delta={d}": round(power(d, designs=DESIGNS, m=m), 3) for d in (0.10, 0.15, 0.20, 0.25)}  # q + delta <= 1
 Path(__file__).with_name("power17.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

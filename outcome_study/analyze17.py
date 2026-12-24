@@ -87,7 +87,7 @@ def outcome_table(here: Path, cal: dict) -> dict:
         gs = grid_stratum(case)
         measured_stratum = "S1P" if case.get("stratum") == "S1P" and s1p(case) else gs.split("_")[0]
         added = set(case["current"]) - set(case["previous"])
-        table[cid] = {"actions": acts, "O1": o1, "O2": o2, "n_reps": len(ds), "min_violations": best,
+        table[cid] = {"actions": acts, "O1": o1, "O2": o2, "n_reps": len(ds), "min_violations": best, "sample": case.get("sample"),
                       "adds": "crash" if "crash" in added else ("perf" if "perf" in added else None),
                       "substituted": bool(case.get("vuln_fallback") or case.get("lowrisk_fallback")),
                       "intended": {"previous": case.get("design_previous", case["previous"]), "current": case.get("design_current", case["current"])},
@@ -301,6 +301,9 @@ def analyse(table: dict, dec: dict) -> dict:
                                 "AAF-15_vs_AAF-14": compare_designs(sc, "AAF-15", ["AAF-14"], s1p, design, adjust=False),
                                 "B1-15_vs_B1-14": compare_designs(sc, "B1-15", ["B1-14"], s1p, design, adjust=False)}
     res["all_cases_incl_S1P"] = summary(sc, fault_all)
+    # Amendment 5: first draw vs enlargement draw (same strata, different seed), descriptive
+    ext = {c for c in table if table[c].get("sample") == "A5"}
+    res["by_draw"] = {"first_draw": summary(sc, [c for c in fault if c not in ext]), "enlargement_A5": summary(sc, [c for c in fault if c in ext])}
     subst = [c for c in fault if table[c].get("substituted")]  # Amendment 4: intended vs realised compositions
     res["substitution"] = {"n_substituted_fault": len(subst), "cases": subst,
                            "H17_2_without": compare_designs(sc, "AAF-14", EXPERTS + FIXED, [c for c in fault if c not in subst], design),
@@ -342,7 +345,7 @@ def analyse(table: dict, dec: dict) -> dict:
     design = {c: table[c]["design"] for c in table}
     res["design_bootstrap_AAF14_minus"] = {b: design_bootstrap(sc, "AAF-14", b, fault, design) for b in EXPERTS + FIXED + LLM + ["PL-B", "AAF-15"]}
     # grid-weighted accuracy (item 9): each sampled design weighted by its stratum's grid size / designs sampled from it
-    gsize = {"S1": 96, "S2": 96, "S4": 240}
+    gsize = {"S1": 96, "S2": 96, "S4": 192}  # Amendment 5: fault-case weighting uses the S4 fault grid (192), not 240
     def weighted(d):
         num = den = 0.0
         for s, n_grid in gsize.items():

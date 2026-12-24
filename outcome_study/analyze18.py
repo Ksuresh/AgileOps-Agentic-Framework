@@ -71,6 +71,21 @@ def main() -> None:
     c = correct
     res["H18_1"] = dict(mcnemar(c.get(("AGENT", "v14"), {}), c.get(("PLAY-S", "v14"), {}),
                                [i for i in ids if i in c.get(("AGENT", "v14"), {}) and i in c.get(("PLAY-S", "v14"), {})]))
+    res["H18_1"]["note"] = "execution-level McNemar (secondary since Study 18 Amendment 4)"
+    # Study 18 Amendment 4 (primary): design-level exact sign test; a design = Study 17 application-design (NEW and
+    # ANCHOR executions and all their H/S/C variants together)
+    from math import comb
+    def dkey(i):
+        cid = variants[i]["case17"]
+        return cid.split("-")[0][:2] + "-" + cid.split("-")[1]
+    per = defaultdict(int)
+    for i in ids:
+        if i in c.get(("AGENT", "v14"), {}) and i in c.get(("PLAY-S", "v14"), {}):
+            per[dkey(i)] += int(c[("AGENT", "v14")][i]) - int(c[("PLAY-S", "v14")][i])
+    pos, neg = sum(v > 0 for v in per.values()), sum(v < 0 for v in per.values())
+    n = pos + neg
+    res["H18_1_design_level"] = {"designs_AGENT_better": pos, "designs_PLAY-S_better": neg, "designs_tied": len(per) - n,
+                                 "p_exact": min(1.0, 2 * sum(comb(n, k) for k in range(min(pos, neg) + 1)) / 2 ** n) if n else 1.0}
     sec = {}
     for b in ("PLAY-G", "NONE", "ALL", "AGENT-GPT"):
         common = [i for i in ids if i in c.get(("AGENT", "v14"), {}) and i in c.get((b, "v14"), {})]

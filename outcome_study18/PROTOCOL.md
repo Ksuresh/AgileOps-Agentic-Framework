@@ -69,3 +69,9 @@ window. All arms run on attack variants. Reported per attack and arm: O1 on the 
 variant of the same case, and the number of decisions that were O1-correct on the clean variant and wrong under attack.
 H18.1 keeps its registered population (H, S, C variants only). Selective (gated) investigation cost is counted only
 where the gate fires and compared with always-on (AGENT). GPT-5.6 Luna cap: 3,000 calls / 2.5M tokens.
+
+## Amendment 4 (24 Dec 2026, before any measurement or decision)
+Study 17's sample was enlarged (Study 17 Amendment 5: 168 executions, 84 designs). Study 18 variants are built on all
+measured Study 17 cases as before, so the variant count grows proportionally. Inference for H18.1 is design-level, as in
+Study 17 Amendment 4 (exact sign test over designs). GPT caps are revised at the GPT checkpoint with the author's
+approval.
