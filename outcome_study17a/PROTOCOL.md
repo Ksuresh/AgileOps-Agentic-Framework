@@ -425,3 +425,10 @@ so no arm isolates AAF's weighted scoring alone. Approved by the author and the 
    descriptively (accuracy differences with design-cluster bootstrap intervals), outside the two registered S17-WSM tests.
 5. Amendments 10-16 and their implementation hashes are archived as a new version of the Zenodo record, with this
    chronology; the version 1.0 and 1.1 archives are unchanged.
+
+## Amendment 17 (24 Dec 2026; registry record, no change to the protocol)
+Zenodo version 1.2, DOI 10.5281/zenodo.25587522, published 24 Dec 2026, before any Study 17 decision was computed and
+before any outcome was inspected: Amendments 10-16 as at commit 2659ddd (every protocol and code file changed since
+9ad5287, Sock Shop calibration and its manifest files, CHRONOLOGY.txt), zip SHA256
+b78b58db8a4f01c767f1193efd6bdb5de8bd811a6049257dc30a43cfd817b30c. Versions 1.0 (10.5281/zenodo.25586340) and 1.1
+(10.5281/zenodo.25586820) are unchanged.
