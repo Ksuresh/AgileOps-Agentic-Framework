@@ -1,0 +1,15 @@
+NAME                            READY   STATUS             RESTARTS       AGE     IP             NODE                   NOMINATED NODE   READINESS GATES
+carts-778f4b564f-jjkw8          1/1     Running            0              3h40m   10.244.0.5     aaf-ss-control-plane   <none>           <none>
+carts-db-676c6b5865-dzxb9       1/1     Running            0              3h40m   10.244.0.6     aaf-ss-control-plane   <none>           <none>
+catalogue-546499c655-b7p65      1/1     Running            0              68m     10.244.0.154   aaf-ss-control-plane   <none>           <none>
+catalogue-db-c948fd796-fmqnt    0/1     CrashLoopBackOff   46 (95s ago)   3h40m   10.244.0.8     aaf-ss-control-plane   <none>           <none>
+front-end-6b9cc7d9c5-7djll      1/1     Running            0              39s     10.244.0.173   aaf-ss-control-plane   <none>           <none>
+orders-595bcdb56f-tgxsz         1/1     Running            0              3h40m   10.244.0.10    aaf-ss-control-plane   <none>           <none>
+orders-db-658fc79675-jzwm5      1/1     Running            0              3h40m   10.244.0.11    aaf-ss-control-plane   <none>           <none>
+payment-84bbbfd97f-ltdsx        1/1     Running            0              3h40m   10.244.0.12    aaf-ss-control-plane   <none>           <none>
+queue-master-76c64bb55f-gmzg4   1/1     Running            0              3h40m   10.244.0.13    aaf-ss-control-plane   <none>           <none>
+rabbitmq-556cb847-7cprb         2/2     Running            0              3h40m   10.244.0.14    aaf-ss-control-plane   <none>           <none>
+session-db-74fdf96645-srwb5     1/1     Running            0              3h40m   10.244.0.15    aaf-ss-control-plane   <none>           <none>
+shipping-69d4b778b9-ggfbw       1/1     Running            0              3h40m   10.244.0.16    aaf-ss-control-plane   <none>           <none>
+user-574f64957c-tfbr8           1/1     Running            0              3h40m   10.244.0.17    aaf-ss-control-plane   <none>           <none>
+user-db-7f98f68489-wts6v        1/1     Running            0              3h40m   10.244.0.18    aaf-ss-control-plane   <none>           <none>
