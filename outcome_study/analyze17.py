@@ -31,7 +31,9 @@ ESC = "Escalate for evidence/human review"
 EXPERTS = ["D-DevOps-14", "D-SRE-14", "D-FinOps-14", "D-Sec-14"]
 FIXED = ["AlwaysRollback", "Dominant", "BlockAnyCVE"]
 LLM = ["B6-14E-AD-GPT", "B5-AD-GPT", "B6-AD-GPT", "B6-14E-AD", "B5-AD", "B6-AD"]
-ALL = (["AAF-14", "AAF-15", "B1-14", "B1-15", "B2-14", "B2-15", "PL-B", "PL"] + LLM + EXPERTS + FIXED + ["AlwaysNone"])
+INDUSTRY = ["Canary", "SecGate", "Pipeline"]  # Amendment 2: H17.7 family
+ABLATION = ["Abl-base", "Abl-noR1", "Abl-noR2"]
+ALL = (["AAF-14", "AAF-15", "B1-14", "B1-15", "B2-14", "B2-15", "PL-B", "PL"] + LLM + EXPERTS + FIXED + INDUSTRY + ABLATION + ["AlwaysNone"])
 
 
 def mean(xs):
@@ -68,12 +70,25 @@ def outcome_table(here: Path, cal: dict) -> dict:
                       + (m["critical_cves_new"] > 0 or m["secret_in_config"]) + (m["footprint_cpu_m"] > 300.0))(d["outcomes"][a]) for a in acts}
             per_rep_o1.append(sorted(a for a in nv if nv[a] == min(nv.values())))
         case = ds[0]["case"]
+        # infrastructure failures (Amendment 2): a state whose release should start but did not roll out or never served
+        crash_states = ({"none", "patch", "mitigate", "scale"} if "crash" in case["current"] else set()) | \
+                       ({"rollback"} if "crash" in case["previous"] else set())
+        infra = []
+        for rep, d in enumerate(ds, 1):
+            for a, m in [("snapshot", d["snapshot"])] + list(d["outcomes"].items()):
+                state = "none" if a == "snapshot" else a
+                if state in crash_states:
+                    continue
+                w = m.get("warmup") or {}
+                if m.get("rollout_ok") is False or (w and w.get("ready") is False):
+                    infra.append(f"rep{rep}:{a}")
         gs = grid_stratum(case)
         measured_stratum = "S1P" if case.get("stratum") == "S1P" and s1p(case) else gs.split("_")[0]
         table[cid] = {"actions": acts, "O1": o1, "O2": o2, "n_reps": len(ds), "min_violations": best,
                       "fault": bool(FAULT_MODS & set(case["current"])) or int(case["replicas"]) >= 5,
                       "stratum": measured_stratum, "design_stratum": case.get("stratum"), "service": svc,
                       "design": cid.split("-")[0][:2] + "-" + cid.split("-")[1], "none_has_violation": acts["none"]["n_violations"] > 0,
+                      "infra_failures": infra,
                       "discriminating": len(o1) < 5, "reps_agree_O1": len(per_rep_o1) == 2 and per_rep_o1[0] == per_rep_o1[1]}
     return table
 
@@ -209,6 +224,23 @@ def analyse(table: dict, dec: dict) -> dict:
     res["H17_1"] = {"same_action": f"{len(same)}/{len(fault)}", "mcnemar": compare(sc, "AAF-14", ["PL-B"], fault, adjust=False)}
     res["H17_2"] = compare(sc, "AAF-14", EXPERTS + FIXED, fault)
     res["H17_3"] = compare(sc, "AAF-14", LLM, fault)
+    res["H17_7_industry"] = compare(sc, "AAF-14", INDUSTRY, fault)
+    res["ablation"] = compare(sc, "AAF-14", ABLATION + ["B1-14"], fault, adjust=False)
+    # error directions (Amendment 2): wrong decisions by the action chosen; missed rollbacks (rollback the only O1 action)
+    err = {}
+    for d in ALL:
+        if d not in sc:
+            continue
+        wrong = Counter(STATE_OF.get(dec[d].get(c)) for c in fault if c in sc[d]["O1"] and not sc[d]["O1"][c])
+        missed_rb = sum(1 for c in fault if table[c]["O1"] == ["rollback"] and c in sc[d]["O1"] and not sc[d]["O1"][c])
+        err[d] = {"wrong_by_chosen_action": dict(wrong), "missed_rollbacks": missed_rb,
+                  "unnecessary_rollbacks": wrong.get("rollback", 0)}
+    res["error_directions"] = err
+    infra_cases = [c for c in table if table[c]["infra_failures"]]
+    res["infrastructure_failures"] = {"cases": len(infra_cases), "detail": {c: table[c]["infra_failures"] for c in infra_cases}}
+    clean = [c for c in fault if c not in infra_cases]
+    res["sensitivity_excluding_infra_failures"] = {"n": len(clean), "summary": summary(sc, clean),
+                                                   "H17_2": compare(sc, "AAF-14", EXPERTS + FIXED, clean)}
     design = {c: table[c]["design"] for c in table}
     res["design_bootstrap_AAF14_minus"] = {b: design_bootstrap(sc, "AAF-14", b, fault, design) for b in EXPERTS + FIXED + LLM + ["PL-B", "AAF-15"]}
     # grid-weighted accuracy (item 9): each sampled design weighted by its stratum's grid size / designs sampled from it

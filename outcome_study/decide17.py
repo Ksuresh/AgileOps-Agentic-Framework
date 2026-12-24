@@ -101,6 +101,32 @@ def opaque(x: str) -> str:
     return hashlib.sha256(("aaf-s17:" + x).encode()).hexdigest()[:10]
 
 
+def industry_and_ablation(ev: dict) -> dict:
+    """Amendment 2. Industry-default deciders: Canary (Flagger's documented builtin checks: request success rate >= 99%
+    and request duration <= 500 ms, else roll back; p95 stands in for the p99 we do not measure), SecGate (admission
+    policy: block a release with a critical CVE or an exposed secret; blocking restores the previous release) and
+    Pipeline (SecGate, then Canary). Ablations of v1.4 on Study 17: base rules (v1.1, no R1/R2), v1.4 without R1,
+    v1.4 without R2."""
+    from orchestrator.severity import severity_scores
+    rr = bool((ev.get("deploy") or {}).get("recent_release"))
+    sre, sec = ev.get("sre") or {}, ev.get("sec") or {}
+    bad_canary = rr and ((sre.get("error_rate_pct") or 0) > 1.0 or (sre.get("p95_latency_ms") or 0) > 500
+                         or (sre.get("availability_pct") is not None and sre["availability_pct"] < 99))
+    bad_sec = rr and ((sec.get("critical_cves") or 0) > 0 or bool(sec.get("policy_violation")))
+    out = {"Canary": "Rollback to stable deployment" if bad_canary else "No action (observe)",
+           "SecGate": "Block release and fix pipeline" if bad_sec else "No action (observe)"}
+    out["Pipeline"] = out["SecGate"] if bad_sec else out["Canary"]
+    d = V14(copy.deepcopy(ev))
+    base = d.get("v11_action", d["selected_action"])
+    rule = d.get("v14_rule") or ""
+    out["Abl-base"] = base
+    sec_material = severity_scores(copy.deepcopy(ev))["security"] > 0
+    cost_only = {"Scale adjustment", "Review scaling policy", "No action (observe)"}
+    out["Abl-noR1"] = ("Patch or block release" if sec_material and base in cost_only else base) if rule.startswith("R1") else d["selected_action"]
+    out["Abl-noR2"] = base if rule.startswith("R2") else d["selected_action"]
+    return out
+
+
 def deterministic_rows(v: dict) -> list[dict]:
     ev = v["evidence"]
     rows = {"B1-14": V14(copy.deepcopy(ev))["selected_action"], "B2-14": D.b2(v, V14),
@@ -112,6 +138,7 @@ def deterministic_rows(v: dict) -> list[dict]:
     rows["BlockAnyCVE"] = "Patch or block release" if anysec else "No action (observe)"
     for name, block in D.BLOCK_OF.items():
         rows[name + "-14"] = V14({block: copy.deepcopy(ev[block])})["selected_action"]
+    rows.update(industry_and_ablation(ev))
     return [{"decider": k, "case": v["id"], "variant": v["variant"], "run": 0, "action": str(a), "error": None} for k, a in rows.items()]
 
 

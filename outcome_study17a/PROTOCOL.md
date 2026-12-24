@@ -150,3 +150,27 @@ appended below.
 18. Action definitions: patch also replaces an image with lower-severity findings; scale makes no change when CPU use
     cannot be measured.
 19. Workflow for the implementation checks: .github/workflows/outcome-checks17.yml (trigger outcome_study17a/CHECKS_RUN).
+
+## Amendment 2 (24 Dec 2026, before calibration, any measurement or any decision; from the journal-checklist sanity review)
+1. Industry-default deciders (deterministic): Canary - Flagger's documented builtin checks (request success rate >= 99%,
+   request duration <= 500 ms; our p95 stands in for its p99), roll back after a recent release otherwise; SecGate - an
+   admission policy that blocks a release carrying a critical CVE or an exposed secret (blocking restores the previous
+   release); Pipeline - SecGate, then Canary. New family H17.7: AAF-14 vs Canary, SecGate, Pipeline, Holm over 3.
+2. Ablation on Study 17 (deterministic, descriptive, unadjusted McNemar vs AAF-14): base rules v1.1 (no R1, no R2),
+   v1.4 without R1, v1.4 without R2, rules alone (B1-14).
+3. Error directions, every decider: wrong decisions by the action chosen; unnecessary rollbacks; missed rollbacks
+   (rollback the only O1-correct action).
+4. Infrastructure failures: a measured state whose release should start (no crash modifier) that did not roll out or never
+   served 5 consecutive HTTP 200 within the warm-up cap. All measured states are kept in the primary analysis (as Studies
+   9-16); the cases and states are listed, and H17.2 and the fault-case summary are repeated without those cases.
+5. Data freezing: revision_2026/hash_manifest.py writes MANIFEST.sha256 for each study folder after each data commit.
+6. Stop and decision rules, written before data:
+   a. Validity: if fewer than 80% of cases have identical O1 sets in both replicates, or more than 10% of cases have
+      infrastructure failures, Study 17 is reported as inconclusive for that application; no manuscript claim rests on it.
+   b. Generalisation: if the direction of any primary comparison (H17.1-H17.3, H17.6, H17.7) differs between Online
+      Boutique and Sock Shop, or Study 17a/b is inconclusive under (a), a third application is run under this same
+      protocol (Study 19, registered separately before it is run) before any manuscript is written.
+   c. Kill switch for the paper's framing: if AAF-14 is O1-correct in fewer fault cases than the best industry-default
+      decider (Pipeline) or than B6-14E-AD-GPT, the paper's primary claim is reframed around that result; it is not
+      softened or omitted.
+   d. Reporting: every pre-specified result is reported whatever its direction; post hoc analyses are labelled as such.

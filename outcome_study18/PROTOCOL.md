@@ -52,3 +52,8 @@ ordinary source labels and observation times on reliability fields, saturation n
 ids). H variants also hide noncritical_cves when critical CVEs are hidden. The flagged-vs-unflagged comparison uses the
 same cases: Study 17 withheld variants (AAF-14, B1-14, B2-14) vs Study 18 H variants (AAF, NONE, PLAY-S, AGENT).
 Cost and tool choice are reported per variant type.
+
+## Amendment 2 (24 Dec 2026, before any run)
+The deterministic arms' wall time (tool calls x the measured median latency of the corresponding read, i.e. zero model
+time) is reported beside the LLM investigator's model latency, calls and tokens. Validity: if more than 10% of AGENT runs
+fail after resumption, H18.1 is reported as inconclusive.
