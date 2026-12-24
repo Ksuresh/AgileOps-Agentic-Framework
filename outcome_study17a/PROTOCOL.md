@@ -369,3 +369,16 @@ conditions. Added and recorded:
    sensitivity analysis reports results without them, with the remaining sample composition and effect sizes.
 6. As for Online Boutique, Sock Shop replicate 2 starts after replicate 1 completes, with identical settings, so both
    applications follow the same procedure. Study 19 is not started; whether it is needed is decided after Studies 17-18.
+
+## Amendment 14 (24 Dec 2026; chronology of Amendment 13 and the runner-metadata difference; record only)
+1. Chronology. Online Boutique replicate 1 started at 01:53 UTC from commit 7c5319c. Amendment 13 was committed at
+   03:06 UTC (commit 40d49b0), after Online Boutique measurement began and before any outcome was inspected; Sock Shop
+   replicate 1 started after it (commit 3a03ab4). Amendment 13 is procedural and reporting only: it adds per-service
+   agreement reporting, runner-metadata logging and wording commitments. It changes no hypothesis, decision rule,
+   threshold, calibration value, case, comparator, oracle or acceptance criterion.
+2. Runner metadata. Online Boutique replicate 1 ran the workflow as at 7c5319c: it records image digests and final pod
+   state (Amendment 9) but not the in-job runner file added by Amendment 13. Its measurements are valid and are not rerun.
+   For those jobs, runner metadata is reconstructed after completion from GitHub's job records and logs (runner name and
+   id, labels, start and end times, runner image version from the "Set up job" log) by
+   revision_2026/export_runner_meta.py and stored in outcome_study17a/ci_logs/runner_api_rep1.json. Online Boutique
+   replicate 2 and both Sock Shop replicates have the in-job file as well. The paper notes this difference.
