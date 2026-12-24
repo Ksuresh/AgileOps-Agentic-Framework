@@ -195,3 +195,31 @@ appended below.
    unsupported numbers, claim-level faithfulness, readability) plus token cost; cap 2,000,000 tokens.
 7. Updated GPT-5.6 Luna caps (the author confirms the cost estimate before any GPT run; an arm the author declines is
    reported as not run): Study 17 deciders 8,000 calls / 5.5M tokens; injection 1,200 / 1.2M; explanations 2.0M tokens.
+
+## Amendment 4 (24 Dec 2026, before any measurement or decision; second external design review)
+1. Unit of analysis. The sample is 48 application-designs (24 per application) executed on two services each (96
+   executions). Primary tests (H17.1-H17.3, H17.6-H17.8) are now design-level: per design, d = executions AAF got
+   O1-correct minus executions the comparator got O1-correct; exact two-sided sign test over designs with d != 0; Holm
+   within each family. Execution-level McNemar tests, Wilson intervals and the design-cluster bootstrap are secondary.
+2. Description of the sample: stratified random sampling of a boundary-case benchmark (strata oversample known failure
+   conditions); not a representative sample of production incidents. Results are reported overall, per stratum and
+   grid-weighted.
+3. Primary analysis set: fault cases of the original sample only (strata S1, S2, S4: 37 fault designs, 74 executions).
+   The supplementary S1P sample (8 designs, 16 executions) is reported separately (summary; v1.5 vs v1.4) and in an
+   all-cases secondary aggregate (90 fault executions).
+4. Substitutions: the intended composition (cases.yaml) and the realised one (measurement files: design_previous,
+   design_current vs previous, current) are both recorded. Vuln -> secret and lowrisk -> stable fallbacks are as fixed in
+   the protocol; no case is excluded for substitution, and H17.2 and H17.3 are repeated without substituted cases.
+5. C1 is not assumed correct: for every case where v1.5 chose mitigate and v1.4 rollback, the measured violations of
+   both actions and the O1 set are reported. S1 results are split by the fault the release added (crash: C1 does not
+   apply, the remaining cross-domain trade-off; perf: C1 applies).
+6. C2 threshold: 3 restarts is the threshold v1.4's restart rule already uses for the current release, so both
+   releases are judged by the same rule; previous and current releases are observed by the same procedure (rollout,
+   warm-up until 5 consecutive HTTP 200 or 120 s, 45 s measurement; warm-up times recorded). Sensitivity: thresholds 2 and
+   5 (B1-15-C2t2, B1-15-C2t5), descriptive.
+7. Power, recomputed for the clustered design (revision_2026/power17.py; assumptions stated there: 37 designs, comparator
+   accuracy 0.75, within-design agreement 0.8): with Holm over 7, power is about 0.31 for a 20-point difference and about
+   0.78 for 25 points; over 3, 0.45 and 0.94. Differences under about 20 points are unlikely to be detected; such
+   results are reported as "not detected", never as equivalence.
+8. C3 stays rejected; the paper states that v1.5 does not resolve the missing-baseline problem (S3 results reported).
+9. Leave-one-domain-out is part of the protocol (Amendment 3, item 1; H17.8).

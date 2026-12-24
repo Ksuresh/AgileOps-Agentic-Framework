@@ -139,6 +139,14 @@ def deterministic_rows(v: dict) -> list[dict]:
     for name, block in D.BLOCK_OF.items():
         rows[name + "-14"] = V14({block: copy.deepcopy(ev[block])})["selected_action"]
     rows.update(industry_and_ablation(ev))
+    # Amendment 4: sensitivity of v1.5's C2 to its pre-release restart threshold (frozen value 3; also 2 and 5). The frozen
+    # rule is applied to evidence whose pre-release restart count is recoded to 3 if it reaches threshold t, else 0.
+    pre = (ev.get("deploy") or {}).get("restart_loops_pre_release")
+    for t in (2, 5):
+        e2 = copy.deepcopy(ev)
+        if pre is not None:
+            e2["deploy"]["restart_loops_pre_release"] = 3 if pre >= t else 0
+        rows[f"B1-15-C2t{t}"] = V15(e2)["selected_action"]
     # Amendment 3 (item 1): leave-one-domain-out - the v1.4 rules with one domain's evidence removed, mechanism unchanged
     for name, block in D.BLOCK_OF.items():
         rows["LODO-" + name.split("-")[1]] = V14({k: copy.deepcopy(b) for k, b in ev.items() if k != block})["selected_action"]

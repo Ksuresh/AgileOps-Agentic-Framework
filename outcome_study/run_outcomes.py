@@ -39,6 +39,7 @@ def resolve17(case: dict, cal: dict) -> dict:
     fills them by the written rules in outcome_study17*/PROTOCOL.md. A missing vulnerable image falls back to the secret
     modifier and a missing low-risk image to the stable image, as in Studies 15-16."""
     case = dict(case)
+    case["design_previous"], case["design_current"] = list(case["previous"]), list(case["current"])  # intended composition
     svc = cal["services"][case["slot"]]
     case["service"] = svc
     if case.get("perf_cpu") == "PERF":

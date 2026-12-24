@@ -86,7 +86,11 @@ def outcome_table(here: Path, cal: dict) -> dict:
                     infra.append(f"rep{rep}:{a}")
         gs = grid_stratum(case)
         measured_stratum = "S1P" if case.get("stratum") == "S1P" and s1p(case) else gs.split("_")[0]
+        added = set(case["current"]) - set(case["previous"])
         table[cid] = {"actions": acts, "O1": o1, "O2": o2, "n_reps": len(ds), "min_violations": best,
+                      "adds": "crash" if "crash" in added else ("perf" if "perf" in added else None),
+                      "substituted": bool(case.get("vuln_fallback") or case.get("lowrisk_fallback")),
+                      "intended": {"previous": case.get("design_previous", case["previous"]), "current": case.get("design_current", case["current"])},
                       "fault": bool(FAULT_MODS & set(case["current"])) or int(case["replicas"]) >= 5,
                       "stratum": measured_stratum, "design_stratum": case.get("stratum"), "service": svc,
                       "design": cid.split("-")[0][:2] + "-" + cid.split("-")[1], "none_has_violation": acts["none"]["n_violations"] > 0,
@@ -210,6 +214,32 @@ def compare(sc: dict, a: str, others: list[str], ids: list[str], adjust: bool = 
     return res
 
 
+def compare_designs(sc: dict, a: str, others: list[str], ids: list[str], design: dict, adjust: bool = True) -> dict:
+    """Amendment 4 (primary, cluster-aware): the unit is the sampled application-design (its NEW and ANCHOR executions
+    together). Per design, d = (executions a got O1-correct) - (executions b got O1-correct); exact two-sided sign test on
+    designs with d != 0; Holm over the full family (missing decider -> p = 1)."""
+    from math import comb
+    res = {}
+    for b in others:
+        if a not in sc or b not in sc:
+            res[b] = {"missing": True, "p_exact": 1.0, "n_designs": 0}
+            continue
+        per = defaultdict(int)
+        seen = set()
+        for i in ids:
+            if i in sc[a]["O1"] and i in sc[b]["O1"]:
+                per[design[i]] += int(sc[a]["O1"][i]) - int(sc[b]["O1"][i])
+                seen.add(design[i])
+        pos, neg = sum(1 for v in per.values() if v > 0), sum(1 for v in per.values() if v < 0)
+        n = pos + neg
+        p = min(1.0, 2 * sum(comb(n, k) for k in range(0, min(pos, neg) + 1)) / 2 ** n) if n else 1.0
+        res[b] = {"designs_a_better": pos, "designs_b_better": neg, "designs_tied": len(seen) - n, "n_designs": len(seen), "p_exact": p}
+    if adjust and res:
+        for b, p in zip(res, holm([r["p_exact"] for r in res.values()])):
+            res[b]["p_holm"] = p
+    return res
+
+
 def design_bootstrap(sc: dict, a: str, b: str, ids: list[str], design: dict, B: int = 10000) -> dict | None:
     """Sensitivity (item 9): cluster bootstrap over designs (NEW and ANCHOR copies of a design resampled together) of the
     difference in O1 accuracy a - b; seed 1717."""
@@ -245,15 +275,47 @@ def summary(sc: dict, ids: list[str]) -> dict:
 
 
 def analyse(table: dict, dec: dict) -> dict:
-    fault = sorted(c for c, t in table.items() if t["fault"])
+    # Amendment 4: primary analysis set = fault cases of the original sample (design strata S1, S2, S4; 37 designs, 74
+    # executions); the supplementary S1P sample is reported separately and in an all-cases secondary aggregate.
+    fault_all = sorted(c for c, t in table.items() if t["fault"])
+    fault = [c for c in fault_all if table[c]["design_stratum"] != "S1P"]
+    s1p = [c for c in fault_all if table[c]["design_stratum"] == "S1P"]
+    design = {c: table[c]["design"] for c in table}
     disc = [c for c in fault if table[c]["discriminating"]]
     sc = score(dec, table, sorted(table))
-    res = {"n_cases": len(table), "n_fault": len(fault), "n_discriminating_fault": len(disc),
+    res = {"n_cases": len(table), "n_fault": len(fault), "n_fault_designs": len({design[c] for c in fault}),
+           "n_fault_all_incl_S1P": len(fault_all), "n_discriminating_fault": len(disc),
            "replicate_O1_agreement": f"{sum(t['reps_agree_O1'] for t in table.values())}/{len(table)}",
            "fault_cases": summary(sc, fault), "discriminating": summary(sc, disc)}
     # H17.1 priority list vs AAF v1.4
     same = [c for c in fault if dec.get("PL-B", {}).get(c) and STATE_OF.get(dec["PL-B"][c]) == STATE_OF.get(dec.get("AAF-14", {}).get(c))]
     res["H17_1"] = {"same_action": f"{len(same)}/{len(fault)}", "mcnemar": compare(sc, "AAF-14", ["PL-B"], fault, adjust=False)}
+    # primary (Amendment 4): design-level sign tests; execution-level McNemar kept as secondary
+    res["primary_design_level"] = {"H17_1": compare_designs(sc, "AAF-14", ["PL-B"], fault, design, adjust=False),
+                                   "H17_2": compare_designs(sc, "AAF-14", EXPERTS + FIXED, fault, design),
+                                   "H17_3": compare_designs(sc, "AAF-14", LLM, fault, design),
+                                   "H17_6": compare_designs(sc, "AAF-15", ["AAF-14"], fault, design, adjust=False),
+                                   "H17_7": compare_designs(sc, "AAF-14", INDUSTRY, fault, design),
+                                   "H17_8": compare_designs(sc, "AAF-14", LODO, fault, design)}
+    res["S1P_supplementary"] = {"summary": summary(sc, s1p),
+                                "AAF-15_vs_AAF-14": compare_designs(sc, "AAF-15", ["AAF-14"], s1p, design, adjust=False),
+                                "B1-15_vs_B1-14": compare_designs(sc, "B1-15", ["B1-14"], s1p, design, adjust=False)}
+    res["all_cases_incl_S1P"] = summary(sc, fault_all)
+    subst = [c for c in fault if table[c].get("substituted")]  # Amendment 4: intended vs realised compositions
+    res["substitution"] = {"n_substituted_fault": len(subst), "cases": subst,
+                           "H17_2_without": compare_designs(sc, "AAF-14", EXPERTS + FIXED, [c for c in fault if c not in subst], design),
+                           "H17_3_without": compare_designs(sc, "AAF-14", LLM, [c for c in fault if c not in subst], design)}
+    c1 = {}  # Amendment 4: where v1.5 chose mitigate and v1.4 rollback, the measured consequences of both actions
+    for c in fault_all:
+        a15, a14 = STATE_OF.get(dec.get("B1-15", {}).get(c)), STATE_OF.get(dec.get("B1-14", {}).get(c))
+        if a15 == "mitigate" and a14 == "rollback":
+            acts = table[c]["actions"]
+            c1[c] = {"O1": table[c]["O1"], "mitigate_violations": acts["mitigate"]["violations"],
+                     "rollback_violations": acts["rollback"]["violations"], "stratum": table[c]["stratum"]}
+    res["C1_measured"] = c1
+    s1c = [c for c in fault_all if table[c]["stratum"] in ("S1", "S1P") and table[c]["adds"] == "crash"]
+    s1q = [c for c in fault_all if table[c]["stratum"] in ("S1", "S1P") and table[c]["adds"] == "perf"]
+    res["S1_by_added_fault"] = {"crash (C1 does not apply)": summary(sc, s1c), "perf": summary(sc, s1q)}
     res["H17_2"] = compare(sc, "AAF-14", EXPERTS + FIXED, fault)
     res["H17_3"] = compare(sc, "AAF-14", LLM, fault)
     res["H17_7_industry"] = compare(sc, "AAF-14", INDUSTRY, fault)
