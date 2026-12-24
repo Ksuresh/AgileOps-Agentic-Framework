@@ -1,0 +1,75 @@
+Creating cluster "aaf-ss" ...
+ • Ensuring node image (kindest/node:v1.31.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.31.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-aaf-ss"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-aaf-ss
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+Warning: spec.template.spec.nodeSelector[beta.kubernetes.io/os]: deprecated since v1.14; use "kubernetes.io/os" instead
+deployment.apps/carts created
+service/carts created
+deployment.apps/carts-db created
+service/carts-db created
+deployment.apps/catalogue created
+service/catalogue created
+deployment.apps/catalogue-db created
+service/catalogue-db created
+deployment.apps/front-end created
+service/front-end created
+deployment.apps/orders created
+service/orders created
+deployment.apps/orders-db created
+service/orders-db created
+deployment.apps/payment created
+service/payment created
+deployment.apps/queue-master created
+service/queue-master created
+deployment.apps/rabbitmq created
+service/rabbitmq created
+deployment.apps/session-db created
+service/session-db created
+deployment.apps/shipping created
+service/shipping created
+deployment.apps/user created
+service/user created
+deployment.apps/user-db created
+service/user-db created
+serviceaccount/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+service/metrics-server created
+deployment.apps/metrics-server created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+deployment.apps/metrics-server patched
+timed out waiting for the condition on deployments/carts
+timed out waiting for the condition on deployments/carts-db
+timed out waiting for the condition on deployments/catalogue
+timed out waiting for the condition on deployments/catalogue-db
+timed out waiting for the condition on deployments/front-end
+timed out waiting for the condition on deployments/orders
+timed out waiting for the condition on deployments/orders-db
+timed out waiting for the condition on deployments/payment
+timed out waiting for the condition on deployments/queue-master
+timed out waiting for the condition on deployments/rabbitmq
+timed out waiting for the condition on deployments/session-db
+timed out waiting for the condition on deployments/shipping
+timed out waiting for the condition on deployments/user
+timed out waiting for the condition on deployments/user-db
