@@ -369,6 +369,14 @@ def analyse(table: dict, dec: dict) -> dict:
             wsm[f"action_agreement_{b}"] = f"{len(same)}/{len(fault)}"
             wsm[f"disagreements_{b}"] = {c: {"AAF-14": dec["AAF-14"].get(c), b: dec[b].get(c), "O1": table[c]["O1"],
                                               "stratum": table[c]["stratum"]} for c in fault if c not in same}
+    # Amendment 16: layer-by-layer descriptive differences (no tests; outside the S17-WSM family). The step WSM-bonus ->
+    # Abl-base adds the interaction policy AND the materiality gate's escalate branch; cases where that branch applied
+    # (Abl-base chose Escalate) are counted so the two can be separated.
+    ladder = [("WSM", "WSM-bonus"), ("WSM-bonus", "Abl-base"), ("Abl-base", "B1-14"), ("B1-14", "AAF-14"), ("PL-B", "AAF-14")]
+    wsm["ladder_steps_descriptive"] = {f"{hi}_minus_{lo}": design_bootstrap(sc, hi, lo, fault, design)
+                                       for lo, hi in ladder if lo in sc and hi in sc}
+    wsm["abl_base_escalations_gate"] = {"fault_cases": [c for c in fault if dec.get("Abl-base", {}).get(c) == ESC],
+                                        "note": "where these occur, WSM-bonus vs Abl-base differs by the escalate branch as well as the interaction policy"}
     res["supplementary_WSM"] = wsm
     # error directions (Amendment 2): wrong decisions by the action chosen; missed rollbacks (rollback the only O1 action)
     err = {}

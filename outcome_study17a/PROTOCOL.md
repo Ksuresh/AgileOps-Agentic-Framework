@@ -409,3 +409,19 @@ so no arm isolates AAF's weighted scoring alone. Approved by the author and the 
    aggregation; WSM significantly better -> evidence the additional policy introduces errors; no significant difference
    -> "no accuracy difference detected at this sample size" (no equivalence claim); high action agreement -> weighted
    aggregation accounts for much of AAF's behaviour; disagreements are reported by stratum (conflict scenarios).
+
+## Amendment 16 (24 Dec 2026; before any Study 17 decision was computed; reviewer qualifications to Amendment 15)
+1. Wording: WSM is "constrained weighted-sum scoring using AAF's frozen eligibility conditions", not a policy-free MCDM
+   baseline. The eligibility filter (no Patch when security severity is zero, etc.) may itself encode governance
+   knowledge; the paper says so.
+2. The ladder is not strictly incremental at one step. The materiality gate's observe branch is equivalent in every layer
+   (it fires only when no domain is active, when WSM's eligibility filter also leaves only No action). Its escalate branch
+   (no usable evidence) is absent from WSM and WSM-bonus and present from Abl-base upward, so WSM-bonus -> Abl-base adds
+   the interaction policy and the escalate branch. The analysis lists the cases where Abl-base escalated; on 334 earlier
+   evidence snapshots (full, withheld, no-baseline variants) the escalate branch never fired.
+3. The 0-difference check of WSM-bonus against AAF's layer-2 choice (260 snapshots) is a software-verification result on
+   historical inputs, not evidence of decision effectiveness.
+4. Layer-by-layer steps (WSM -> WSM-bonus -> Abl-base -> B1-14 -> AAF-14, and the priority list vs AAF-14) are reported
+   descriptively (accuracy differences with design-cluster bootstrap intervals), outside the two registered S17-WSM tests.
+5. Amendments 10-16 and their implementation hashes are archived as a new version of the Zenodo record, with this
+   chronology; the version 1.0 and 1.1 archives are unchanged.
