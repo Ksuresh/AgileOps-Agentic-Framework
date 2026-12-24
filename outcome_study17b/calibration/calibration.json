@@ -1,0 +1,273 @@
+{
+  "application": "Weaveworks Sock Shop",
+  "services": {
+    "NEW": "catalogue",
+    "ANCHOR": "front-end"
+  },
+  "new_service_note": "no candidate qualified; written fallback used",
+  "candidate_checks": [
+    {
+      "service": "carts",
+      "url": "/cart",
+      "stable_rollout_ok": true,
+      "stable_serves": false,
+      "stable_warmup": {
+        "s": 121.3,
+        "ready": false
+      },
+      "stable_error_pct": 100.0,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": false
+    }
+  ],
+  "urls": {
+    "catalogue": "http://127.0.0.1:8080/catalogue",
+    "front-end": "http://127.0.0.1:8080/catalogue"
+  },
+  "p95_threshold_ms": {
+    "catalogue": 190.4159499999878,
+    "front-end": 372.28665399925376
+  },
+  "perf_cpu": {
+    "catalogue": "30m",
+    "front-end": "50m"
+  },
+  "vuln_images": {
+    "V1@catalogue": "docker.io/weaveworksdemos/catalogue:0.3.0",
+    "N@catalogue": "docker.io/weaveworksdemos/catalogue:0.3.1",
+    "V1@front-end": "docker.io/weaveworksdemos/front-end:0.3.3",
+    "N@front-end": null
+  },
+  "study17_calibration": {
+    "catalogue": {
+      "url": "/catalogue",
+      "healthy_p95_ms": [
+        101.94583199995577,
+        94.48335999991286,
+        95.2079749999939
+      ],
+      "healthy_error_pct": [
+        0.0,
+        0.027069093862082966,
+        0.021353833013025837
+      ],
+      "p95_threshold_ms": 190.4159499999878,
+      "stable": {
+        "image": "weaveworksdemos/catalogue:0.3.5",
+        "critical_cves": 2,
+        "noncritical_cves": 13
+      },
+      "vuln_scans": [
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.4",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.3",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.2",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.1",
+          "critical_cves": 2,
+          "noncritical_cves": 18
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.0",
+          "critical_cves": 3,
+          "noncritical_cves": 19,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.4",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.3",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.2",
+          "critical_cves": 2,
+          "noncritical_cves": 13
+        },
+        {
+          "image": "docker.io/weaveworksdemos/catalogue:0.3.1",
+          "critical_cves": 2,
+          "noncritical_cves": 18,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 183.24497599996903,
+          "error_rate_pct": 0.09276437847866419,
+          "violates": false
+        },
+        {
+          "cpu": "30m",
+          "p95_ms": 212.19680000012886,
+          "error_rate_pct": 0.0,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "docker.io/weaveworksdemos/catalogue:0.3.0",
+        "N": "docker.io/weaveworksdemos/catalogue:0.3.1"
+      },
+      "perf_cpu": "30m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 6
+      }
+    },
+    "front-end": {
+      "url": "/catalogue",
+      "healthy_p95_ms": [
+        191.43617000008817,
+        176.00323299984666,
+        186.14332699962688
+      ],
+      "healthy_error_pct": [
+        0.0,
+        0.0,
+        0.011096316023080338
+      ],
+      "p95_threshold_ms": 372.28665399925376,
+      "stable": {
+        "image": "weaveworksdemos/front-end:0.3.12",
+        "critical_cves": 16,
+        "noncritical_cves": 135
+      },
+      "vuln_scans": [
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.11",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.10",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.9",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.8",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.7",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.6",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.3",
+          "critical_cves": 20,
+          "noncritical_cves": 168,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.11",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.10",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.9",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.8",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.7",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.6",
+          "critical_cves": 16,
+          "noncritical_cves": 135
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.5",
+          "critical_cves": 20,
+          "noncritical_cves": 170
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.4",
+          "critical_cves": 20,
+          "noncritical_cves": 170
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.3",
+          "critical_cves": 20,
+          "noncritical_cves": 168
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.1",
+          "critical_cves": 20,
+          "noncritical_cves": 167
+        },
+        {
+          "image": "docker.io/weaveworksdemos/front-end:0.3.0",
+          "critical_cves": 20,
+          "noncritical_cves": 167
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 1298.6660500000653,
+          "error_rate_pct": 0.0,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "docker.io/weaveworksdemos/front-end:0.3.3",
+        "N": null
+      },
+      "perf_cpu": "50m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 5
+      }
+    }
+  }
+}

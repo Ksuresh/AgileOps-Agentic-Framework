@@ -1,0 +1,30 @@
+candidate {"service": "carts", "url": "/cart", "stable_rollout_ok": true, "stable_serves": false, "stable_warmup": {"s": 121.3, "ready": false}, "stable_error_pct": 100.0, "crash_rollout_ok": false, "crash_error_pct": 100.0, "qualifies": false}
+catalogue perf {'cpu': '50m', 'p95_ms': 183.24497599996903, 'error_rate_pct': 0.09276437847866419, 'violates': False}
+catalogue perf {'cpu': '30m', 'p95_ms': 212.19680000012886, 'error_rate_pct': 0.0, 'violates': True}
+catalogue {"V1": "docker.io/weaveworksdemos/catalogue:0.3.0", "N": "docker.io/weaveworksdemos/catalogue:0.3.1"} 30m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 6}
+front-end perf {'cpu': '50m', 'p95_ms': 1298.6660500000653, 'error_rate_pct': 0.0, 'violates': True}
+front-end {"V1": "docker.io/weaveworksdemos/front-end:0.3.3", "N": null} 50m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 5}
+{
+  "services": {
+    "NEW": "catalogue",
+    "ANCHOR": "front-end"
+  },
+  "urls": {
+    "catalogue": "http://127.0.0.1:8080/catalogue",
+    "front-end": "http://127.0.0.1:8080/catalogue"
+  },
+  "p95_threshold_ms": {
+    "catalogue": 190.4159499999878,
+    "front-end": 372.28665399925376
+  },
+  "perf_cpu": {
+    "catalogue": "30m",
+    "front-end": "50m"
+  },
+  "vuln_images": {
+    "V1@catalogue": "docker.io/weaveworksdemos/catalogue:0.3.0",
+    "N@catalogue": "docker.io/weaveworksdemos/catalogue:0.3.1",
+    "V1@front-end": "docker.io/weaveworksdemos/front-end:0.3.3",
+    "N@front-end": null
+  }
+}
