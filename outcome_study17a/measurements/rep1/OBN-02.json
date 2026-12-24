@@ -1,0 +1,258 @@
+{
+ "case": {
+  "id": "OBN-02",
+  "slot": "NEW",
+  "stratum": "S1",
+  "previous": [
+   "crash",
+   "secret"
+  ],
+  "current": [
+   "feature",
+   "perf"
+  ],
+  "replicas": 1,
+  "load": "normal",
+  "perf_cpu": "50m",
+  "design_previous": [
+   "crash",
+   "secret"
+  ],
+  "design_current": [
+   "feature",
+   "perf"
+  ],
+  "service": "cartservice"
+ },
+ "load": 20,
+ "rep": "1",
+ "snapshot": {
+  "http": {
+   "started_utc": "2026-12-24T02:05:48.469567+00:00",
+   "finished_utc": "2026-12-24T02:06:34.506815+00:00",
+   "requests": 15338,
+   "successes": 0,
+   "failures": 15338,
+   "error_rate_pct": 100.0,
+   "availability_pct": 0.0,
+   "latency_p50_ms": 53.42759300003763,
+   "latency_p95_ms": 99.94996099999298,
+   "latency_p99_ms": 105.35566800001561,
+   "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+  },
+  "replicas": 1,
+  "cpu_request_m": 50.0,
+  "cpu_limit_m": 50.0,
+  "footprint_cpu_m": 50.0,
+  "cpu_used_per_pod_m": 50.0,
+  "utilisation_of_request": 1.0,
+  "saturation_pct": 100.0,
+  "restarts": 5,
+  "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+  "critical_cves_total": 0,
+  "critical_cves_new": 0,
+  "secret_in_config": false,
+  "noncritical_cves": 53,
+  "feature_delivered": true,
+  "release": "feature,perf",
+  "pre_release": {
+   "p95_ms": 99.36300800006848,
+   "error_rate_pct": 100.0,
+   "restarts": 6,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "window_utc": [
+    "2026-12-24T02:01:41.395917+00:00",
+    "2026-12-24T02:02:26.826649+00:00"
+   ]
+  },
+  "release_applied_unix": 1798077749.2825017,
+  "window_utc": [
+   "2026-12-24T02:05:48.469567+00:00",
+   "2026-12-24T02:06:34.506815+00:00"
+  ],
+  "rollout_ok": true,
+  "warmup": {
+   "s": 120.5,
+   "ready": false
+  },
+  "recent_release": true,
+  "release_age_s": 245.7
+ },
+ "outcomes": {
+  "none": {
+   "http": {
+    "started_utc": "2026-12-24T02:18:37.050993+00:00",
+    "finished_utc": "2026-12-24T02:19:22.191920+00:00",
+    "requests": 15637,
+    "successes": 0,
+    "failures": 15637,
+    "error_rate_pct": 100.0,
+    "availability_pct": 0.0,
+    "latency_p50_ms": 58.51346599979479,
+    "latency_p95_ms": 99.55393300015203,
+    "latency_p99_ms": 104.44425900004717,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 41.0,
+   "utilisation_of_request": 0.82,
+   "saturation_pct": 82.0,
+   "restarts": 5,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 53,
+   "feature_delivered": true,
+   "release": "feature,perf",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 120.4,
+    "ready": false
+   }
+  },
+  "rollback": {
+   "http": {
+    "started_utc": "2026-12-24T02:32:02.573594+00:00",
+    "finished_utc": "2026-12-24T02:32:48.458614+00:00",
+    "requests": 17797,
+    "successes": 0,
+    "failures": 17797,
+    "error_rate_pct": 100.0,
+    "availability_pct": 0.0,
+    "latency_p50_ms": 50.25154899976769,
+    "latency_p95_ms": 97.60025300010966,
+    "latency_p99_ms": 101.49198999988585,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 100.0,
+   "cpu_limit_m": 200.0,
+   "footprint_cpu_m": 100.0,
+   "cpu_used_per_pod_m": null,
+   "utilisation_of_request": null,
+   "saturation_pct": null,
+   "restarts": 6,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 53,
+   "feature_delivered": false,
+   "release": "crash,secret",
+   "rollout_ok": false,
+   "warmup": {}
+  },
+  "patch": {
+   "http": {
+    "started_utc": "2026-12-24T02:41:06.138977+00:00",
+    "finished_utc": "2026-12-24T02:41:51.338379+00:00",
+    "requests": 3972,
+    "successes": 3972,
+    "failures": 0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "latency_p50_ms": 183.45177899982446,
+    "latency_p95_ms": 579.2685700002949,
+    "latency_p99_ms": 1205.9279410000272,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 27.0,
+   "utilisation_of_request": 0.54,
+   "saturation_pct": 54.0,
+   "restarts": 0,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 53,
+   "feature_delivered": true,
+   "release": "feature,perf",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 5.2,
+    "ready": true
+   }
+  },
+  "mitigate": {
+   "http": {
+    "started_utc": "2026-12-24T02:51:02.878513+00:00",
+    "finished_utc": "2026-12-24T02:51:47.983865+00:00",
+    "requests": 5727,
+    "successes": 5727,
+    "failures": 0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "latency_p50_ms": 154.5462700000826,
+    "latency_p95_ms": 206.67826600038097,
+    "latency_p99_ms": 280.18249499973535,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 200.0,
+   "cpu_limit_m": 500.0,
+   "footprint_cpu_m": 200.0,
+   "cpu_used_per_pod_m": 58.0,
+   "utilisation_of_request": 0.29,
+   "saturation_pct": 11.6,
+   "restarts": 0,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 53,
+   "feature_delivered": true,
+   "release": "feature,mitigated",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.6,
+    "ready": true
+   }
+  },
+  "scale": {
+   "http": {
+    "started_utc": "2026-12-24T03:03:51.503542+00:00",
+    "finished_utc": "2026-12-24T03:04:37.198305+00:00",
+    "requests": 15506,
+    "successes": 0,
+    "failures": 15506,
+    "error_rate_pct": 100.0,
+    "availability_pct": 0.0,
+    "latency_p50_ms": 80.76542499929928,
+    "latency_p95_ms": 99.72924799967586,
+    "latency_p99_ms": 104.6820019992083,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 2,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 100.0,
+   "cpu_used_per_pod_m": 39.833333333333336,
+   "utilisation_of_request": 0.7966666666666667,
+   "saturation_pct": 79.66666666666667,
+   "restarts": 9,
+   "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 53,
+   "feature_delivered": true,
+   "release": "feature,perf",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 120.4,
+    "ready": false
+   }
+  }
+ },
+ "wall_s": 4114.5
+}
