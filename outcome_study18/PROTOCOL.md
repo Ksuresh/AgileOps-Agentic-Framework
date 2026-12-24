@@ -75,3 +75,16 @@ Study 17's sample was enlarged (Study 17 Amendment 5: 168 executions, 84 designs
 measured Study 17 cases as before, so the variant count grows proportionally. Inference for H18.1 is design-level, as in
 Study 17 Amendment 4 (exact sign test over designs). GPT caps are revised at the GPT checkpoint with the author's
 approval.
+
+## Amendment 5 (24 Dec 2026, before any measurement or decision; final protocol clarifications)
+1. H18.3 (key comparison, supporting the original H2a): selective investigation (AAF: the sufficiency gate, then the same
+   investigator only where it fires) vs always-on investigation (AGENT), on the registered H, S, C variants. Reported:
+   accuracy of each and a design-level exact sign test; gate activation; missed investigations (gate silent, rules alone
+   wrong, always-on right); unneeded investigations (gate fired, rules alone already right); total tokens of each.
+   Single test, alpha 0.05.
+2. Aggregation. The three Qwen runs are combined per variant by majority of the scored state (ties: lowest-numbered
+   run), as in Study 17. Variants are not independent incidents: every test is design-level, with a design's NEW and
+   ANCHOR executions and all of its H/S/C variants combined into one difference. Sensitivity: each Qwen run scored on its
+   own (H18_1_per_run). Wilson intervals per variant type are descriptive.
+3. ALL fetches every tool and so exceeds the 3-call budget: it is an unconstrained reference, not a fair-budget
+   competitor, and it is not assumed to decide correctly (its accuracy is measured like every other arm's).

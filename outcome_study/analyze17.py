@@ -343,7 +343,13 @@ def analyse(table: dict, dec: dict) -> dict:
     res["sensitivity_excluding_infra_failures"] = {"n": len(clean), "summary": summary(sc, clean),
                                                    "H17_2": compare(sc, "AAF-14", EXPERTS + FIXED, clean)}
     design = {c: table[c]["design"] for c in table}
-    res["design_bootstrap_AAF14_minus"] = {b: design_bootstrap(sc, "AAF-14", b, fault, design) for b in EXPERTS + FIXED + LLM + ["PL-B", "AAF-15"]}
+    # Amendment 6: effect size (accuracy difference, AAF minus comparator) with design-cluster bootstrap CI for every
+    # comparison in every registered family
+    res["design_bootstrap_AAF14_minus"] = {b: design_bootstrap(sc, "AAF-14", b, fault, design)
+                                           for b in EXPERTS + FIXED + LLM + INDUSTRY + LODO + ABLATION + ["PL-B", "AAF-15", "B1-14"]}
+    res["key_comparisons"] = {"note": "Amendment 6: the comparisons that answer the thesis; all other families are supporting",
+                              "H17_2_single_domain": res["primary_design_level"]["H17_2"],
+                              "H17_3_agentic_only": res["primary_design_level"]["H17_3"]}
     # grid-weighted accuracy (item 9): each sampled design weighted by its stratum's grid size / designs sampled from it
     gsize = {"S1": 96, "S2": 96, "S4": 192}  # Amendment 5: fault-case weighting uses the S4 fault grid (192), not 240
     def weighted(d):

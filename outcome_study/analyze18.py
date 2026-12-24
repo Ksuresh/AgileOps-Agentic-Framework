@@ -91,6 +91,36 @@ def main() -> None:
         common = [i for i in ids if i in c.get(("AGENT", "v14"), {}) and i in c.get((b, "v14"), {})]
         sec[b] = dict(mcnemar(c[("AGENT", "v14")], c[(b, "v14")], common), n=len(common)) if common else None
     res["H18_secondary_AGENT_vs"] = sec
+    res["ALL_note"] = "ALL fetches every tool (exceeds the 3-call budget): unconstrained reference, not a fair-budget competitor"
+    # Amendment 5 (H18.3, key comparison for original H2a): selective (AAF: gate, then the same investigator) vs always-on
+    # (AGENT) on the registered H/S/C variants. Accuracy: design-level exact sign test; plus gate activation, missed and
+    # unneeded investigations, and total cost.
+    a_s, a_o = c.get(("AAF", "v14"), {}), c.get(("AGENT", "v14"), {})
+    n_none = c.get(("NONE", "v14"), {})
+    both = [i for i in ids if i in a_s and i in a_o]
+    per3 = defaultdict(int)
+    for i in both:
+        per3[dkey(i)] += int(a_s[i]) - int(a_o[i])
+    p3, n3 = sum(v > 0 for v in per3.values()), sum(v < 0 for v in per3.values())
+    tok = {x["id"]: x["tokens"] for x in rows_meta}
+    res["H18_3_selective_vs_always_on"] = {
+        "n_variants": len(both), "accuracy_selective": f"{sum(a_s[i] for i in both)}/{len(both)}",
+        "accuracy_always_on": f"{sum(a_o[i] for i in both)}/{len(both)}",
+        "designs_selective_better": p3, "designs_always_on_better": n3, "designs_tied": len(per3) - p3 - n3,
+        "p_exact": min(1.0, 2 * sum(comb(p3 + n3, k) for k in range(min(p3, n3) + 1)) / 2 ** (p3 + n3)) if p3 + n3 else 1.0,
+        "gate_activation": f"{sum(bool(gate.get(i)) for i in both)}/{len(both)}",
+        "missed_investigations": sum(1 for i in both if not gate.get(i) and i in n_none and not n_none[i] and a_o[i]),
+        "unneeded_investigations": sum(1 for i in both if gate.get(i) and i in n_none and n_none[i]),
+        "total_tokens_always_on": sum(tok.get(i, 0) for i in both),
+        "total_tokens_selective": sum(tok.get(i, 0) for i in both if gate.get(i))}
+    # Amendment 5: per-run sensitivity for the always-on investigator (each Qwen run scored on its own)
+    runs = defaultdict(dict)
+    for i, xs in rows.get(("AGENT", "v14"), {}).items():
+        for r_, a_ in xs:
+            if i in ids:
+                runs[r_][i] = STATE_OF.get(a_) in tables[variants[i]["study17"]][variants[i]["case17"]]["O1"]
+    res["H18_1_per_run"] = {r_: {"AGENT": f"{sum(d.values())}/{len(d)}",
+                                 "PLAY-S": f"{sum(c.get(('PLAY-S', 'v14'), {}).get(i, False) for i in d)}/{len(d)}"} for r_, d in sorted(runs.items())}
     res["AAF_gate_fired"] = {t: f"{sum(gate.get(i, False) for i, v in variants.items() if v['type'] == t)}/{sum(1 for v in variants.values() if v['type'] == t)}" for t in types}
     cost = {}
     for arm, m in meta.items():

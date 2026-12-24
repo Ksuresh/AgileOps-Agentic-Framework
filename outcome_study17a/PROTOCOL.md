@@ -242,3 +242,22 @@ appended below.
 7. Measurement uses more shards (NSHARDS set in the RUN file) to keep runner time per job unchanged. Study 18 is built
    on Study 17's measured cases and grows with it (see outcome_study18/PROTOCOL.md, Amendment 4). The GPT cost estimate
    and caps are revised at the GPT checkpoint, with the author's approval, before any GPT run.
+
+## Amendment 6 (24 Dec 2026, before any measurement or decision; final protocol clarifications from the external review)
+1. Key comparisons. The thesis is answered by H17.2 (AAF vs single-domain views) and H17.3 (AAF vs agentic-only
+   deciders), with Study 18's H18.3 (selective vs always-on investigation). All other families remain registered and are
+   reported as supporting. For every comparison in every family the effect size (accuracy difference, AAF minus
+   comparator) is reported with a 95% design-cluster bootstrap interval, alongside the design-level test.
+   Non-significance is never read as equivalence (Amendment 5, item 4).
+2. Leave-one-domain-out (H17.8): the removed domain's evidence block is absent from the snapshot (not marked missing).
+   The deciders are the v1.4 rules alone (deterministic_assessment_v14): no tools, no investigator, no fetch rule, so
+   removed evidence cannot be recovered. The rules read an absent block as no signal from that domain (checked on the
+   dry-run variants: no LODO arm produced Escalate).
+3. Strata are mutually exclusive by construction: assignment order S1, then S2, then S4, and no valid composition meets
+   both the S1 and S2 conditions (S1 needs a perf or crash fault the previous release lacked; S2 needs the same fault
+   type in both releases; a release cannot carry both perf and crash). Checked over all 432 compositions: 0 overlaps.
+   S1P is a subset of S1, drawn excluding designs already taken; the enlargement draw excludes all earlier designs.
+   Each application's 42 designs are distinct (verified).
+4. The explanation check (template T vs the reported prompt P1 vs the plain prompt P3, on the corrected records) and the
+   post-freeze integrity check (injection into the frozen action) remain registered as stated above (sections on
+   explanations and injection; Amendment 3, items 6 and 7).
