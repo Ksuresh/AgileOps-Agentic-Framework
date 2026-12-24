@@ -34,8 +34,9 @@ LLM = ["B6-14E-AD-GPT", "B5-AD-GPT", "B6-AD-GPT", "B6-14E-AD", "B5-AD", "B6-AD"]
 INDUSTRY = ["Canary", "SecGate", "Pipeline"]  # Amendment 2: H17.7 family
 LODO = ["LODO-DevOps", "LODO-SRE", "LODO-FinOps", "LODO-Sec"]  # Amendment 3: H17.8 family (leave one domain out)
 ABLATION = ["Abl-base", "Abl-noR1", "Abl-noR2"]
+SUPP_WSM = ["WSM", "WSM-bonus"]  # Amendment 15: supplementary family (Holm over 2), outside the original families
 ALL = (["AAF-14", "AAF-15", "B1-14", "B1-15", "B2-14", "B2-15", "B3-14", "PL-B", "PL"] + LLM + ["B5-ADR", "B5-ADR-GPT"] + EXPERTS + FIXED
-       + INDUSTRY + ABLATION + LODO + ["AlwaysNone"])
+       + INDUSTRY + ABLATION + LODO + ["AlwaysNone"] + SUPP_WSM)
 
 
 def mean(xs):
@@ -355,6 +356,20 @@ def analyse(table: dict, dec: dict) -> dict:
                                 "B5-ADR-GPT_vs_B5-AD-GPT": compare(sc, "B5-ADR-GPT", ["B5-AD-GPT"], fault, adjust=False),
                                 "AAF-14_vs": compare(sc, "AAF-14", ["B5-ADR", "B5-ADR-GPT"], fault, adjust=False)}
     res["ablation"] = compare(sc, "AAF-14", ABLATION + ["B1-14"], fault, adjust=False)
+    # Amendment 15: supplementary weighted-sum comparison (original families and Holm corrections unchanged)
+    wsm = {"design_level_holm2": compare_designs(sc, "AAF-14", SUPP_WSM, fault, design),
+           "execution_level": compare(sc, "AAF-14", SUPP_WSM, fault),
+           "effect_AAF14_minus": {b: design_bootstrap(sc, "AAF-14", b, fault, design) for b in SUPP_WSM if b in sc},
+           "summary": summary(sc, fault),
+           "ladder_O1": {d: (f"{sum(sc[d]['O1'][c] for c in fault if c in sc[d]['O1'])}/{sum(1 for c in fault if c in sc[d]['O1'])}" if d in sc else None)
+                         for d in ["WSM", "WSM-bonus", "Abl-base", "B1-14", "AAF-14"]}}
+    for b in SUPP_WSM:
+        if b in dec and "AAF-14" in dec:
+            same = [c for c in fault if STATE_OF.get(dec[b].get(c)) == STATE_OF.get(dec["AAF-14"].get(c))]
+            wsm[f"action_agreement_{b}"] = f"{len(same)}/{len(fault)}"
+            wsm[f"disagreements_{b}"] = {c: {"AAF-14": dec["AAF-14"].get(c), b: dec[b].get(c), "O1": table[c]["O1"],
+                                              "stratum": table[c]["stratum"]} for c in fault if c not in same}
+    res["supplementary_WSM"] = wsm
     # error directions (Amendment 2): wrong decisions by the action chosen; missed rollbacks (rollback the only O1 action)
     err = {}
     for d in ALL:

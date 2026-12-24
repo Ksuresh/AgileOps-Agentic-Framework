@@ -382,3 +382,30 @@ conditions. Added and recorded:
    id, labels, start and end times, runner image version from the "Set up job" log) by
    revision_2026/export_runner_meta.py and stored in outcome_study17a/ci_logs/runner_api_rep1.json. Online Boutique
    replicate 2 and both Sock Shop replicates have the in-job file as well. The paper notes this difference.
+
+## Amendment 15 (24 Dec 2026; during measurement, before any Study 17 decision was computed and before any outcome was inspected)
+Supplementary weighted-sum comparator, added because the literature review (multi-criteria decision-making) and a code
+inspection showed a comparator gap: the existing "base rules" arm (Abl-base, v1.1) still includes the interaction policy,
+so no arm isolates AAF's weighted scoring alone. Approved by the author and the external reviewer.
+1. Arms (deterministic; same evidence, candidate actions and oracle as the rules-only arms; no investigator, retrieval or
+   LLM; weights not tuned on Study 17 data):
+   - WSM: argmax over eligible actions of 0.4 x performance + 0.3 x cost-efficiency + 0.3 x risk reduction, using AAF's
+     frozen severities and action components (orchestrator/severity.py, orchestrator/utility.py).
+     Retained: the eligibility filter (an action is a candidate only if its domain has non-zero severity; no active
+     domain -> No action), a feasibility constraint rather than a priority between domains.
+     Removed: the action-fit bonus (its dominant-domain terms and the +0.24 for Patch when security >= 0.20 encode
+     governance priorities); the materiality gate's escalate branch (AAF's missing-evidence rule); the interaction
+     policy (v1.1); R1 and R2 (v1.4).
+     Ties: highest utility, then the fixed action order of _action_components.
+   - WSM-bonus (diagnostic): WSM plus the action-fit bonus, i.e. AAF's layer 2 alone. Verified to reproduce AAF's own
+     layer-2 choice (deterministic_assessment()["base_action"]) on all 260 earlier evidence snapshots where AAF's gate
+     acted (0 differences).
+   Together with Abl-base (+ interaction policy) and B1-14 / AAF-14 (+ R1, R2), this gives a decomposition ladder.
+2. Statistics: a separately identified supplementary family "S17-WSM" (AAF-14 vs WSM, AAF-14 vs WSM-bonus), design-level
+   exact sign tests with Holm over these 2; effect sizes with 95% design-cluster bootstrap intervals; O1/O2 accuracy;
+   action agreement with AAF-14 and the list of disagreement cases. The original primary comparisons, families, Holm
+   corrections and power analysis are unchanged; WSM is not added to any original family.
+3. Interpretation is registered now: AAF significantly better -> evidence the interaction rules add value beyond weighted
+   aggregation; WSM significantly better -> evidence the additional policy introduces errors; no significant difference
+   -> "no accuracy difference detected at this sample size" (no equivalence claim); high action agreement -> weighted
+   aggregation accounts for much of AAF's behaviour; disagreements are reported by stratum (conflict scenarios).

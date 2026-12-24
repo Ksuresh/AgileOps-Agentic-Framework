@@ -101,6 +101,31 @@ def opaque(x: str) -> str:
     return hashlib.sha256(("aaf-s17:" + x).encode()).hexdigest()[:10]
 
 
+def wsm_only(ev: dict, with_bonus: bool = False) -> str:
+    """Amendment 15: supplementary weighted-sum comparator. Uses AAF's frozen domain severities, action components and
+    weights (0.4 performance, 0.3 cost-efficiency, 0.3 risk reduction; orchestrator/utility.py, agentic_experiments/hybrid.py)
+    on the same evidence. RETAINED: the eligibility filter (an action is a candidate only if its domain has a non-zero
+    severity; with no active domain the only candidate is No action) - a feasibility constraint, not a priority between
+    domains. REMOVED: the action-fit bonus (dominant-domain and security >= 0.20 terms encode governance priorities), the
+    materiality gate's escalate branch (AAF's missing-evidence rule), the interaction policy (v1.1) and R1/R2 (v1.4). No
+    investigator, retrieval or LLM. Ties: highest utility, then the fixed action order of _action_components.
+    with_bonus=True adds the action-fit bonus back (diagnostic arm WSM-bonus = AAF's layer 2 alone). Weights are not
+    tuned on Study 17 data."""
+    from orchestrator.severity import severity_scores
+    from orchestrator.utility import _action_components, _action_fit_bonus, _evidence_supported_actions, utility_score
+    e = copy.deepcopy(ev)
+    sev = severity_scores(e)
+    comps = _action_components(e)
+    order = list(comps)
+    allowed = _evidence_supported_actions(sev)
+    scored = []
+    for a, (perf, ce, rr) in comps.items():
+        if a in allowed:
+            u = utility_score(perf, ce, rr, (0.4, 0.3, 0.3)) + (_action_fit_bonus(a, sev) if with_bonus else 0.0)
+            scored.append((-round(u, 10), order.index(a), a))
+    return min(scored)[2]
+
+
 def industry_and_ablation(ev: dict) -> dict:
     """Amendment 2. Industry-default deciders: Canary (Flagger's documented builtin checks: request success rate >= 99%
     and request duration <= 500 ms, else roll back; p95 stands in for the p99 we do not measure), SecGate (admission
@@ -124,6 +149,8 @@ def industry_and_ablation(ev: dict) -> dict:
     cost_only = {"Scale adjustment", "Review scaling policy", "No action (observe)"}
     out["Abl-noR1"] = ("Patch or block release" if sec_material and base in cost_only else base) if rule.startswith("R1") else d["selected_action"]
     out["Abl-noR2"] = base if rule.startswith("R2") else d["selected_action"]
+    out["WSM"] = wsm_only(ev)  # Amendment 15 (supplementary)
+    out["WSM-bonus"] = wsm_only(ev, with_bonus=True)
     return out
 
 
