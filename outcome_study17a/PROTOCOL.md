@@ -340,3 +340,13 @@ the written rules; nothing is changed. Recorded for the paper:
    stable image, as in Studies 9-16.
 4. Crash checks: both services fail to roll out, 100% storefront errors (6 and 5 restarts).
 Sock Shop measurement starts only with the author's approval, with the same conditions as Amendment 9.
+
+## Amendment 12 (24 Dec 2026; registry record, no change to the protocol)
+Zenodo version 1.1, DOI 10.5281/zenodo.25586820, published 24 Dec 2026, before any outcome was inspected: the same frozen
+files as version 1.0 (commit 9ad5287) plus the five calibration files listed in outcome_study17a/MANIFEST.sha256 (RUN with
+MODE=calibrate and four calibration logs), a corrected README (only README.md, COMMIT_HISTORY.txt and SHA256SUMS.txt are
+generated for the archive; every other file matches the commit byte for byte), and, as a separate companion file, the
+authors' framing sheet revised 24 Dec after the frozen commit (not part of it). Zip SHA256
+3f74d9b271c3335d6fe1287c9ca08f40d901acce9a3f752c9995f8c0d1536bd8; companion SHA256
+fed4ede7ad7cfcb2c6ddfe9ba4f30a090069655e1f19627b002ef473e3ec5664. Version 1.0 (10.5281/zenodo.25586340) remains the
+earliest timestamp.
