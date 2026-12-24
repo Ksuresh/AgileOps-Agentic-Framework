@@ -140,6 +140,30 @@ def load_decisions(here: Path, rule: str = "primary") -> dict:
     return {d: {c: maj_state(xs) for c, xs in cs.items()} for d, cs in dec.items()}
 
 
+def single_runs(here: Path, table: dict, prefix: str = "") -> dict:
+    """Amendment 8: for every multi-run (LLM) decider, each run scored on its own on the primary fault set (original
+    strata, no S1P): O1 accuracy per run and the mean, beside the majority-vote result. Practical single-run comparison."""
+    raw = defaultdict(lambda: defaultdict(dict))
+    ddir = here / "decisions"
+    for f in [*sorted(ddir.glob("llm_shard_*.jsonl")), ddir / "gpt_rows.jsonl", ddir / "b3_derived.jsonl"]:
+        if f.exists():
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    if r.get("error") is None and r.get("action"):
+                        raw[r["decider"]][r.get("run", 0)][prefix + r["case"]] = r["action"]
+    prim = {c for c, t in table.items() if t["fault"] and t["design_stratum"] != "S1P"}
+    out = {}
+    for d, runs in raw.items():
+        per = {}
+        for run, acts in sorted(runs.items()):
+            ids = [c for c in acts if c in prim]
+            per[run] = round(sum(STATE_OF.get(acts[c]) in table[c]["O1"] for c in ids) / len(ids), 3) if ids else None
+        vals = [v for v in per.values() if v is not None]
+        out[d] = {"runs": len(runs), "O1_per_run": per, "O1_mean_single_run": round(sum(vals) / len(vals), 3) if vals else None}
+    return out
+
+
 def derive_b3(here: Path) -> None:
     """Amendment 3 (item 4): B3-14, always-on investigation with the rules deciding. For every completed B5-AD run (agents
     always invoked, Qwen3-8B), the v1.4 rules decide on the evidence merged with every tool result the agents retrieved
@@ -351,15 +375,34 @@ def analyse(table: dict, dec: dict) -> dict:
                               "H17_2_single_domain": res["primary_design_level"]["H17_2"],
                               "H17_3_agentic_only": res["primary_design_level"]["H17_3"]}
     # grid-weighted accuracy (item 9): each sampled design weighted by its stratum's grid size / designs sampled from it
-    gsize = {"S1": 96, "S2": 96, "S4": 192}  # Amendment 5: fault-case weighting uses the S4 fault grid (192), not 240
+    # Amendment 8: inverse-inclusion-probability weights by SAMPLING stratum. S4 was sampled as two strata: with a fault
+    # modifier (192 grid designs) and without one (48; half of them are over-provisioned, i.e. cost faults). A design's
+    # weight = grid size of its sampling stratum / designs of that stratum in the primary set, per application (each
+    # application sampled independently from the same grid); the pooled value is the mean of the two applications'
+    # estimates. S1P (drawn separately) is outside the primary set and its effect on S1 inclusion probabilities is ignored.
+    GRID = {"S1": 96, "S2": 96, "S4_fault": 192, "S4_nofault": 48}
+    def samp_stratum(c):
+        s = table[c]["design_stratum"]
+        if s != "S4":
+            return s
+        return "S4_fault" if FAULT_MODS & set(table[c]["intended"]["current"]) else "S4_nofault"
+    def app_of(c):
+        return c.split(":")[-1][:2]
     def weighted(d):
-        num = den = 0.0
-        for s, n_grid in gsize.items():
-            ids = [c for c in fault if table[c]["design_stratum"] == s and c in sc.get(d, {}).get("O1", {})]
-            if ids:
-                w = n_grid / len(ids)
-                num += w * sum(sc[d]["O1"][c] for c in ids); den += w * len(ids)
-        return round(num / den, 3) if den else None
+        est = []
+        for app in sorted({app_of(c) for c in fault}):
+            ids_app = [c for c in fault if app_of(c) == app]
+            n_des = defaultdict(set)
+            for c in ids_app:
+                n_des[samp_stratum(c)].add(table[c]["design"])
+            num = den = 0.0
+            for c in ids_app:
+                if c in sc.get(d, {}).get("O1", {}):
+                    w = GRID[samp_stratum(c)] / len(n_des[samp_stratum(c)])
+                    num += w * sc[d]["O1"][c]; den += w
+            if den:
+                est.append(num / den)
+        return round(sum(est) / len(est), 3) if est else None
     res["grid_weighted_O1_fault"] = {d: weighted(d) for d in ALL if d in sc}
     res["fault_cases_where_none_violates"] = f"{sum(table[c]['none_has_violation'] for c in fault)}/{len(fault)}"
     res["cases_with_2_replicates"] = f"{sum(t['n_reps'] == 2 for t in table.values())}/{len(table)}"
@@ -409,7 +452,13 @@ def main() -> None:
         derive_b3(here)
         tables[d], decs[d] = outcome_table(here, cal), load_decisions(here)
         res = analyse(tables[d], decs[d])
-        res["llm_cost"] = llm_cost(here)
+        res["llm_cost"] = llm_cost(here)  # totals over ALL runs: the cost of the majority-vote result (Amendment 8)
+        for name, cst in res["llm_cost"].items():
+            n_runs = max(1, len({r for r in single_runs(here, tables[d]).get(name, {}).get("O1_per_run", {})}))
+            cst["runs"] = n_runs
+            cst["tokens_per_single_run"] = round(cst["tokens"] / n_runs)
+            cst["calls_per_single_run"] = round(cst["calls"] / n_runs)
+        res["single_run_performance"] = single_runs(here, tables[d])
         (here / "analysis17.json").write_text(json.dumps(res, indent=1, default=str))
         print(d, json.dumps({k: res[k] for k in ("n_cases", "n_fault", "n_discriminating_fault", "H17_1")}, default=str))
     pooled_t = {f"{d}:{c}": t for d in DIRS for c, t in tables[d].items()}

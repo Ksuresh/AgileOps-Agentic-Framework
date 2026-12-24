@@ -125,8 +125,31 @@ def main() -> None:
         "total_tool_calls_selective": round(sum(tools_n.get(i, 0) for i in both if gate.get(i)), 1),
         "total_wall_s_always_on": round(sum(lat.get(i, 0) for i in both) / 1000, 1),
         "total_wall_s_selective": round(sum(lat.get(i, 0) for i in both if gate.get(i)) / 1000, 1),
-        "note": "per-variant means over the three Qwen runs; selective pays only where its gate fired (the gate itself is "
-                "deterministic, no LLM call); money cost for the GPT arm = tokens x published price on the run date"}
+        "note": "per-variant means over the three Qwen runs (= single-run cost); selective pays only where its gate fired (the "
+                "gate itself is deterministic, no LLM call); money cost for the GPT arm = tokens x published price on the run date"}
+    h3 = res["H18_3_selective_vs_always_on"]
+    # Study 18 Amendment 7: the majority-vote result costs all three runs; single-run accuracy and cost reported separately
+    h3["majority_vote_cost_all_runs"] = {"runs": nrun, "tokens_always_on": round(h3["total_tokens_always_on"] * nrun),
+                                         "tokens_selective": round(h3["total_tokens_selective"] * nrun),
+                                         "llm_calls_always_on": round(h3["total_llm_calls_always_on"] * nrun),
+                                         "llm_calls_selective": round(h3["total_llm_calls_selective"] * nrun)}
+    # Study 18 Amendment 7: observed accuracy difference (selective minus always-on) with a 95% design-cluster bootstrap
+    # interval (10,000 resamples of designs, seed 1818). A non-significant test does not establish equal accuracy.
+    import random as _r
+    rng = _r.Random(1818)
+    dsg = defaultdict(lambda: [0, 0])
+    for i in both:
+        dsg[dkey(i)][0] += int(a_s[i]) - int(a_o[i]); dsg[dkey(i)][1] += 1
+    keys = list(dsg)
+    diff = sum(v[0] for v in dsg.values()) / max(1, sum(v[1] for v in dsg.values()))
+    boots = []
+    for _ in range(10000):
+        smp = [dsg[keys[rng.randrange(len(keys))]] for _ in keys]
+        n_ = sum(v[1] for v in smp)
+        boots.append(sum(v[0] for v in smp) / n_ if n_ else 0.0)
+    boots.sort()
+    h3["accuracy_difference_selective_minus_always_on"] = {"diff": round(diff, 3), "ci95": [round(boots[249], 3), round(boots[9749], 3)] if keys else None,
+                                                           "n_designs": len(keys)}
     # Amendment 5: per-run sensitivity for the always-on investigator (each Qwen run scored on its own)
     runs = defaultdict(dict)
     for i, xs in rows.get(("AGENT", "v14"), {}).items():
@@ -135,6 +158,11 @@ def main() -> None:
                 runs[r_][i] = STATE_OF.get(a_) in tables[variants[i]["study17"]][variants[i]["case17"]]["O1"]
     res["H18_1_per_run"] = {r_: {"AGENT": f"{sum(d.values())}/{len(d)}",
                                  "PLAY-S": f"{sum(c.get(('PLAY-S', 'v14'), {}).get(i, False) for i in d)}/{len(d)}"} for r_, d in sorted(runs.items())}
+    single = {}
+    for r_, d_ in sorted(runs.items()):
+        sel = {i: (d_[i] if gate.get(i) else n_none.get(i)) for i in d_ if i in both}
+        single[r_] = {"always_on": f"{sum(d_[i] for i in sel)}/{len(sel)}", "selective": f"{sum(bool(v) for v in sel.values())}/{len(sel)}"}
+    h3["single_run_accuracy"] = single
     res["AAF_gate_fired"] = {t: f"{sum(gate.get(i, False) for i, v in variants.items() if v['type'] == t)}/{sum(1 for v in variants.values() if v['type'] == t)}" for t in types}
     cost = {}
     for arm, m in meta.items():

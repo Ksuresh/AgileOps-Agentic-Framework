@@ -280,3 +280,17 @@ appended below.
    points over 7 comparisons; 0.47, 0.87 and 1.0 over 3. Smaller differences can still reach significance, with lower
    probability. A non-significant result is reported as "not detected at this sample size", with its effect size and
    interval, never as equivalence.
+
+## Amendment 8 (24 Dec 2026, before any measurement or decision; final cautions from the external review)
+1. Grid-weighted accuracy uses inverse inclusion probabilities by sampling stratum: S1 (96 grid designs), S2 (96), S4 with
+   a fault modifier (192) and S4 without one (48, half of them over-provisioned and therefore cost faults). Weight of a
+   primary design = grid size of its sampling stratum / designs of that stratum in the primary set, per application; the
+   pooled figure is the mean of the two applications' estimates. The over-provisioned Online Boutique design is weighted
+   from the 48-design stratum, not the 192-design one. S1P's effect on S1 inclusion probabilities is ignored (stated).
+   This replaces Amendment 5, item 6.
+2. Repeated LLM runs: the majority-vote result is reported with the cost of all its runs (tokens and calls summed over
+   the three runs). Single-run performance (each run scored on its own, and the mean) and single-run cost are reported
+   separately, as the practical deployment comparison.
+3. Leave-one-domain-out evaluates evidence removal under AAF's existing missing-evidence semantics: an absent block is
+   read as no signal from that domain. It does not evaluate every possible cross-domain governance mechanism (for
+   example, one that escalates when a domain is silent); the paper states this.

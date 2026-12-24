@@ -102,3 +102,11 @@ approval.
    whatever its number of variants.
 3. Supersedes "ALL (every tool; upper bound)" in the arms list above: ALL is an unconstrained retrieval reference. It is
    neither a guaranteed accuracy upper bound nor an equal-budget competitor.
+
+## Amendment 7 (24 Dec 2026, before any measurement or decision; final cautions)
+1. H18.3 interpretation: the observed accuracy difference (selective minus always-on) is reported with a 95%
+   design-cluster bootstrap interval (10,000 resamples of designs, seed 1818). A non-significant test does not establish
+   that selective investigation matches always-on accuracy; equal accuracy is claimed only if the paper says so on the
+   basis of the interval, and no equivalence margin was registered, so no equivalence claim is made.
+2. Majority-vote performance is reported with the cost of all three runs; single-run accuracy and single-run cost are
+   reported separately for both arms.
