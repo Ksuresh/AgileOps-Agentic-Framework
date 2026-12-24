@@ -316,3 +316,10 @@ appended below.
 5. Replicate 2 starts after replicate 1 completes, with identical settings. Retries, infrastructure failures and
    replicate disagreement follow the rules above (resume with identical settings; failures kept and listed; validity
    rule 6a).
+
+## Amendment 10 (24 Dec 2026; registry record, no change to the protocol)
+The protocol as at commit 9ad5287 (Amendments 1-9, Online Boutique calibration, cases, code, workflows) was archived on
+Zenodo, DOI 10.5281/zenodo.25586340 (concept DOI 10.5281/zenodo.25586339), published 24 Dec 2026, zip SHA256
+014d9db37a12d9c2391472e54e1f1945285c0f08c3194d5c22cd605859fc68d3. Deposited after Study 17a measurement began (01:53 UTC)
+and before any outcome was inspected; described there and in the paper as a prospectively frozen protocol with a registry
+timestamp added during data collection, not as a pre-registration.
