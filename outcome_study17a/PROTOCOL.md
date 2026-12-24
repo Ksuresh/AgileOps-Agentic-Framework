@@ -294,3 +294,25 @@ appended below.
 3. Leave-one-domain-out evaluates evidence removal under AAF's existing missing-evidence semantics: an absent block is
    read as no signal from that domain. It does not evaluate every possible cross-domain governance mechanism (for
    example, one that escalates when a domain is silent); the paper states this.
+
+## Amendment 9 (24 Dec 2026; Online Boutique calibration complete, before any measurement; conditions for measurement)
+1. Calibration accepted by the author and the external reviewer as following the rules. Frozen before measurement:
+   outcome_study17a/calibration/calibration.json (NEW = cartservice; thresholds cartservice 514.2 ms, frontend 462.5 ms;
+   V1/N images; perf 50m; crash check), hashed in outcome_study17a/MANIFEST.sha256. Both replicates use this file and the
+   same workflow settings unchanged; nothing in calibration, AAF, comparators, thresholds or the oracle is changed after
+   any outcome is seen. Online Boutique outcomes are not used to configure Sock Shop, whose calibration follows its own
+   procedure.
+2. Logging added (workflow only; no study code changed): each measurement job also keeps the digests of every image on
+   its cluster (crictl images --digests) and the final pod state, beside the existing per-shard logs, measurements and
+   failed-job records (committed with if: always()).
+3. Isolation: every shard is a separate GitHub-hosted virtual machine with its own kind cluster; no cluster, node or
+   load generator is shared between shards (at most 20 run at once; the rest queue). 28 shards per replicate.
+4. Reported, not changed: (a) on cartservice the perf modifier produces availability loss (100% storefront errors, fast
+   failures, no restarts) and on frontend latency degradation; perf cases are reported by symptom type. The oracle's
+   reliability rule is p95 above threshold OR errors above 1%, so fast failed requests cannot mask the violation.
+   (b) No low-risk image qualified for frontend (all 13 older tags carry critical CVEs); the registered fallback applies
+   to 16 of 42 Online Boutique ANCHOR cases (19% of the application's cases); they stay in the primary analysis and the
+   registered sensitivity analysis excludes them. No new fallback is introduced.
+5. Replicate 2 starts after replicate 1 completes, with identical settings. Retries, infrastructure failures and
+   replicate disagreement follow the rules above (resume with identical settings; failures kept and listed; validity
+   rule 6a).

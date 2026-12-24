@@ -114,6 +114,10 @@ jobs:
         if: always()
         run: |
           kubectl get pods -o wide > /tmp/pods.txt 2>&1 || true
+          # Amendment 9: image digests of every image used on this runner, and the final pod state, kept with the data
+          mkdir -p outcome_study17a/ci_logs
+          cp /tmp/pods.txt outcome_study17a/ci_logs/pods_${{ needs.plan.outputs.mode }}_rep${REP}_${SHARD}.txt 2>/dev/null || true
+          for n in $(kind get nodes --name "$(kind get clusters | head -1)" 2>/dev/null); do docker exec "$n" crictl images --digests; done > outcome_study17a/ci_logs/images_${{ needs.plan.outputs.mode }}_rep${REP}_${SHARD}.txt 2>&1 || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for p in outcome_study17a/calibration outcome_study17a/measurements outcome_study17a/ci_logs; do [ -e "$p" ] && git add -f "$p"; done
