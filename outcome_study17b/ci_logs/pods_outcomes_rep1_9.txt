@@ -1,0 +1,15 @@
+NAME                            READY   STATUS      RESTARTS         AGE     IP             NODE                   NOMINATED NODE   READINESS GATES
+carts-778f4b564f-2nb8m          1/1     Running     0                3h50m   10.244.0.5     aaf-ss-control-plane   <none>           <none>
+carts-db-676c6b5865-ph7rl       1/1     Running     0                3h50m   10.244.0.6     aaf-ss-control-plane   <none>           <none>
+catalogue-7c7c764fd4-gcz57      1/1     Running     0                27m     10.244.0.222   aaf-ss-control-plane   <none>           <none>
+catalogue-db-c948fd796-l8b85    0/1     OOMKilled   48 (5m24s ago)   3h50m   10.244.0.8     aaf-ss-control-plane   <none>           <none>
+front-end-559f7fb556-rddlk      1/1     Running     0                40s     10.244.0.72    aaf-ss-control-plane   <none>           <none>
+orders-595bcdb56f-crwp6         1/1     Running     0                3h50m   10.244.0.10    aaf-ss-control-plane   <none>           <none>
+orders-db-658fc79675-nrx2t      1/1     Running     0                3h50m   10.244.0.11    aaf-ss-control-plane   <none>           <none>
+payment-84bbbfd97f-djscv        1/1     Running     0                3h50m   10.244.0.12    aaf-ss-control-plane   <none>           <none>
+queue-master-76c64bb55f-s7plm   1/1     Running     0                3h50m   10.244.0.13    aaf-ss-control-plane   <none>           <none>
+rabbitmq-556cb847-nnn6p         2/2     Running     0                3h50m   10.244.0.14    aaf-ss-control-plane   <none>           <none>
+session-db-74fdf96645-4xmt5     1/1     Running     0                3h50m   10.244.0.15    aaf-ss-control-plane   <none>           <none>
+shipping-69d4b778b9-wnbtg       1/1     Running     0                3h50m   10.244.0.16    aaf-ss-control-plane   <none>           <none>
+user-574f64957c-68lws           1/1     Running     0                3h50m   10.244.0.17    aaf-ss-control-plane   <none>           <none>
+user-db-7f98f68489-wxq8g        1/1     Running     0                3h50m   10.244.0.18    aaf-ss-control-plane   <none>           <none>
