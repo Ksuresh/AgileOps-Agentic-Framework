@@ -432,3 +432,55 @@ before any outcome was inspected: Amendments 10-16 as at commit 2659ddd (every p
 9ad5287, Sock Shop calibration and its manifest files, CHRONOLOGY.txt), zip SHA256
 b78b58db8a4f01c767f1193efd6bdb5de8bd811a6049257dc30a43cfd817b30c. Versions 1.0 (10.5281/zenodo.25586340) and 1.1
 (10.5281/zenodo.25586820) are unchanged.
+
+## Amendment 18 (24 Dec 2026; before any Study 17 or Study 18 explanation was generated; explanation measures)
+1. Withdrawn for journal scope: the expert-rating exercise (claude/aaf-explanation-validation-protocol.md is kept as a
+   withdrawn record). Explanation quality is assessed from facts: every reference value comes from the frozen decision
+   trace (decision_path, severity scores, eligibility, utilities, priority rules), not from people and not from an LLM.
+2. Measures. Primary: the fact-based checker (decision accuracy, conflicting recommendation, factual accuracy of
+   measurements and trace scores, rule attribution, evidence completeness, reason precision, unsupported-reason rate,
+   fully-faithful rate, alternative-action rationale where the trace lets it be computed), reported with extraction
+   coverage and the counts of unparsed, relational and non-factual content; nothing is excluded silently. Factual
+   correctness and causal attribution are reported separately. Secondary: the registered LLM judge (unchanged).
+   Readability (registered measures) is reported separately and is not part of faithfulness. The checker is not presented
+   as satisfying any external guideline by itself.
+3. Checker v1 (revision_2026/explanation_facts.py, commit 2eed568, sha256
+   26ef7535b1bcad9a91884f474ce074f64aad267b74e3376fcb37551fe5ebe597) is preserved unchanged with all its results:
+   developer-written synthetic cases 100% in all 6 categories; held-out test (commit 2df9128; 96 unused records of
+   20261021T125701Z, errors injected by the original October perturb()) caught wrong numbers 5/93 (5/5 where the changed
+   number was a measurement), invented facts 0/96, conflicting recommendations 0/96. Conclusion recorded: v1 is not
+   suitable as the primary evaluator; developer-written tests overstated its capability.
+4. Checker v2 (revision_2026/explanation_facts_v2.py, a new file) is developed on: the synthetic cases, the answers of
+   fresh_20261021T132929Z, and the v1 held-out failures (20261021T125701Z with the October perturb()), which become the
+   development and regression set. Not used for development: any Study 17 or Study 18 explanation output. No decision
+   mechanism of Studies 17-18 changes. Required behaviour: trace scores checked with rounding tolerance; every number is
+   classified (verified, contradicted, unparsed, or formatting/enumeration), none dropped; each sentence is classified as
+   supported, contradicted, unsupported factual claim, unparsed, or non-factual (introductory or procedural text is not
+   an error); a different action that is recommended is distinguished from one that is mentioned, rejected or stated
+   conditionally.
+5. Validation of v2, after v2 is frozen (commit and sha256 recorded before any validation item exists):
+   a. Fresh set: the 24 records of plain_rules_20261021T142030Z not used anywhere before (no answer exists for them).
+      An independent agent with no access to the checker, its patterns or its failure logs writes, from each record,
+      one correct explanation and variants for the categories below. These texts are agent-written, not answers of the
+      studied system; the paper says so.
+   b. Partial challenge set: 40 'why' answers of 20261021T125701Z (seeded draw), with errors designed by the same
+      independent agent. Disclosed as reuse of answers already used in the v1 test, not as a fresh held-out set.
+   c. Categories. Errors: incorrect operational measurement; incorrect utility or consensus score; invented operational
+      fact; conflicting recommendation; incorrect rule attribution; omitted decisive evidence; reversed numerical
+      comparison; incorrect alternative-action rationale. Clean controls (false-positive resistance): correct paraphrase
+      and rounding; correct hypothetical or conditional statement; plus the correct base explanation.
+   d. Label check: each item states the changed claim and its true trace value; numeric items are checked mechanically
+      against the record; a second independent agent (no checker access) confirms that each error item changes a fact or
+      meaning and that each control is correct. Items failing either check are not scored and are listed with counts.
+   e. v2 is run once on the validation sets; results are reported as they come out.
+6. Acceptance criteria, fixed now (engineering targets set by the authors, not EMSE requirements), judged on the pooled
+   validation sets (a+b), each set also reported, all with Wilson 95% intervals:
+   overall injected-error detection >= 90%; detection in each of the 8 error categories >= 80%; false-positive rate on
+   known-correct controls <= 5%; extraction coverage of the labelled verifiable claims >= 90%; silently discarded
+   unmatched numbers = 0. Also reported: precision and recall where labels support them, unparsed-claim rate,
+   performance on correct paraphrases, and, separately, flag rates on the naturally generated October answers (not
+   called false positives, as those answers may contain real errors). Expected sizes: about 24 items per category in (a)
+   and 40 in (b); at 64 items an observed 80% has an interval of roughly 69-88%.
+7. If v2 misses a target, it is not tuned against the validation sets and those sets are not reported as independent for
+   any later version. Claims are narrowed to the categories that meet their target; the LLM judge stays as the
+   complementary measure. v2 becomes the primary explanation measure only for the categories that pass.
