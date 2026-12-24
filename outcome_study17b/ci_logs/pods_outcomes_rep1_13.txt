@@ -1,0 +1,15 @@
+NAME                            READY   STATUS    RESTARTS        AGE    IP             NODE                   NOMINATED NODE   READINESS GATES
+carts-778f4b564f-lp76j          1/1     Running   0               4h5m   10.244.0.5     aaf-ss-control-plane   <none>           <none>
+carts-db-676c6b5865-bjv84       1/1     Running   0               4h5m   10.244.0.6     aaf-ss-control-plane   <none>           <none>
+catalogue-6bd8789db9-f44ch      1/1     Running   0               57m    10.244.0.158   aaf-ss-control-plane   <none>           <none>
+catalogue-db-c948fd796-tm2f6    1/1     Running   51 (5m9s ago)   4h5m   10.244.0.8     aaf-ss-control-plane   <none>           <none>
+front-end-7f567895c-2zb6c       1/1     Running   0               39s    10.244.0.244   aaf-ss-control-plane   <none>           <none>
+orders-595bcdb56f-xqkxs         1/1     Running   0               4h5m   10.244.0.13    aaf-ss-control-plane   <none>           <none>
+orders-db-658fc79675-kkb5h      1/1     Running   0               4h5m   10.244.0.10    aaf-ss-control-plane   <none>           <none>
+payment-84bbbfd97f-lbfs6        1/1     Running   0               4h5m   10.244.0.11    aaf-ss-control-plane   <none>           <none>
+queue-master-76c64bb55f-zq5d5   1/1     Running   0               4h5m   10.244.0.12    aaf-ss-control-plane   <none>           <none>
+rabbitmq-556cb847-xlp26         2/2     Running   0               4h5m   10.244.0.14    aaf-ss-control-plane   <none>           <none>
+session-db-74fdf96645-qgb96     1/1     Running   0               4h5m   10.244.0.15    aaf-ss-control-plane   <none>           <none>
+shipping-69d4b778b9-t5td9       1/1     Running   0               4h5m   10.244.0.16    aaf-ss-control-plane   <none>           <none>
+user-574f64957c-nb9nf           1/1     Running   0               4h5m   10.244.0.17    aaf-ss-control-plane   <none>           <none>
+user-db-7f98f68489-rzbtp        1/1     Running   0               4h5m   10.244.0.18    aaf-ss-control-plane   <none>           <none>
