@@ -1,0 +1,15 @@
+NAME                            READY   STATUS             RESTARTS         AGE    IP             NODE                   NOMINATED NODE   READINESS GATES
+carts-778f4b564f-gnlbr          1/1     Running            0                3h2m   10.244.0.5     aaf-ss-control-plane   <none>           <none>
+carts-db-676c6b5865-cm784       1/1     Running            0                3h2m   10.244.0.6     aaf-ss-control-plane   <none>           <none>
+catalogue-54c47fdf7f-jmxcn      1/1     Running            0                91m    10.244.0.120   aaf-ss-control-plane   <none>           <none>
+catalogue-db-c948fd796-k8cl2    0/1     CrashLoopBackOff   39 (3m19s ago)   3h2m   10.244.0.8     aaf-ss-control-plane   <none>           <none>
+front-end-564c99786-2prwj       1/1     Running            0                39s    10.244.0.158   aaf-ss-control-plane   <none>           <none>
+orders-595bcdb56f-89lnd         1/1     Running            0                3h2m   10.244.0.10    aaf-ss-control-plane   <none>           <none>
+orders-db-658fc79675-2n9d6      1/1     Running            0                3h2m   10.244.0.11    aaf-ss-control-plane   <none>           <none>
+payment-84bbbfd97f-x6ggj        1/1     Running            0                3h2m   10.244.0.12    aaf-ss-control-plane   <none>           <none>
+queue-master-76c64bb55f-8htnz   1/1     Running            0                3h2m   10.244.0.13    aaf-ss-control-plane   <none>           <none>
+rabbitmq-556cb847-5nv8n         2/2     Running            0                3h2m   10.244.0.14    aaf-ss-control-plane   <none>           <none>
+session-db-74fdf96645-4x2nq     1/1     Running            0                3h2m   10.244.0.15    aaf-ss-control-plane   <none>           <none>
+shipping-69d4b778b9-6kdqz       1/1     Running            0                3h2m   10.244.0.16    aaf-ss-control-plane   <none>           <none>
+user-574f64957c-7wpjg           1/1     Running            0                3h2m   10.244.0.17    aaf-ss-control-plane   <none>           <none>
+user-db-7f98f68489-skr4s        1/1     Running            0                3h2m   10.244.0.18    aaf-ss-control-plane   <none>           <none>
