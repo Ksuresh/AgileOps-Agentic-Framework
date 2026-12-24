@@ -1,0 +1,275 @@
+{
+  "application": "Google Online Boutique",
+  "services": {
+    "NEW": "cartservice",
+    "ANCHOR": "frontend"
+  },
+  "new_service_note": null,
+  "candidate_checks": [
+    {
+      "service": "cartservice",
+      "url": "/",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 1.6,
+        "ready": true
+      },
+      "stable_error_pct": 0.0,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": true
+    },
+    {
+      "service": "recommendationservice",
+      "url": "/product/OLJCESPC7Z",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 0.6,
+        "ready": true
+      },
+      "stable_error_pct": 0.0,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 0.009262689885142646,
+      "qualifies": false
+    }
+  ],
+  "urls": {
+    "cartservice": "http://127.0.0.1:8080/",
+    "frontend": "http://127.0.0.1:8080/"
+  },
+  "p95_threshold_ms": {
+    "cartservice": 514.1971059997559,
+    "frontend": 462.54196199970465
+  },
+  "perf_cpu": {
+    "cartservice": "50m",
+    "frontend": "50m"
+  },
+  "vuln_images": {
+    "V1@cartservice": "gcr.io/google-samples/microservices-demo/cartservice:v0.8.0",
+    "N@cartservice": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3",
+    "V1@frontend": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3",
+    "N@frontend": null
+  },
+  "study17_calibration": {
+    "cartservice": {
+      "url": "/",
+      "healthy_p95_ms": [
+        263.126087000046,
+        221.44866999997248,
+        257.09855299987794
+      ],
+      "healthy_error_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p95_threshold_ms": 514.1971059997559,
+      "stable": {
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.6",
+        "critical_cves": 0,
+        "noncritical_cves": 53
+      },
+      "vuln_scans": [
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.10.3",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/cartservice:v0.10.3']' returned non-zero exit status "
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3",
+          "critical_cves": 0,
+          "noncritical_cves": 57
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.10.2",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/cartservice:v0.10.2']' returned non-zero exit status "
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.2",
+          "critical_cves": 0,
+          "noncritical_cves": 58
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.10.1",
+          "critical_cves": 0,
+          "noncritical_cves": 59
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.10.0",
+          "critical_cves": 0,
+          "noncritical_cves": 6
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.9.0",
+          "critical_cves": 0,
+          "noncritical_cves": 8
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.8.0",
+          "critical_cves": 2,
+          "noncritical_cves": 15,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "gcr.io/google-samples/microservices-demo/cartservice:v0.10.3",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/cartservice:v0.10.3']' returned non-zero exit status "
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3",
+          "critical_cves": 0,
+          "noncritical_cves": 57,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 98.51535899997543,
+          "error_rate_pct": 100.0,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "gcr.io/google-samples/microservices-demo/cartservice:v0.8.0",
+        "N": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3"
+      },
+      "perf_cpu": "50m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 6
+      }
+    },
+    "frontend": {
+      "url": "/",
+      "healthy_p95_ms": [
+        231.27098099985233,
+        238.51909599989085,
+        221.48755000034726
+      ],
+      "healthy_error_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p95_threshold_ms": 462.54196199970465,
+      "stable": {
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.6",
+        "critical_cves": 0,
+        "noncritical_cves": 41
+      },
+      "vuln_scans": [
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.10.3",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/frontend:v0.10.3']' returned non-zero exit status 1."
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3",
+          "critical_cves": 3,
+          "noncritical_cves": 110,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.10.3",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/frontend:v0.10.3']' returned non-zero exit status 1."
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3",
+          "critical_cves": 3,
+          "noncritical_cves": 110
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.10.2",
+          "error": "Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITICAL', '--format', 'json', 'gcr.io/google-samples/microservices-demo/frontend:v0.10.2']' returned non-zero exit status 1."
+        },
+        {
+          "image": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.2",
+          "critical_cves": 3,
+          "noncritical_cves": 112
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.10.1",
+          "critical_cves": 3,
+          "noncritical_cves": 115
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.10.0",
+          "critical_cves": 5,
+          "noncritical_cves": 144
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.9.0",
+          "critical_cves": 6,
+          "noncritical_cves": 160
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.8.0",
+          "critical_cves": 7,
+          "noncritical_cves": 155
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.7.0",
+          "critical_cves": 7,
+          "noncritical_cves": 155
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.6.0",
+          "critical_cves": 7,
+          "noncritical_cves": 163
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.5.0",
+          "critical_cves": 7,
+          "noncritical_cves": 181
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.4.0",
+          "critical_cves": 5,
+          "noncritical_cves": 159
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.3.0",
+          "critical_cves": 8,
+          "noncritical_cves": 202
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.2.0",
+          "critical_cves": 1,
+          "noncritical_cves": 23
+        },
+        {
+          "image": "gcr.io/google-samples/microservices-demo/frontend:v0.1.0",
+          "critical_cves": 1,
+          "noncritical_cves": 23
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 994.3296850001389,
+          "error_rate_pct": 0.0,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3",
+        "N": null
+      },
+      "perf_cpu": "50m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+candidate {"service": "cartservice", "url": "/", "stable_rollout_ok": true, "stable_serves": true, "stable_warmup": {"s": 1.6, "ready": true}, "stable_error_pct": 0.0, "crash_rollout_ok": false, "crash_error_pct": 100.0, "qualifies": true}
+candidate {"service": "recommendationservice", "url": "/product/OLJCESPC7Z", "stable_rollout_ok": true, "stable_serves": true, "stable_warmup": {"s": 0.6, "ready": true}, "stable_error_pct": 0.0, "crash_rollout_ok": false, "crash_error_pct": 0.009262689885142646, "qualifies": false}
+cartservice perf {'cpu': '50m', 'p95_ms': 98.51535899997543, 'error_rate_pct': 100.0, 'violates': True}
+cartservice {"V1": "gcr.io/google-samples/microservices-demo/cartservice:v0.8.0", "N": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3"} 50m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 6}
+frontend perf {'cpu': '50m', 'p95_ms': 994.3296850001389, 'error_rate_pct': 0.0, 'violates': True}
+frontend {"V1": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3", "N": null} 50m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 6}
+{
+  "services": {
+    "NEW": "cartservice",
+    "ANCHOR": "frontend"
+  },
+  "urls": {
+    "cartservice": "http://127.0.0.1:8080/",
+    "frontend": "http://127.0.0.1:8080/"
+  },
+  "p95_threshold_ms": {
+    "cartservice": 514.1971059997559,
+    "frontend": 462.54196199970465
+  },
+  "perf_cpu": {
+    "cartservice": "50m",
+    "frontend": "50m"
+  },
+  "vuln_images": {
+    "V1@cartservice": "gcr.io/google-samples/microservices-demo/cartservice:v0.8.0",
+    "N@cartservice": "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3",
+    "V1@frontend": "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.3",
+    "N@frontend": null
+  }
+}
