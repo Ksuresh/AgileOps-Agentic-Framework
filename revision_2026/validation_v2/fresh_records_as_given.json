@@ -1,0 +1,2309 @@
+[
+ {
+  "record_id": "re1tt_ts-route-service_loss_3:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.53
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.25,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "P95 latency elevated: 531 ms [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 530.592402901758,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-route-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 531 milliseconds"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1ob_currencyservice_loss_4:fault",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "No threshold breach in 1 available SRE evidence field(s)"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 13.958860759493652,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval currencyservice_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 14 milliseconds"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1ob_cartservice_loss_1:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.53
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.25,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "P95 latency elevated: 450 ms [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 450.0,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "relative: latency-90 41.50x own baseline",
+    "plain": "responses are much slower than this system's normal level (a relative jump, not a measured time)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1ss_catalogue_loss_4:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.53
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.25,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "P95 latency elevated: 450 ms [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 450.0,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "relative: latency-90 46.74x own baseline",
+    "plain": "responses are much slower than this system's normal level (a relative jump, not a measured time)"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 7.0449167608565375,
+    "unit": "%",
+    "status": "measured",
+    "source": "RCAEval carts-db_cpu, post-injection 5-minute median",
+    "plain": "the servers are running at about 7.04492% of their capacity"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1tt_ts-train-service_mem_5:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.59
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.5,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability signal indicates a possible service health issue",
+    "confidence": 0.78,
+    "evidence": [
+     "Severe P95 latency elevation: 2013 ms [proxy]",
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.43,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.50)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 2012.5000000000007,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-admin-travel-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 2.0 seconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 16.232038480060883x / memory 5.05534400692341x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1ob_adservice_disk_1:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 15.28910174695758,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval adservice_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 15 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 14.192173034858007x / memory 1.0482831360600025x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-fault"
+ },
+ {
+  "record_id": "re1ob_productcatalogservice_delay_2:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re1tt_ts-order-service_delay_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re1ob_cartservice_delay_4:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re1tt_ts-travel-service_cpu_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re1tt_ts-order-service_mem_5:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "No threshold breach in 1 available SRE evidence field(s)"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 1.1266254211039959,
+    "unit": "%",
+    "status": "measured",
+    "source": "RCAEval ts-inside-payment-service_cpu, post-injection 5-minute median",
+    "plain": "the servers are running at about 1.12663% of their capacity"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re1ob_cartservice_mem_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE1-control"
+ },
+ {
+  "record_id": "re3ss_orders_f3_3:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 2.4330776885038965x / memory 1.9534212178279975x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3tt_ts-route-service_f3_3:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 205.00000000000003,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-inside-payment-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 205 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 6.01688659155977x / memory 1.9536273115220484x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3tt_ts-route-service_f3_2:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 201.24999999999983,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-travel-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 201 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 3.6997399562127633x / memory 1.9291026598681433x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3ss_orders_f4_3:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 75.4475869833043,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval orders_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 75 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 0.9933742855776362x / memory 3.0039274575488046x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3tt_ts-auth-service_f2_4:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.57
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.4,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability signal indicates a possible service health issue",
+    "confidence": 0.78,
+    "evidence": [
+     "P95 latency elevated: 450 ms [proxy]",
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.43,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.40)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 450.0,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "relative: latency-90 4.95x own baseline",
+    "plain": "responses are much slower than this system's normal level (a relative jump, not a measured time)"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 2.524888135233916x / memory 2.6762522535261057x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3tt_ts-route-service_f4_1:fault",
+  "selected_action": "Mitigate and monitor",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "Mitigate and monitor",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "Mitigate and monitor"
+   ],
+   "top_candidates": [
+    {
+     "action": "Mitigate and monitor",
+     "utility": 0.51
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.15,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "Saturation elevated: 85% [proxy]"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 230.7142857142857,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-travel-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 231 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 85.0,
+    "unit": "%",
+    "status": "proxy",
+    "source": "relative: cpu 4.091061178700701x / memory 1.9453400790616713x own baseline",
+    "plain": "CPU or memory use jumped far above this system's normal level (a relative jump, not a measured percentage)"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-fault"
+ },
+ {
+  "record_id": "re3ob_emailservice_f5_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ },
+ {
+  "record_id": "re3ss_carts_f1_2:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ },
+ {
+  "record_id": "re3tt_ts-route-service_f1_2:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "No threshold breach in 1 available SRE evidence field(s)"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 0.21563188030349567,
+    "unit": "%",
+    "status": "measured",
+    "source": "RCAEval ts-consign-service_cpu, post-injection 5-minute median",
+    "plain": "the servers are running at about 0.215632% of their capacity"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ },
+ {
+  "record_id": "re3tt_ts-auth-service_f3_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "No threshold breach in 1 available SRE evidence field(s)"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 0.5353977234746439,
+    "unit": "%",
+    "status": "measured",
+    "source": "RCAEval ts-food-service_cpu, post-injection 5-minute median",
+    "plain": "the servers are running at about 0.535398% of their capacity"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ },
+ {
+  "record_id": "re3tt_ts-route-service_f2_2:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "No material reliability anomaly detected",
+    "confidence": 0.25,
+    "evidence": [
+     "No threshold breach in 2 available SRE evidence field(s)"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.36,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [
+   {
+    "id": "E1",
+    "domain": "SRE",
+    "field": "p95_latency_ms",
+    "value": 20.500000000000004,
+    "unit": "ms",
+    "status": "proxy",
+    "source": "RCAEval ts-assurance-service_latency-90, post-injection 5-minute median p90 latency",
+    "plain": "the slowest 5% of requests take about 21 milliseconds"
+   },
+   {
+    "id": "E2",
+    "domain": "SRE",
+    "field": "saturation_pct",
+    "value": 0.25777479180601126,
+    "unit": "%",
+    "status": "measured",
+    "source": "RCAEval ts-assurance-service_cpu, post-injection 5-minute median",
+    "plain": "the servers are running at about 0.257775% of their capacity"
+   }
+  ],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.error_rate_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ },
+ {
+  "record_id": "re3ss_front-end_f1_3:control",
+  "selected_action": "No action (observe)",
+  "decision_path": {
+   "materiality_gate": null,
+   "base_action": "No action (observe)",
+   "cross_domain_rule_applied": false,
+   "cross_domain_rules_active": [],
+   "eligible_actions": [
+    "No action (observe)"
+   ],
+   "top_candidates": [
+    {
+     "action": "No action (observe)",
+     "utility": 0.39
+    }
+   ],
+   "domain_severity": {
+    "deployment": 0.0,
+    "reliability": 0.0,
+    "cost": 0.0,
+    "security": 0.0
+   }
+  },
+  "agent_claims": [
+   {
+    "agent": "DevOps",
+    "claim": "Deployment evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy deployment evidence"
+    ]
+   },
+   {
+    "agent": "SRE",
+    "claim": "Reliability evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy SRE evidence"
+    ]
+   },
+   {
+    "agent": "FinOps",
+    "claim": "Cost/resource evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy FinOps evidence"
+    ]
+   },
+   {
+    "agent": "DevSecOps",
+    "claim": "Security evidence is incomplete",
+    "confidence": 0.45,
+    "evidence": [
+     "No usable measured or proxy security evidence"
+    ]
+   }
+  ],
+  "consensus_score": 0.35,
+  "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+  "evidence": [],
+  "missing_evidence": [],
+  "not_reported_fields": [
+   "deploy.pipeline_failed",
+   "deploy.config_drift",
+   "deploy.rollback_marker",
+   "deploy.artifact_mismatch",
+   "deploy.restart_loops",
+   "deploy.restart_burst_count",
+   "deploy.restart_window_seconds",
+   "sre.p95_latency_ms",
+   "sre.error_rate_pct",
+   "sre.saturation_pct",
+   "sre.availability_pct",
+   "finops.cost_spike_pct",
+   "finops.hpa_scale_to",
+   "finops.cpu_request_increase_pct",
+   "finops.memory_request_increase_pct",
+   "sec.critical_cves",
+   "sec.policy_violation",
+   "sec.iam_drift",
+   "sec.compliance_gap"
+  ],
+  "source": "rcaeval",
+  "stratum": "RE3-control"
+ }
+]

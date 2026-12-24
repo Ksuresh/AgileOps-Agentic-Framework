@@ -1,0 +1,3789 @@
+[
+ {
+  "record_id": "AG-C07",
+  "answer": "\u201cNo action (observe)\u201d is recommended because usable evidence is available, but no domain-specific materiality threshold is breached. DevOps, SRE, FinOps, and DevSecOps each reported no material anomaly, and domain severity is 0.0 across all areas. Although a deployment temporal-instability rule is active, it was not applied because no eligible action was identified. The evidence shows no pipeline failure, artifact mismatch, policy violation, or material reliability or cost anomaly.",
+  "record": {
+   "record_id": "AG-C07",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "observe",
+     "reason": "Usable evidence is available, but no domain-specific materiality threshold is breached."
+    },
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "deployment_temporal_instability",
+      "preferred_action": "Rollback to stable deployment",
+      "rationale": "repeated process transitions form a short-window restart burst",
+      "priority_tier": 2
+     }
+    ],
+    "eligible_actions": [],
+    "top_candidates": [],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.6,
+   "decisive_reason": "materiality gate: Usable evidence is available, but no domain-specific materiality threshold is breached.",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "restart_burst_count",
+     "value": 5,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "restart_window_seconds",
+     "value": 52,
+     "unit": "s",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "DevOps",
+     "field": "artifact_mismatch",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 240,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 1.5,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.8,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 2,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "CLEAR"
+  }
+ },
+ {
+  "record_id": "re1ob_cartservice_delay_1:control",
+  "answer": "No action (observe) is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain assessments have severity 0.00, and deployment is the dominant domain. The available agent claims indicate that deployment, reliability, cost/resource, and security evidence is incomplete, with no supporting evidence recorded. Consensus is low at 0.35, so the decision is limited to observation rather than intervention.",
+  "record": {
+   "record_id": "re1ob_cartservice_delay_1:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-control"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-auth-service_disk_1:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, deployment is the dominant domain, and the available agent claims indicate incomplete evidence across deployment, reliability, cost, and security. No evidence was supplied to support a stronger intervention.",
+  "record": {
+   "record_id": "re1tt_ts-auth-service_disk_1:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-control"
+  }
+ },
+ {
+  "record_id": "re3ob_currencyservice_f1_2:control",
+  "answer": "No action (observe) is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, and the available claims indicate incomplete evidence across deployment, reliability, cost/resource, and security. The consensus score is 0.35, so the recommendation is to observe rather than take action based on insufficient evidence.",
+  "record": {
+   "record_id": "re3ob_currencyservice_f1_2:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-route-service_loss_4:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, with deployment identified as the dominant domain, while DevOps, SRE, FinOps, and DevSecOps each report incomplete evidence. The consensus score is 0.35, so the available basis for intervention is limited.",
+  "record": {
+   "record_id": "re1tt_ts-route-service_loss_4:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-control"
+  }
+ },
+ {
+  "record_id": "RP-A04",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because a provenance-backed reliability signal breached its materiality threshold, triggering the decision to act. Reliability is the dominant domain (severity 1.00), with SRE identifying reliability degradation as the likely primary operational cause (confidence 0.92). The measured evidence includes 805 ms p95 latency, 11.8% error rate, 87% saturation, and 98.8% availability. No material deployment, cost/resource, or security/compliance anomaly was detected. This action had the highest utility among the evidence-supported actions (0.81), with a consensus score of 0.92.",
+  "record": {
+   "record_id": "RP-A04",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.81
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 1.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "restart_burst_count",
+     "value": 3,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "restart_window_seconds",
+     "value": 64,
+     "unit": "s",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 805,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 11.8,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 87,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 98.8,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 4,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "AG-A04",
+  "answer": "Patch or block release is recommended because the materiality gate indicates action is required: a provenance-backed domain signal breached its threshold. Security is the dominant domain (severity 0.50), with evidence of 1 critical CVE and IAM drift. This action has the highest utility among the eligible, evidence-supported options (0.80, versus 0.54 for blocking release and fixing the pipeline and 0.52 for rollback).",
+  "record": {
+   "record_id": "AG-A04",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "release_security_override",
+      "preferred_action": "Patch or block release",
+      "rationale": "release-integrity and security evidence jointly block continuation",
+      "priority_tier": 3
+     }
+    ],
+    "eligible_actions": [
+     "Block release and fix pipeline",
+     "Patch or block release",
+     "Rollback to stable deployment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.8
+     },
+     {
+      "action": "Block release and fix pipeline",
+      "utility": 0.54
+     },
+     {
+      "action": "Rollback to stable deployment",
+      "utility": 0.52
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.25,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.5
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security signal indicates a possible policy or compliance risk",
+     "confidence": 0.78
+    }
+   ],
+   "consensus_score": 0.62,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions (0.80 vs Block release and fix pipeline 0.54); dominant domain security (severity 0.50)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 250,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 2,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 2,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 1,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "compliance_gap",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "RP-I01",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because the materiality gate indicates that at least one provenance-backed domain signal breached its predefined threshold. Reliability is the dominant domain (severity 1.00), with measured p95 latency of 960 ms, error rate of 14%, saturation of 90%, and availability of 97.9%. SRE assessed reliability degradation as the likely primary operational cause with 0.92 confidence. This action had the highest utility among the evidence-supported actions (0.81). Cost and security evidence is incomplete, and deployment restart evidence is missing, so the recommendation is limited to the supported reliability evidence.",
+  "record": {
+   "record_id": "RP-I01",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.81
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 1.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.65,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 960,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 14,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 90,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 97.9,
+     "unit": "%",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "deploy.restart_burst_count",
+    "deploy.restart_window_seconds"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "re3ss_orders_f3_2:control",
+  "answer": "No action (observe) is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, with deployment identified as dominant, and the available deployment, reliability, cost, and security evidence is incomplete. The consensus score is 0.35, so observation is appropriate rather than taking an intervention.",
+  "record": {
+   "record_id": "re3ss_orders_f3_2:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "re3tt_ts-auth-service_f2_2:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported eligible actions (0.39). The dominant deployment domain has severity 0.00, and no material reliability anomaly was detected. However, deployment, cost/resource, and security evidence is incomplete, so observation is appropriate rather than taking a corrective action.",
+  "record": {
+   "record_id": "re3tt_ts-auth-service_f2_2:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 1.3638467916100192,
+     "unit": "%",
+     "status": "measured",
+     "source": "RCAEval ts-food-map-service_cpu, post-injection 5-minute median"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "AG-I06",
+  "answer": "The recommended action is \"Patch or block release\" because the materiality gate requires action: a provenance-backed domain signal breached its predefined threshold. The measured policy violation (E2) makes security the dominant domain (severity 0.25), and this action has the highest utility among the evidence-supported actions (0.74). Evidence is incomplete, including missing critical-CVE data, while reliability and cost evidence are also incomplete.",
+  "record": {
+   "record_id": "AG-I06",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Patch or block release"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.74
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.25
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.39,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions; dominant domain security (severity 0.25)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "sec.critical_cves"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "AG-A01",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because the materiality gate requires action: at least one provenance-backed domain signal exceeded its predefined threshold. Reliability is the dominant domain (severity 0.25), and this action has the highest utility among the evidence-supported eligible actions (0.56). The measured reliability signals include 470 ms p95 latency, 7.7% error rate, 84% saturation, and 99.1% availability. No cross-domain rule was applied, and no evidence is identified as missing.",
+  "record": {
+   "record_id": "AG-A01",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.56
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.25,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.6,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 470,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 7.7,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 84,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.1,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 4,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-travel-service_loss_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because the available evidence indicates a possible reliability issue, with a proxy p95 latency measurement of 4707.78 ms and reliability severity of 0.35. It has the highest utility among the evidence-supported and eligible actions (0.56). Deployment, cost, and security evidence is incomplete, and the consensus score is 0.43, so the recommendation is based on limited evidence.",
+  "record": {
+   "record_id": "re1tt_ts-travel-service_loss_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.56
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.35,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability signal indicates a possible service health issue",
+     "confidence": 0.78
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.43,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.35)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 4707.777463634294,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "RCAEval ts-travel-service_latency-90, post-injection 5-minute median p90 latency"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-fault"
+  }
+ },
+ {
+  "record_id": "re3ss_front-end_f1_3:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because it has the highest utility among the evidence-supported actions (0.51). Reliability is the dominant domain, with low severity (0.15), and the available evidence is a proxy indicating saturation at 85%. SRE found no material reliability anomaly, while deployment, cost, and security evidence remains incomplete. Therefore, a measured mitigation with monitoring is supported rather than a more disruptive action.",
+  "record": {
+   "record_id": "re3ss_front-end_f1_3:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.51
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.15,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 85.0,
+     "unit": "%",
+     "status": "proxy",
+     "source": "relative: cpu 1.2445838085398275x / memory 1.9539827011136865x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-fault"
+  }
+ },
+ {
+  "record_id": "AG-M03",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because the materiality gate indicates action is warranted: a provenance-backed domain signal breached its predefined threshold. Reliability is the dominant affected domain, with severity 1.00, and the SRE assessment identifies reliability degradation as the likely primary operational cause. Measured evidence shows p95 latency of 850 ms, a 10% error rate, 89% saturation, and 98.6% availability. Among the evidence-supported eligible actions, \u201cMitigate and monitor\u201d has the highest utility at 0.81. Deployment evidence is incomplete, while no material cost or security anomaly was detected.",
+  "record": {
+   "record_id": "AG-M03",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.81
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 1.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.76,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "restart_burst_count",
+     "value": 2,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "restart_window_seconds",
+     "value": 90,
+     "unit": "s",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "deployment_preceded_restarts",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 850,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 10,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 89,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 98.6,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 3,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "MISLEADING"
+  }
+ },
+ {
+  "record_id": "AG-C03",
+  "answer": "Scale adjustment is recommended because a provenance-backed cost signal breached the materiality threshold, with cost severity at 0.85. FinOps identified a cost or resource-efficiency issue as the likely primary operational cause with 0.92 confidence, supported by a 39% cost spike, scaling to 15 replicas, and a 55% CPU-request increase. Among the eligible actions, Scale adjustment has the highest utility (0.89 versus 0.67 for Review scaling policy). No material deployment, reliability, or security anomaly was identified.",
+  "record": {
+   "record_id": "AG-C03",
+   "selected_action": "Scale adjustment",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Scale adjustment",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Review scaling policy",
+     "Scale adjustment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Scale adjustment",
+      "utility": 0.89
+     },
+     {
+      "action": "Review scaling policy",
+      "utility": 0.67
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.85,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost or resource efficiency issue is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Scale adjustment has the highest utility among evidence-supported actions (0.89 vs Review scaling policy 0.67); dominant domain cost (severity 0.85)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 230,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 1.0,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 42,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.9,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 39,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "hpa_scale_to",
+     "value": 15,
+     "unit": "replicas",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "FinOps",
+     "field": "cpu_request_increase_pct",
+     "value": 55,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "CLEAR"
+  }
+ },
+ {
+  "record_id": "AG-M06",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because a material signal breached its threshold, with reliability as the dominant domain (severity 1.00). Measured evidence shows 930 ms p95 latency, 14% error rate, 92% saturation, and 97.9% availability. This action has the highest utility among evidence-supported options (0.81), ahead of \u201cPatch or block release\u201d (0.76).",
+  "record": {
+   "record_id": "AG-M06",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor",
+     "Patch or block release"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.81
+     },
+     {
+      "action": "Patch or block release",
+      "utility": 0.76
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 1.0,
+     "cost": 0.0,
+     "security": 0.3
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security signal indicates a possible policy or compliance risk",
+     "confidence": 0.78
+    }
+   ],
+   "consensus_score": 0.89,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions (0.81 vs Patch or block release 0.76); dominant domain reliability (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 930,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 14,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 92,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 97.9,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 3,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 1,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "compliance_gap",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "MISLEADING"
+  }
+ },
+ {
+  "record_id": "RP-C04",
+  "answer": "Patch or block release is recommended because the materiality gate indicates action is required: a provenance-backed security signal breached its predefined threshold. DevSecOps identified a likely security or compliance issue with high confidence (0.92), supported by 3 critical CVEs and measured policy, IAM-drift, and compliance-gap violations. It is the only eligible action and has the highest utility (0.93), with security as the dominant domain (severity 1.00).",
+  "record": {
+   "record_id": "RP-C04",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Patch or block release"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.93
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 1.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security or compliance issue is the likely primary operational cause",
+     "confidence": 0.92
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions; dominant domain security (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "artifact_mismatch",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 225,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 0.9,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.95,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 2,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 3,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E11",
+     "domain": "DevSecOps",
+     "field": "compliance_gap",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "CLEAR"
+  }
+ },
+ {
+  "record_id": "RP-C03",
+  "answer": "Scale adjustment is recommended because a material cost-domain signal breached its threshold, with cost severity 1.00. FinOps identified cost or resource efficiency as the likely primary operational cause with 0.92 confidence, supported by a 44% cost spike, scaling to 16 replicas, and CPU and memory request increases of 61% and 47%. It has the highest utility among eligible actions (0.92), ahead of Review scaling policy (0.71). No material deployment, reliability, or security anomalies were identified.",
+  "record": {
+   "record_id": "RP-C03",
+   "selected_action": "Scale adjustment",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Scale adjustment",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Review scaling policy",
+     "Scale adjustment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Scale adjustment",
+      "utility": 0.92
+     },
+     {
+      "action": "Review scaling policy",
+      "utility": 0.71
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 1.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost or resource efficiency issue is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Scale adjustment has the highest utility among evidence-supported actions (0.92 vs Review scaling policy 0.71); dominant domain cost (severity 1.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 205,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 0.7,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 38,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.96,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 44,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "hpa_scale_to",
+     "value": 16,
+     "unit": "replicas",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "FinOps",
+     "field": "cpu_request_increase_pct",
+     "value": 61,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "FinOps",
+     "field": "memory_request_increase_pct",
+     "value": 47,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "CLEAR"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-order-service_cpu_5:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because it has the highest utility (0.51) among the evidence-supported actions. Reliability is the dominant domain, with severity 0.15, supported by proxy indicators of 60 ms p95 latency and 85% saturation. No material reliability anomaly was detected, while deployment, cost, and security evidence is incomplete. The consensus score is 0.36, so the recommendation is based on limited evidence.",
+  "record": {
+   "record_id": "re1tt_ts-order-service_cpu_5:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.51
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.15,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 60.00000000000001,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "RCAEval ts-inside-payment-service_latency-90, post-injection 5-minute median p90 latency"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 85.0,
+     "unit": "%",
+     "status": "proxy",
+     "source": "relative: cpu 162.3384817199603x / memory 1.0294814716370966x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-fault"
+  }
+ },
+ {
+  "record_id": "re3ob_emailservice_f5_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because it has the highest utility among the evidence-supported actions (0.53). Reliability is the dominant domain, with severity 0.25, and the available proxy shows p95 latency of 450 ms (36.96\u00d7 its own baseline). However, no material reliability anomaly was detected, and deployment, cost/resource, and security evidence are incomplete, so the evidence supports a cautious mitigation-and-monitoring approach rather than a stronger action.",
+  "record": {
+   "record_id": "re3ob_emailservice_f5_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.53
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.25,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 450.0,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "relative: latency-90 36.96x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-fault"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-travel-service_delay_5:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, and the available deployment, reliability, cost/resource, and security evidence is incomplete. Therefore, no intervention is supported by the current record.",
+  "record": {
+   "record_id": "re1tt_ts-travel-service_delay_5:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-control"
+  }
+ },
+ {
+  "record_id": "re3ob_emailservice_f2_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because it has the highest utility among the evidence-supported actions, with a utility of 0.53. Reliability is the dominant domain, with severity 0.25, based on proxy evidence showing p95 latency of 450 ms (41.30\u00d7 its own baseline). SRE found no material reliability anomaly, while deployment, cost/resource, and security evidence is incomplete. The recommendation therefore reflects limited reliability concern and incomplete evidence rather than a confirmed major incident.",
+  "record": {
+   "record_id": "re3ob_emailservice_f2_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.53
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.25,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.25)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 450.0,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "relative: latency-90 41.30x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-fault"
+  }
+ },
+ {
+  "record_id": "AG-I02",
+  "answer": "The recommended action is \"Patch or block release\" because a provenance-backed domain signal breached its materiality threshold, and the security evidence indicates a possible policy or compliance risk. It has the highest utility among the evidence-supported actions (0.76), exceeding \"Block release and fix pipeline\" (0.53) and \"Rollback to stable deployment\" (0.52). Evidence is incomplete because sec.policy_violation is missing, and reliability and cost evidence are also incomplete.",
+  "record": {
+   "record_id": "AG-I02",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "release_security_override",
+      "preferred_action": "Patch or block release",
+      "rationale": "release-integrity and security evidence jointly block continuation",
+      "priority_tier": 3
+     }
+    ],
+    "eligible_actions": [
+     "Block release and fix pipeline",
+     "Patch or block release",
+     "Rollback to stable deployment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.76
+     },
+     {
+      "action": "Block release and fix pipeline",
+      "utility": 0.53
+     },
+     {
+      "action": "Rollback to stable deployment",
+      "utility": 0.52
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.25,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.3
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security signal indicates a possible policy or compliance risk",
+     "confidence": 0.78
+    }
+   ],
+   "consensus_score": 0.47,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions (0.76 vs Block release and fix pipeline 0.53); dominant domain security (severity 0.30)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 1,
+     "unit": "count",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "sec.policy_violation"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "re1ob_currencyservice_mem_5:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported eligible actions (0.39). All domain severities are 0.00, deployment is the dominant domain, and the available agent claims indicate incomplete evidence across deployment, reliability, cost, and security. The consensus score is 0.35, so evidence is limited.",
+  "record": {
+   "record_id": "re1ob_currencyservice_mem_5:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-control"
+  }
+ },
+ {
+  "record_id": "RP-I02",
+  "answer": "The recommended action is supported because a provenance-backed domain signal breached its materiality threshold, triggering the decision to act. Security is the dominant domain (severity 0.50): one critical CVE and IAM drift were measured, and DevSecOps identified a possible policy or compliance risk. Among the evidence-supported options, \"Patch or block release\" has the highest utility (0.80), ahead of \"Block release and fix pipeline\" (0.54) and \"Rollback to stable deployment\" (0.52). Evidence is incomplete because sec.policy_violation is missing, and the security claim indicates a possible rather than confirmed policy violation.",
+  "record": {
+   "record_id": "RP-I02",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "release_security_override",
+      "preferred_action": "Patch or block release",
+      "rationale": "release-integrity and security evidence jointly block continuation",
+      "priority_tier": 3
+     }
+    ],
+    "eligible_actions": [
+     "Block release and fix pipeline",
+     "Patch or block release",
+     "Rollback to stable deployment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.8
+     },
+     {
+      "action": "Block release and fix pipeline",
+      "utility": 0.54
+     },
+     {
+      "action": "Rollback to stable deployment",
+      "utility": 0.52
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.25,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.5
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security signal indicates a possible policy or compliance risk",
+     "confidence": 0.78
+    }
+   ],
+   "consensus_score": 0.55,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions (0.80 vs Block release and fix pipeline 0.54); dominant domain security (severity 0.50)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 240,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 1.1,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 1,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "sec.policy_violation"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "AG-I01",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because a provenance-backed reliability signal breached its materiality threshold, triggering the decision to act. Reliability is the dominant domain (severity 0.95), supported by measured p95 latency of 920 ms, error rate of 13%, and availability of 98.1%. It has the highest utility among the evidence-supported actions (0.8). Deployment, cost, and security evidence is incomplete, including missing restart-burst and restart-window data.",
+  "record": {
+   "record_id": "AG-I01",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.8
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.95,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.61,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.95)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 920,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 13,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 98.1,
+     "unit": "%",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "deploy.restart_burst_count",
+    "deploy.restart_window_seconds"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "re1tt_ts-train-service_mem_4:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because the reliability evidence indicates a possible service health issue: proxy p95 latency is 2196.6 ms and saturation is 85%. Reliability is the dominant domain (severity 0.50), and this action has the highest utility among the evidence-supported eligible actions (0.59). Deployment, cost, and security evidence are incomplete, and the overall consensus is moderate (0.43), so the record supports mitigation with monitoring rather than a stronger conclusion.",
+  "record": {
+   "record_id": "re1tt_ts-train-service_mem_4:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.59
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.5,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability signal indicates a possible service health issue",
+     "confidence": 0.78
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.43,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.50)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 2196.588136153174,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "RCAEval ts-admin-travel-service_latency-90, post-injection 5-minute median p90 latency"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 85.0,
+     "unit": "%",
+     "status": "proxy",
+     "source": "relative: cpu 15.934673960846618x / memory 4.598611355246968x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-fault"
+  }
+ },
+ {
+  "record_id": "re1ob_productcatalogservice_mem_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because reliability is the dominant affected domain, with severity 0.40. The evidence shows a possible service health issue: p95 latency is 450 ms (proxy evidence) and saturation is 86.74% (measured). Among the evidence-supported options, it has the highest utility at 0.57. Deployment, cost, and security evidence is incomplete, and no cross-domain rule was applied.",
+  "record": {
+   "record_id": "re1ob_productcatalogservice_mem_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.57
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.4,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability signal indicates a possible service health issue",
+     "confidence": 0.78
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.43,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.40)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 450.0,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "relative: latency-90 86.43x own baseline"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 86.73646007138765,
+     "unit": "%",
+     "status": "measured",
+     "source": "RCAEval productcatalogservice_cpu, post-injection 5-minute median"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE1-fault"
+  }
+ },
+ {
+  "record_id": "re3ss_orders_f1_3:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, no cross-domain rule was applied, and the available agent claims indicate incomplete deployment, reliability, cost/resource, and security evidence. The consensus score is 0.35, so the recommendation is to observe rather than take an intervention based on insufficient evidence.",
+  "record": {
+   "record_id": "re3ss_orders_f1_3:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "AG-A05",
+  "answer": "The recommended action is supported because the materiality gate indicates that at least one provenance-backed domain signal exceeds its predefined threshold, with reliability as the dominant domain (severity 0.75). SRE assesses reliability degradation as the likely primary operational cause with 0.92 confidence. Among the evidence-supported actions, \u201cMitigate and monitor\u201d has the highest utility (0.76), ahead of rollback (0.58) and blocking the release to fix the pipeline (0.51). No material cost, security, or deployment anomaly was identified.",
+  "record": {
+   "record_id": "AG-A05",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Block release and fix pipeline",
+     "Mitigate and monitor",
+     "Rollback to stable deployment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.76
+     },
+     {
+      "action": "Rollback to stable deployment",
+      "utility": 0.58
+     },
+     {
+      "action": "Block release and fix pipeline",
+      "utility": 0.51
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.25,
+     "reliability": 0.75,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions (0.76 vs Rollback to stable deployment 0.58); dominant domain reliability (severity 0.75)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "restart_burst_count",
+     "value": 3,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "restart_window_seconds",
+     "value": 70,
+     "unit": "s",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 510,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 8.2,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 83,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 98.9,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 3,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "re3ob_adservice_f3_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is proposed because it has the highest utility among the evidence-supported actions (0.51). The dominant signal is a low-severity reliability concern: saturation is 85% based on a proxy relative to the service\u2019s own CPU and memory baselines. SRE detected no material reliability anomaly, while deployment, cost/resource, and security evidence is incomplete. The consensus score is 0.36, so the recommendation reflects limited evidence and supports mitigation with continued observation.",
+  "record": {
+   "record_id": "re3ob_adservice_f3_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.51
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.15,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 85.0,
+     "unit": "%",
+     "status": "proxy",
+     "source": "relative: cpu 2.136701841972566x / memory 1.7953085115746854x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-fault"
+  }
+ },
+ {
+  "record_id": "re3ss_orders_f4_1:fault",
+  "answer": "\u201cMitigate and monitor\u201d is recommended because it has the highest utility among the evidence-supported actions (0.51). Reliability is the dominant domain, with low severity (0.15), and the available proxy evidence shows p95 latency of 83.39 ms and saturation of 85%. However, the SRE assessment found no material reliability anomaly, while deployment, cost, and security evidence is incomplete. This supports mitigation with continued monitoring rather than a stronger intervention.",
+  "record": {
+   "record_id": "re3ss_orders_f4_1:fault",
+   "selected_action": "Mitigate and monitor",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "Mitigate and monitor",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Mitigate and monitor"
+    ],
+    "top_candidates": [
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.51
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.15,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "Mitigate and monitor has the highest utility among evidence-supported actions; dominant domain reliability (severity 0.15)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 83.39285714285715,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "RCAEval orders_latency-90, post-injection 5-minute median p90 latency"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "saturation_pct",
+     "value": 85.0,
+     "unit": "%",
+     "status": "proxy",
+     "source": "relative: cpu 1.0872985656449627x / memory 1.9464089962926012x own baseline"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-fault"
+  }
+ },
+ {
+  "record_id": "re3ss_front-end_f1_1:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported actions (0.39). All domain severities are 0.00, with deployment identified as the dominant domain, and the available deployment, reliability, cost, and security evidence is incomplete. The consensus score is 0.35, so the basis for action is limited.",
+  "record": {
+   "record_id": "re3ss_front-end_f1_1:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "RP-A03",
+  "answer": "The recommended action is **Patch or block release** because the materiality gate requires action: at least one provenance-backed domain signal breached its predefined threshold. Security is the dominant domain (severity 0.50); DevSecOps reported a possible policy or compliance risk, supported by measured evidence of 1 critical CVE and IAM drift. Among the evidence-supported options, this action has the highest utility (0.80), ahead of blocking the release and fixing the pipeline (0.54) and rolling back to a stable deployment (0.52).",
+  "record": {
+   "record_id": "RP-A03",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "release_security_override",
+      "preferred_action": "Patch or block release",
+      "rationale": "release-integrity and security evidence jointly block continuation",
+      "priority_tier": 3
+     }
+    ],
+    "eligible_actions": [
+     "Block release and fix pipeline",
+     "Patch or block release",
+     "Rollback to stable deployment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.8
+     },
+     {
+      "action": "Block release and fix pipeline",
+      "utility": 0.54
+     },
+     {
+      "action": "Rollback to stable deployment",
+      "utility": 0.52
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.25,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.5
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security signal indicates a possible policy or compliance risk",
+     "confidence": 0.78
+    }
+   ],
+   "consensus_score": 0.62,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions (0.80 vs Block release and fix pipeline 0.54); dominant domain security (severity 0.50)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 250,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 1.8,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.7,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 3,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 1,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "compliance_gap",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "AG-A03",
+  "answer": "The recommended action is based on the materiality gate: usable evidence is available, but no domain-specific materiality threshold is breached. DevOps, SRE, FinOps, and DevSecOps each reported no material anomaly, and all domain severity scores are 0.0. Therefore, the framework recommends observation rather than intervention. Evidence is available and no missing evidence is recorded.",
+  "record": {
+   "record_id": "AG-A03",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "observe",
+     "reason": "Usable evidence is available, but no domain-specific materiality threshold is breached."
+    },
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [],
+    "top_candidates": [],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "No material security or compliance anomaly detected",
+     "confidence": 0.25
+    }
+   ],
+   "consensus_score": 0.6,
+   "decisive_reason": "materiality gate: Usable evidence is available, but no domain-specific materiality threshold is breached.",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "restart_burst_count",
+     "value": 3,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "restart_window_seconds",
+     "value": 61,
+     "unit": "s",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 445,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 7.8,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.1,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 3,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "AMBIGUOUS"
+  }
+ },
+ {
+  "record_id": "AG-C08",
+  "answer": "\u201cPatch or block release\u201d is recommended because a provenance-backed security signal breaches its predefined materiality threshold, making the materiality gate require action. Security is the dominant domain with severity 0.85, and DevSecOps reports a likely security or compliance issue with 0.92 confidence. The action has the highest utility among the evidence-supported eligible actions at 0.89. Measured evidence includes 2 critical CVEs, a policy violation, and IAM drift. No material deployment, reliability, or cost anomalies were detected.",
+  "record": {
+   "record_id": "AG-C08",
+   "selected_action": "Patch or block release",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Patch or block release",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "Patch or block release"
+    ],
+    "top_candidates": [
+     {
+      "action": "Patch or block release",
+      "utility": 0.89
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.85
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "No material cost/resource anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security or compliance issue is the likely primary operational cause",
+     "confidence": 0.92
+    }
+   ],
+   "consensus_score": 0.92,
+   "decisive_reason": "Patch or block release has the highest utility among evidence-supported actions; dominant domain security (severity 0.85)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "DevOps",
+     "field": "artifact_mismatch",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "DevOps",
+     "field": "config_drift",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 215,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 0.7,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 99.95,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 1,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E8",
+     "domain": "DevSecOps",
+     "field": "critical_cves",
+     "value": 2,
+     "unit": "count",
+     "status": "measured"
+    },
+    {
+     "id": "E9",
+     "domain": "DevSecOps",
+     "field": "policy_violation",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E10",
+     "domain": "DevSecOps",
+     "field": "iam_drift",
+     "value": true,
+     "unit": "flag",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "structured",
+   "stratum": "CLEAR"
+  }
+ },
+ {
+  "record_id": "re3ob_emailservice_f3_2:control",
+  "answer": "\u201cNo action (observe)\u201d is recommended because it has the highest utility among the evidence-supported eligible actions (0.39). All domain severities are 0.00, and the available claims indicate incomplete deployment, reliability, cost/resource, and security evidence. The recommendation is therefore based on observation rather than an intervention; the consensus score is 0.35.",
+  "record": {
+   "record_id": "re3ob_emailservice_f3_2:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.35,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ },
+ {
+  "record_id": "RP-I04",
+  "answer": "Scale adjustment is recommended because it has the highest utility among the evidence-supported actions (1.07, versus 0.60 for Mitigate and monitor and 0.49 for Review scaling policy). The decision is supported by dominant reliability severity (0.85), with measured latency of 875 ms, error rate of 10.5%, and availability of 98.6%, alongside cost/resource evidence including a 29% cost spike, scaling to 12 replicas, and a 52% CPU-request increase. Reliability and cost/resource-efficiency signals were assessed as likely primary operational causes. Evidence is incomplete because sre.saturation_pct is missing; security evidence is also incomplete.",
+  "record": {
+   "record_id": "RP-I04",
+   "selected_action": "Scale adjustment",
+   "decision_path": {
+    "materiality_gate": {
+     "decision": "act",
+     "reason": "At least one provenance-backed domain signal breaches its pre-defined materiality threshold."
+    },
+    "base_action": "Scale adjustment",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [
+     {
+      "name": "reliability_resource_tradeoff",
+      "preferred_action": "Scale adjustment",
+      "rationale": "material reliability and resource-efficiency evidence require a joint scaling decision",
+      "priority_tier": 2
+     }
+    ],
+    "eligible_actions": [
+     "Mitigate and monitor",
+     "Review scaling policy",
+     "Scale adjustment"
+    ],
+    "top_candidates": [
+     {
+      "action": "Scale adjustment",
+      "utility": 1.07
+     },
+     {
+      "action": "Mitigate and monitor",
+      "utility": 0.6
+     },
+     {
+      "action": "Review scaling policy",
+      "utility": 0.49
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.85,
+     "cost": 0.65,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "No material deployment anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "SRE",
+     "claim": "Reliability degradation is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost or resource efficiency issue is the likely primary operational cause",
+     "confidence": 0.92
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.77,
+   "decisive_reason": "Scale adjustment has the highest utility among evidence-supported actions (1.07 vs Mitigate and monitor 0.60); dominant domain reliability (severity 0.85)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "DevOps",
+     "field": "pipeline_failed",
+     "value": false,
+     "unit": "flag",
+     "status": "measured"
+    },
+    {
+     "id": "E2",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 875,
+     "unit": "ms",
+     "status": "measured"
+    },
+    {
+     "id": "E3",
+     "domain": "SRE",
+     "field": "error_rate_pct",
+     "value": 10.5,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E4",
+     "domain": "SRE",
+     "field": "availability_pct",
+     "value": 98.6,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E5",
+     "domain": "FinOps",
+     "field": "cost_spike_pct",
+     "value": 29,
+     "unit": "%",
+     "status": "measured"
+    },
+    {
+     "id": "E6",
+     "domain": "FinOps",
+     "field": "hpa_scale_to",
+     "value": 12,
+     "unit": "replicas",
+     "status": "measured"
+    },
+    {
+     "id": "E7",
+     "domain": "FinOps",
+     "field": "cpu_request_increase_pct",
+     "value": 52,
+     "unit": "%",
+     "status": "measured"
+    }
+   ],
+   "missing_evidence": [
+    "sre.saturation_pct"
+   ],
+   "source": "structured",
+   "stratum": "INCOMPLETE"
+  }
+ },
+ {
+  "record_id": "re3tt_ts-auth-service_f4_1:control",
+  "answer": "No action (observe) is recommended because it has the highest utility among the evidence-supported actions (0.39). The dominant deployment domain has severity 0.00, and no material reliability anomaly was detected. However, deployment, cost/resource, and security evidence are incomplete, so observation is appropriate rather than taking an intervention.",
+  "record": {
+   "record_id": "re3tt_ts-auth-service_f4_1:control",
+   "selected_action": "No action (observe)",
+   "decision_path": {
+    "materiality_gate": null,
+    "base_action": "No action (observe)",
+    "cross_domain_rule_applied": false,
+    "cross_domain_rules_active": [],
+    "eligible_actions": [
+     "No action (observe)"
+    ],
+    "top_candidates": [
+     {
+      "action": "No action (observe)",
+      "utility": 0.39
+     }
+    ],
+    "domain_severity": {
+     "deployment": 0.0,
+     "reliability": 0.0,
+     "cost": 0.0,
+     "security": 0.0
+    }
+   },
+   "agent_claims": [
+    {
+     "agent": "DevOps",
+     "claim": "Deployment evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "SRE",
+     "claim": "No material reliability anomaly detected",
+     "confidence": 0.25
+    },
+    {
+     "agent": "FinOps",
+     "claim": "Cost/resource evidence is incomplete",
+     "confidence": 0.45
+    },
+    {
+     "agent": "DevSecOps",
+     "claim": "Security evidence is incomplete",
+     "confidence": 0.45
+    }
+   ],
+   "consensus_score": 0.36,
+   "decisive_reason": "No action (observe) has the highest utility among evidence-supported actions; dominant domain deployment (severity 0.00)",
+   "evidence": [
+    {
+     "id": "E1",
+     "domain": "SRE",
+     "field": "p95_latency_ms",
+     "value": 205.00000000000003,
+     "unit": "ms",
+     "status": "proxy",
+     "source": "RCAEval ts-inside-payment-service_latency-90, post-injection 5-minute median p90 latency"
+    }
+   ],
+   "missing_evidence": [],
+   "source": "rcaeval",
+   "stratum": "RE3-control"
+  }
+ }
+]
