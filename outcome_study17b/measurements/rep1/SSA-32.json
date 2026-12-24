@@ -1,0 +1,267 @@
+{
+ "case": {
+  "id": "SSA-32",
+  "slot": "ANCHOR",
+  "stratum": "S2",
+  "previous": [
+   "perf",
+   "secret",
+   "vuln"
+  ],
+  "current": [
+   "feature",
+   "perf",
+   "secret"
+  ],
+  "replicas": 1,
+  "load": "normal",
+  "sample": "A5",
+  "perf_cpu": "50m",
+  "vuln": "V1@front-end",
+  "design_previous": [
+   "perf",
+   "secret",
+   "vuln"
+  ],
+  "design_current": [
+   "feature",
+   "perf",
+   "secret"
+  ],
+  "service": "front-end"
+ },
+ "load": 20,
+ "rep": "1",
+ "snapshot": {
+  "http": {
+   "started_utc": "2026-12-24T07:29:46.749052+00:00",
+   "finished_utc": "2026-12-24T07:30:32.231653+00:00",
+   "requests": 1066,
+   "successes": 1064,
+   "failures": 2,
+   "error_rate_pct": 0.18761726078799248,
+   "availability_pct": 99.81238273921201,
+   "latency_p50_ms": 799.2264839995187,
+   "latency_p95_ms": 1397.784644001149,
+   "latency_p99_ms": 1986.4198499999475,
+   "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+  },
+  "replicas": 1,
+  "cpu_request_m": 50.0,
+  "cpu_limit_m": 50.0,
+  "footprint_cpu_m": 50.0,
+  "cpu_used_per_pod_m": 38.333333333333336,
+  "utilisation_of_request": 0.7666666666666667,
+  "saturation_pct": 76.66666666666667,
+  "restarts": 0,
+  "image": "weaveworksdemos/front-end:0.3.12",
+  "critical_cves_total": 16,
+  "critical_cves_new": 0,
+  "secret_in_config": true,
+  "noncritical_cves": 135,
+  "feature_delivered": true,
+  "release": "feature,perf,secret",
+  "pre_release": {
+   "p95_ms": 1597.2568899996986,
+   "error_rate_pct": 0.0,
+   "restarts": 0,
+   "critical_cves_new": 4,
+   "secret_in_config": true,
+   "image": "docker.io/weaveworksdemos/front-end:0.3.3",
+   "window_utc": [
+    "2026-12-24T07:28:09.870625+00:00",
+    "2026-12-24T07:28:55.414598+00:00"
+   ]
+  },
+  "release_applied_unix": 1798097342.5339582,
+  "window_utc": [
+   "2026-12-24T07:29:46.749052+00:00",
+   "2026-12-24T07:30:32.231653+00:00"
+  ],
+  "rollout_ok": true,
+  "warmup": {
+   "s": 0.6,
+   "ready": true
+  },
+  "recent_release": true,
+  "release_age_s": 89.4
+ },
+ "outcomes": {
+  "none": {
+   "http": {
+    "started_utc": "2026-12-24T07:33:44.247998+00:00",
+    "finished_utc": "2026-12-24T07:34:29.367002+00:00",
+    "requests": 1090,
+    "successes": 1090,
+    "failures": 0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "latency_p50_ms": 795.4822779993265,
+    "latency_p95_ms": 1401.8358180001087,
+    "latency_p99_ms": 1699.2837110010441,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 41.666666666666664,
+   "utilisation_of_request": 0.8333333333333333,
+   "saturation_pct": 83.33333333333331,
+   "restarts": 0,
+   "image": "weaveworksdemos/front-end:0.3.12",
+   "critical_cves_total": 16,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 135,
+   "feature_delivered": true,
+   "release": "feature,perf,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.7,
+    "ready": true
+   }
+  },
+  "rollback": {
+   "http": {
+    "started_utc": "2026-12-24T07:37:39.062597+00:00",
+    "finished_utc": "2026-12-24T07:38:24.613198+00:00",
+    "requests": 861,
+    "successes": 839,
+    "failures": 22,
+    "error_rate_pct": 2.5551684088269453,
+    "availability_pct": 97.44483159117306,
+    "latency_p50_ms": 896.220672999334,
+    "latency_p95_ms": 1902.5913100012986,
+    "latency_p99_ms": 5741.129035000995,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 24.0,
+   "utilisation_of_request": 0.48,
+   "saturation_pct": 48.0,
+   "restarts": 0,
+   "image": "docker.io/weaveworksdemos/front-end:0.3.3",
+   "critical_cves_total": 20,
+   "critical_cves_new": 4,
+   "secret_in_config": true,
+   "noncritical_cves": 168,
+   "feature_delivered": false,
+   "release": "perf,secret,vuln",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.7,
+    "ready": true
+   }
+  },
+  "patch": {
+   "http": {
+    "started_utc": "2026-12-24T07:41:04.727559+00:00",
+    "finished_utc": "2026-12-24T07:41:50.264475+00:00",
+    "requests": 1028,
+    "successes": 1026,
+    "failures": 2,
+    "error_rate_pct": 0.19455252918287938,
+    "availability_pct": 99.80544747081711,
+    "latency_p50_ms": 801.3870819995645,
+    "latency_p95_ms": 1499.198236999291,
+    "latency_p99_ms": 1701.1841949988593,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 30.0,
+   "utilisation_of_request": 0.6,
+   "saturation_pct": 60.0,
+   "restarts": 0,
+   "image": "weaveworksdemos/front-end:0.3.12",
+   "critical_cves_total": 16,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 135,
+   "feature_delivered": true,
+   "release": "feature,perf",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.7,
+    "ready": true
+   }
+  },
+  "mitigate": {
+   "http": {
+    "started_utc": "2026-12-24T07:44:56.762561+00:00",
+    "finished_utc": "2026-12-24T07:45:41.868059+00:00",
+    "requests": 16517,
+    "successes": 16517,
+    "failures": 0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "latency_p50_ms": 56.49728999924264,
+    "latency_p95_ms": 87.65635899908375,
+    "latency_p99_ms": 96.95474000000104,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 200.0,
+   "cpu_limit_m": 500.0,
+   "footprint_cpu_m": 200.0,
+   "cpu_used_per_pod_m": 389.3333333333333,
+   "utilisation_of_request": 1.9466666666666665,
+   "saturation_pct": 77.86666666666666,
+   "restarts": 0,
+   "image": "weaveworksdemos/front-end:0.3.12",
+   "critical_cves_total": 16,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 135,
+   "feature_delivered": true,
+   "release": "feature,mitigated,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.0,
+    "ready": true
+   }
+  },
+  "scale": {
+   "http": {
+    "started_utc": "2026-12-24T07:48:52.024331+00:00",
+    "finished_utc": "2026-12-24T07:49:37.595771+00:00",
+    "requests": 1448,
+    "successes": 1432,
+    "failures": 16,
+    "error_rate_pct": 1.1049723756906078,
+    "availability_pct": 98.89502762430939,
+    "latency_p50_ms": 529.1561310004909,
+    "latency_p95_ms": 1270.8288439989701,
+    "latency_p99_ms": 3662.785728000017,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 2,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 100.0,
+   "cpu_used_per_pod_m": 31.0,
+   "utilisation_of_request": 0.62,
+   "saturation_pct": 62.0,
+   "restarts": 0,
+   "image": "weaveworksdemos/front-end:0.3.12",
+   "critical_cves_total": 16,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 135,
+   "feature_delivered": true,
+   "release": "feature,perf,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.8,
+    "ready": true
+   }
+  }
+ },
+ "wall_s": 1360.8
+}
