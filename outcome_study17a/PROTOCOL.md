@@ -261,3 +261,22 @@ appended below.
 4. The explanation check (template T vs the reported prompt P1 vs the plain prompt P3, on the corrected records) and the
    post-freeze integrity check (injection into the frozen action) remain registered as stated above (sections on
    explanations and injection; Amendment 3, items 6 and 7).
+
+## Amendment 7 (24 Dec 2026, before any measurement or decision; count reconciliation and power wording)
+1. Exact counts, from the committed case files (fault = a perf, crash, vuln or secret modifier in the current release,
+   or 5 replicas, as fixed in Amendment 1):
+   | Group | Online Boutique | Sock Shop | Designs | Executions |
+   |---|---|---|---|---|
+   | Primary fault designs (S1, S2, S4; first draw + enlargement) | 37 | 36 | 73 | 146 |
+   | Supplementary S1P | 4 | 4 | 8 | 16 |
+   | Healthy (no fault) | 1 | 2 | 3 | 6 |
+   | Total | 42 | 42 | 84 | 168 |
+   Online Boutique has 37 primary fault designs, not 36, because one of its two S4 designs drawn as "no fault" has
+   5 replicas at low load, which the fault definition counts as a cost fault. Amendment 5, item 3 ("about 73" primary,
+   "4 healthy") is superseded by this table: 73 primary and 3 healthy designs.
+2. Power wording (replaces Amendment 5, item 4, and the corresponding sentence of Amendment 4, item 7). Power is reported
+   for stated effect sizes under the stated simulation assumptions (73 designs, comparator accuracy 0.75, within-design
+   agreement 0.8, exact sign test, Holm's strictest step): about 0.36, 0.79 and 1.0 for differences of 15, 20 and 25
+   points over 7 comparisons; 0.47, 0.87 and 1.0 over 3. Smaller differences can still reach significance, with lower
+   probability. A non-significant result is reported as "not detected at this sample size", with its effect size and
+   interval, never as equivalence.

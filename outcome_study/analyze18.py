@@ -45,7 +45,8 @@ def main() -> None:
             for rule in ("v14", "v15", "PL-B"):
                 rows[(r["arm"], rule)][r["id"]].append((r.get("run", 0), r[rule]))
             if r["arm"] == "AGENT":
-                rows_meta.append({"id": r["id"], "tokens": r["usage"]["total_tokens"], "calls": len(r["steps"])})
+                rows_meta.append({"id": r["id"], "tokens": r["usage"]["total_tokens"], "calls": len(r["steps"]),
+                                  "tools": len(r["tools"]), "latency_ms": r["latency_ms"]})
             if r["arm"].startswith("AGENT"):
                 meta[r["arm"]].append({"type": r["type"], "tool_list": r["tools"], "tools": len(r["tools"]), "tokens": r["usage"]["total_tokens"],
                                        "latency_ms": r["latency_ms"], "valid_steps": all(s["valid"] or s["tool"] is None for s in r["steps"])})
@@ -102,7 +103,12 @@ def main() -> None:
     for i in both:
         per3[dkey(i)] += int(a_s[i]) - int(a_o[i])
     p3, n3 = sum(v > 0 for v in per3.values()), sum(v < 0 for v in per3.values())
-    tok = {x["id"]: x["tokens"] for x in rows_meta}
+    tok, calls, tools_n, lat = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(float)
+    for x in rows_meta:  # summed over the three runs, then divided by the number of runs (mean per variant)
+        tok[x["id"]] += x["tokens"]; calls[x["id"]] += x["calls"]; tools_n[x["id"]] += x["tools"]; lat[x["id"]] += x["latency_ms"]
+    nrun = max(1, len({r_ for xs in rows.get(("AGENT", "v14"), {}).values() for r_, _ in xs}))
+    tok = {k: v / nrun for k, v in tok.items()}; calls = {k: v / nrun for k, v in calls.items()}
+    tools_n = {k: v / nrun for k, v in tools_n.items()}; lat = {k: v / nrun for k, v in lat.items()}
     res["H18_3_selective_vs_always_on"] = {
         "n_variants": len(both), "accuracy_selective": f"{sum(a_s[i] for i in both)}/{len(both)}",
         "accuracy_always_on": f"{sum(a_o[i] for i in both)}/{len(both)}",
@@ -111,8 +117,16 @@ def main() -> None:
         "gate_activation": f"{sum(bool(gate.get(i)) for i in both)}/{len(both)}",
         "missed_investigations": sum(1 for i in both if not gate.get(i) and i in n_none and not n_none[i] and a_o[i]),
         "unneeded_investigations": sum(1 for i in both if gate.get(i) and i in n_none and n_none[i]),
-        "total_tokens_always_on": sum(tok.get(i, 0) for i in both),
-        "total_tokens_selective": sum(tok.get(i, 0) for i in both if gate.get(i))}
+        "total_tokens_always_on": round(sum(tok.get(i, 0) for i in both)),
+        "total_tokens_selective": round(sum(tok.get(i, 0) for i in both if gate.get(i))),
+        "total_llm_calls_always_on": round(sum(calls.get(i, 0) for i in both), 1),
+        "total_llm_calls_selective": round(sum(calls.get(i, 0) for i in both if gate.get(i)), 1),
+        "total_tool_calls_always_on": round(sum(tools_n.get(i, 0) for i in both), 1),
+        "total_tool_calls_selective": round(sum(tools_n.get(i, 0) for i in both if gate.get(i)), 1),
+        "total_wall_s_always_on": round(sum(lat.get(i, 0) for i in both) / 1000, 1),
+        "total_wall_s_selective": round(sum(lat.get(i, 0) for i in both if gate.get(i)) / 1000, 1),
+        "note": "per-variant means over the three Qwen runs; selective pays only where its gate fired (the gate itself is "
+                "deterministic, no LLM call); money cost for the GPT arm = tokens x published price on the run date"}
     # Amendment 5: per-run sensitivity for the always-on investigator (each Qwen run scored on its own)
     runs = defaultdict(dict)
     for i, xs in rows.get(("AGENT", "v14"), {}).items():

@@ -88,3 +88,17 @@ approval.
    own (H18_1_per_run). Wilson intervals per variant type are descriptive.
 3. ALL fetches every tool and so exceeds the 3-call budget: it is an unconstrained reference, not a fair-budget
    competitor, and it is not assumed to decide correctly (its accuracy is measured like every other arm's).
+
+## Amendment 6 (24 Dec 2026, before any measurement or decision; final clarifications)
+1. H18.3 (selective vs always-on investigation; original H2a) reports, for each arm: decision accuracy (with the
+   design-level test of Amendment 5), tool calls, LLM calls, tokens and wall-clock time, as per-variant means over the
+   three Qwen runs, summed over the H/S/C variants; for the GPT arm also money cost (tokens times the published price on
+   the run date). The selective arm pays only where its gate fires; the gate itself is deterministic and makes no LLM call.
+2. Aggregation into each design-level comparison, exactly. Per variant v (H, S or C) of execution e (NEW or ANCHOR) of
+   design d, each arm's action is the majority over its three runs (ties: lowest-numbered run; deterministic arms have
+   one run) and is scored correct or not against e's measured O1 set. Then
+   D(d) = sum over e and v of [correct_A(e, v) - correct_B(e, v)],
+   and the exact two-sided sign test is applied to the designs with D(d) != 0. Each design contributes one observation,
+   whatever its number of variants.
+3. Supersedes "ALL (every tool; upper bound)" in the arms list above: ALL is an unconstrained retrieval reference. It is
+   neither a guaranteed accuracy upper bound nor an equal-budget competitor.
