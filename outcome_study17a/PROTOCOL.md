@@ -484,3 +484,33 @@ b78b58db8a4f01c767f1193efd6bdb5de8bd811a6049257dc30a43cfd817b30c. Versions 1.0 (
 7. If v2 misses a target, it is not tuned against the validation sets and those sets are not reported as independent for
    any later version. Claims are narrowed to the categories that meet their target; the LLM judge stays as the
    complementary measure. v2 becomes the primary explanation measure only for the categories that pass.
+
+## Amendment 19 (24 Dec 2026; closes Amendment 18; before any Study 17 or Study 18 explanation was generated)
+1. Result of the Amendment 18 validation (single run of frozen v2, commit 2cbde85; items b794b0d1...; 524 of 529 items
+   scored; 1 rejected by the label check, 4 excluded by the mechanical check). v2 missed the acceptance criteria:
+   pooled detection 72.8% (record-clustered 95% CI 68.7-77.1; Wilson 68.6-76.7); false positives on correct controls
+   35/71 = 49.3% (clustered CI 34.0-64.5); extraction coverage 93%; discarded numbers 0. Per category (pooled): wrong
+   measurement 42/42, wrong score 64/64, omitted decisive evidence 35/35, invented fact 47/64, alternative rationale
+   45/64, rule attribution 42/64, conflicting recommendation 40/64, reversed comparison 15/56. Fresh set (24 unused
+   records, agent-written texts): detection 77.6%, false positives 49.3%, coverage 85%. Partial challenge set (40
+   October answers already used for v1, errors designed by an independent agent; no controls): detection 70.2%,
+   coverage 99.1%. Main cause of false positives: threshold constants in the text read as measurements; also
+   confidence/severity mix-ups and unrecognised paraphrases of the selected action. The 5% relative tolerance is too
+   loose for percentages near 100.
+2. Decision (author): v2 is not promoted for any category (the categories with full detection share the
+   false-positive problem). No v3 for this paper; no Study 17 record is used for checker development. v1, v2, their
+   development checks and all validation results are kept unchanged (revision_2026/).
+3. Explanation measures for Studies 17-18 are therefore: the registered LLM judge as the automated faithfulness measure,
+   reported with its October validation and its limits (item 4); the fact-based checker v2 as a supporting diagnostic
+   only, with its validation; readability as registered. LLM-judged faithfulness is not presented as established
+   ground truth, and no claim is made that these measures meet EMSE guideline 7.
+4. Limits reported with the LLM judge: its October validation used 30 injected errors per type, produced by the
+   authors' own perturbation code (sensitivity 90/93/100% on the first run, 83/87/80% on the second; Wilson lower
+   bounds 63-89%); its specificity proxy on the deterministic template explanations was 73.8% and 89.2% of claims
+   judged supported; the judge and the explanation generator are from the same model family; no human labels.
+5. Reporting: fresh and challenge sets separately and pooled; labels were checked by other AI agents, not by human
+   experts (agreement between AI agents is not equivalent to human-validated labels); the fresh set covers two
+   actions, utility decisions with one eligible action, and no priority rules; intervals are given both as Wilson and
+   as record-clustered bootstrap (revision_2026/validation_v2/cluster_ci.json). The conclusion is limited to the
+   checker versions and validation conditions tested: computable reference reasons did not by themselves make
+   rule-based checking of free-text explanations reliable.

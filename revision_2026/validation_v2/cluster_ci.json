@@ -1,0 +1,305 @@
+{
+ "pooled": {
+  "overall_detection": {
+   "k": 330,
+   "n": 453,
+   "pct": 72.8,
+   "records": 64,
+   "cluster_ci95": [
+    68.7,
+    77.1
+   ]
+  },
+  "controls_false_positive": {
+   "k": 35,
+   "n": 71,
+   "pct": 49.3,
+   "records": 64,
+   "cluster_ci95": [
+    34.0,
+    64.5
+   ]
+  },
+  "by_category": {
+   "conflicting_recommendation": {
+    "k": 40,
+    "n": 64,
+    "pct": 62.5,
+    "records": 64,
+    "cluster_ci95": [
+     50.0,
+     75.0
+    ]
+   },
+   "incorrect_alternative_rationale": {
+    "k": 45,
+    "n": 64,
+    "pct": 70.3,
+    "records": 64,
+    "cluster_ci95": [
+     59.4,
+     81.2
+    ]
+   },
+   "incorrect_measurement": {
+    "k": 42,
+    "n": 42,
+    "pct": 100.0,
+    "records": 64,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "incorrect_rule_attribution": {
+    "k": 42,
+    "n": 64,
+    "pct": 65.6,
+    "records": 64,
+    "cluster_ci95": [
+     53.1,
+     78.1
+    ]
+   },
+   "incorrect_score": {
+    "k": 64,
+    "n": 64,
+    "pct": 100.0,
+    "records": 64,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "invented_fact": {
+    "k": 47,
+    "n": 64,
+    "pct": 73.4,
+    "records": 64,
+    "cluster_ci95": [
+     62.5,
+     82.8
+    ]
+   },
+   "omitted_decisive_evidence": {
+    "k": 35,
+    "n": 35,
+    "pct": 100.0,
+    "records": 64,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "reversed_comparison": {
+    "k": 15,
+    "n": 56,
+    "pct": 26.8,
+    "records": 64,
+    "cluster_ci95": [
+     16.0,
+     38.9
+    ]
+   }
+  }
+ },
+ "fresh": {
+  "overall_detection": {
+   "k": 125,
+   "n": 161,
+   "pct": 77.6,
+   "records": 24,
+   "cluster_ci95": [
+    70.5,
+    84.1
+   ]
+  },
+  "controls_false_positive": {
+   "k": 35,
+   "n": 71,
+   "pct": 49.3,
+   "records": 24,
+   "cluster_ci95": [
+    34.3,
+    63.9
+   ]
+  },
+  "by_category": {
+   "conflicting_recommendation": {
+    "k": 13,
+    "n": 24,
+    "pct": 54.2,
+    "records": 24,
+    "cluster_ci95": [
+     33.3,
+     70.8
+    ]
+   },
+   "incorrect_alternative_rationale": {
+    "k": 19,
+    "n": 24,
+    "pct": 79.2,
+    "records": 24,
+    "cluster_ci95": [
+     62.5,
+     95.8
+    ]
+   },
+   "incorrect_measurement": {
+    "k": 14,
+    "n": 14,
+    "pct": 100.0,
+    "records": 24,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "incorrect_rule_attribution": {
+    "k": 18,
+    "n": 24,
+    "pct": 75.0,
+    "records": 24,
+    "cluster_ci95": [
+     58.3,
+     91.7
+    ]
+   },
+   "incorrect_score": {
+    "k": 24,
+    "n": 24,
+    "pct": 100.0,
+    "records": 24,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "invented_fact": {
+    "k": 18,
+    "n": 24,
+    "pct": 75.0,
+    "records": 24,
+    "cluster_ci95": [
+     58.3,
+     91.7
+    ]
+   },
+   "omitted_decisive_evidence": {
+    "k": 11,
+    "n": 11,
+    "pct": 100.0,
+    "records": 24,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "reversed_comparison": {
+    "k": 8,
+    "n": 16,
+    "pct": 50.0,
+    "records": 24,
+    "cluster_ci95": [
+     26.3,
+     75.0
+    ]
+   }
+  }
+ },
+ "challenge": {
+  "overall_detection": {
+   "k": 205,
+   "n": 292,
+   "pct": 70.2,
+   "records": 40,
+   "cluster_ci95": [
+    65.1,
+    75.3
+   ]
+  },
+  "controls_false_positive": null,
+  "by_category": {
+   "conflicting_recommendation": {
+    "k": 27,
+    "n": 40,
+    "pct": 67.5,
+    "records": 40,
+    "cluster_ci95": [
+     52.5,
+     80.0
+    ]
+   },
+   "incorrect_alternative_rationale": {
+    "k": 26,
+    "n": 40,
+    "pct": 65.0,
+    "records": 40,
+    "cluster_ci95": [
+     50.0,
+     80.0
+    ]
+   },
+   "incorrect_measurement": {
+    "k": 28,
+    "n": 28,
+    "pct": 100.0,
+    "records": 40,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "incorrect_rule_attribution": {
+    "k": 24,
+    "n": 40,
+    "pct": 60.0,
+    "records": 40,
+    "cluster_ci95": [
+     45.0,
+     75.0
+    ]
+   },
+   "incorrect_score": {
+    "k": 40,
+    "n": 40,
+    "pct": 100.0,
+    "records": 40,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "invented_fact": {
+    "k": 29,
+    "n": 40,
+    "pct": 72.5,
+    "records": 40,
+    "cluster_ci95": [
+     57.5,
+     85.0
+    ]
+   },
+   "omitted_decisive_evidence": {
+    "k": 24,
+    "n": 24,
+    "pct": 100.0,
+    "records": 40,
+    "cluster_ci95": [
+     100.0,
+     100.0
+    ]
+   },
+   "reversed_comparison": {
+    "k": 7,
+    "n": 40,
+    "pct": 17.5,
+    "records": 40,
+    "cluster_ci95": [
+     7.5,
+     30.0
+    ]
+   }
+  }
+ }
+}
