@@ -323,3 +323,20 @@ Zenodo, DOI 10.5281/zenodo.25586340 (concept DOI 10.5281/zenodo.25586339), publi
 014d9db37a12d9c2391472e54e1f1945285c0f08c3194d5c22cd605859fc68d3. Deposited after Study 17a measurement began (01:53 UTC)
 and before any outcome was inspected; described there and in the paper as a prospectively frozen protocol with a registry
 timestamp added during data collection, not as a pre-registration.
+
+## Amendment 11 (24 Dec 2026; Sock Shop calibration complete, before any Sock Shop measurement; record only)
+Sock Shop calibration (outcome_study17b/calibration/calibration.json, hashed in outcome_study17b/MANIFEST.sha256) followed
+the written rules; nothing is changed. Recorded for the paper:
+1. carts did not qualify: its stable release rolled out but the storefront did not serve /cart within the 120 s warm-up
+   cap (100% errors at 121 s). By rule 0 the NEW slot is catalogue (/catalogue), which Study 16 used, so only one service
+   (Online Boutique cartservice) is new to the evaluation; Sock Shop's novelty is in its release compositions only.
+2. Thresholds: catalogue 190.4 ms, front-end 372.3 ms (2 x median healthy p95). Perf level: catalogue 30m (50m did not
+   violate: 183 ms), front-end 50m; both latency-type. The catalogue perf violation is narrow (212 ms vs 190.4 ms), which
+   may lower replicate agreement for those cases; validity rule 6a applies unchanged.
+3. Images: V1 catalogue 0.3.0 (3 critical vs stable 2), V1 front-end 0.3.3 (20 vs 16); N catalogue 0.3.1 (2 critical,
+   equal to stable; 18 vs 13 HIGH/MEDIUM). No low-risk image qualified for front-end (every older tag has more critical
+   CVEs or no more HIGH/MEDIUM findings); the registered fallback applies to 18 of 42 Sock Shop ANCHOR cases. The stable
+   images themselves carry critical CVEs (catalogue 2, front-end 16); the security oracle counts critical CVEs above the
+   stable image, as in Studies 9-16.
+4. Crash checks: both services fail to roll out, 100% storefront errors (6 and 5 restarts).
+Sock Shop measurement starts only with the author's approval, with the same conditions as Amendment 9.
