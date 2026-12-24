@@ -1,3 +1,5 @@
+> SUPERSEDED: incorporated into PROTOCOL.md as Amendment 20 on 24 Dec 2026. Kept as the record of the drafts.
+
 # DRAFT — Amendment 20 (not in force; awaiting reviewer concurrence; not yet in PROTOCOL.md)
 
 Revision 3, 24 Dec 2026: revision 2 (author's safeguards A and B, correction of Amendment 9) plus the corrections from the
