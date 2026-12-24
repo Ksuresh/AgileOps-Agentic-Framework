@@ -14,6 +14,10 @@ for j in jobs:
     m = re.search(r"Image:\s*(\S+)", log); v = re.search(r"Version:\s*(\S+)", log)
     row["runner_image"] = m.group(1) if m else None
     row["runner_image_version"] = v.group(1) if v else None
+    # not recoverable from GitHub's records: marked unavailable, never inferred (reviewer caution, 24 Dec)
+    row["cpu_count"] = "unavailable (not recoverable after the run)"
+    row["memory_mb"] = "unavailable (not recoverable after the run)"
+    row["source"] = "reconstructed from GitHub job records and logs (Amendment 14), not in-job metadata"
     rows.append(row)
 json.dump({"run_id": run_id, "jobs": rows}, open(out, "w"), indent=1)
 print(out, len(rows), "jobs")

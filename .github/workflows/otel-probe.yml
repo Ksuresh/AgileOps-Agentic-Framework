@@ -1,0 +1,44 @@
+name: Exploratory - OpenTelemetry Demo deployment-only feasibility probe (not Study 19)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools (kind, helm, trivy, crane)
+        run: |
+          curl -Lo /tmp/kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64 && chmod +x /tmp/kind && sudo mv /tmp/kind /usr/local/bin/kind
+          curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+          curl -fsSL -o /tmp/trivy.deb https://github.com/aquasecurity/trivy/releases/download/v0.56.2/trivy_0.56.2_Linux-64bit.deb && sudo dpkg -i /tmp/trivy.deb
+          curl -fsSL https://github.com/google/go-containerregistry/releases/download/v0.20.2/go-containerregistry_Linux_x86_64.tar.gz | sudo tar -xz -C /usr/local/bin crane
+      - name: Cluster and demo install (timed)
+        run: |
+          mkdir -p exploratory/otel_probe/logs
+          exec > >(tee exploratory/otel_probe/logs/install.txt) 2>&1
+          kind create cluster --name otel-probe --wait 120s
+          helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts && helm repo update
+          helm show chart open-telemetry/opentelemetry-demo | tee exploratory/otel_probe/logs/chart.txt
+          T0=$(date +%s)
+          helm install demo open-telemetry/opentelemetry-demo --wait --timeout 25m && OK=true || OK=false
+          T1=$(date +%s)
+          echo "{\"helm_install_ok\": $OK, \"helm_install_seconds\": $((T1-T0))}" > /tmp/install.json
+          kubectl get pods -o wide
+          kubectl port-forward svc/frontend-proxy 8080:8080 >/dev/null 2>&1 &
+          kubectl port-forward svc/prometheus 9090:9090 >/dev/null 2>&1 &
+          kubectl port-forward svc/jaeger 16686:16686 >/dev/null 2>&1 || kubectl port-forward svc/jaeger-query 16686:16686 >/dev/null 2>&1 &
+          sleep 20
+      - name: Probe (no actions applied, no outcomes measured)
+        run: python3 exploratory/otel_probe/probe.py 2>&1 | tee exploratory/otel_probe/logs/probe.txt
+      - name: Commit
+        if: always()
+        run: |
+          kubectl get pods -o wide > exploratory/otel_probe/logs/pods_final.txt 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f exploratory/otel_probe
+          git commit -m "Exploratory OTel Demo probe: run ${GITHUB_RUN_ID} [skip ci]" || echo nothing
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*9)); done
