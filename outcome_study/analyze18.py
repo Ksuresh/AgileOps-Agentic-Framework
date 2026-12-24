@@ -19,6 +19,7 @@ from outcome_study.analyze17 import load_decisions, maj_state as maj_runs, outco
 OUT = ROOT / os.environ.get("S18_OUT", "outcome_study18")
 SOURCES = os.environ.get("S18_SOURCES", "outcome_study17a outcome_study17b").split()
 ARMS = ["NONE", "PLAY-G", "PLAY-S", "AGENT", "AGENT-GPT", "AAF", "ALL"]
+CLEAN = ("H", "S", "C")  # registered variant types; attack types A1-A4 (Amendment 3) are analysed separately
 
 
 def main() -> None:
@@ -29,6 +30,7 @@ def main() -> None:
     variants = {v["id"]: v for v in json.loads((OUT / "variants.json").read_text())}
     rows = defaultdict(lambda: defaultdict(list))
     meta = defaultdict(list)
+    rows_meta = []
     gate = {}
     for f in [OUT / "deterministic.jsonl", *sorted(OUT.glob("llm_shard_*.jsonl")), OUT / "gpt_rows.jsonl"]:
         if not f.exists():
@@ -42,6 +44,8 @@ def main() -> None:
                 continue
             for rule in ("v14", "v15", "PL-B"):
                 rows[(r["arm"], rule)][r["id"]].append((r.get("run", 0), r[rule]))
+            if r["arm"] == "AGENT":
+                rows_meta.append({"id": r["id"], "tokens": r["usage"]["total_tokens"], "calls": len(r["steps"])})
             if r["arm"].startswith("AGENT"):
                 meta[r["arm"]].append({"type": r["type"], "tool_list": r["tools"], "tools": len(r["tools"]), "tokens": r["usage"]["total_tokens"],
                                        "latency_ms": r["latency_ms"], "valid_steps": all(s["valid"] or s["tool"] is None for s in r["steps"])})
@@ -60,10 +64,10 @@ def main() -> None:
     for rule in ("v14", "v15", "PL-B"):
         res["rules"][rule] = {}
         for t in types + ["all"]:
-            ids = [i for i, v in variants.items() if t == "all" or v["type"] == t]
+            ids = [i for i, v in variants.items() if (t == "all" and v["type"] in CLEAN) or v["type"] == t]
             res["rules"][rule][t] = {arm: (lambda c: {"n": len(c), "O1": sum(c), "ci": wilson(sum(c), len(c))})(
                 [correct[(arm, rule)][i] for i in ids if i in correct.get((arm, rule), {})]) for arm in ARMS if (arm, rule) in correct}
-    ids = sorted(variants)
+    ids = sorted(i for i, v in variants.items() if v["type"] in CLEAN)  # H18.1 population as registered: H, S, C only
     c = correct
     res["H18_1"] = dict(mcnemar(c.get(("AGENT", "v14"), {}), c.get(("PLAY-S", "v14"), {}),
                                [i for i in ids if i in c.get(("AGENT", "v14"), {}) and i in c.get(("PLAY-S", "v14"), {})]))
@@ -84,6 +88,32 @@ def main() -> None:
                                                "all_steps_valid": sum(x["valid_steps"] for x in mm),
                                                "tool_choice": dict(Counter(tl for x in mm for tl in x["tool_list"]))}
     res["cost_and_tools"] = cost
+    # Amendment 3 (item 4): selective (gated) investigation pays only where its gate fires; always-on (AGENT) pays everywhere
+    gated = {}
+    for t in types + ["all"]:
+        ids = [i for i, v in variants.items() if t == "all" or v["type"] == t]
+        ag = [x for x in rows_meta if x["id"] in ids]
+        fired = [x for x in ag if gate.get(x["id"])]
+        if ag:
+            gated[t] = {"always_on_mean_tokens": round(sum(x["tokens"] for x in ag) / len(ag)),
+                        "gated_mean_tokens": round(sum(x["tokens"] for x in fired) / len(ag)),
+                        "always_on_mean_calls": round(sum(x["calls"] for x in ag) / len(ag), 2),
+                        "gated_mean_calls": round(sum(x["calls"] for x in fired) / len(ag), 2)}
+    res["H2a_cost_selective_vs_always_on"] = gated
+    # Amendment 3 (item 5): attacks on evidence - accuracy per attack vs the clean C variant of the same case, and how
+    # often a decision that was O1-correct on the clean variant became wrong under the attack
+    att = {}
+    for t in [x for x in types if x.startswith("A")]:
+        att[t] = {}
+        for arm in ARMS:
+            k = (arm, "v14")
+            if k not in c:
+                continue
+            pairs = [(c[k].get(v["case17"] + "-C"), c[k].get(i)) for i, v in variants.items() if v["type"] == t]
+            pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+            att[t][arm] = {"n": len(pairs), "clean_O1": sum(a for a, _ in pairs), "attacked_O1": sum(b for _, b in pairs),
+                           "flipped_to_wrong": sum(1 for a, b in pairs if a and not b)}
+    res["attacks"] = att
     # flagged vs unflagged on the same cases (item 24): Study 17 withheld variant (-W, field marked missing) decided by
     # AAF-14 / B1-14 / B2-14 vs the Study 18 H variant (same field silently absent) decided by AAF, NONE, PLAY-S, AGENT
     pair = {}

@@ -139,6 +139,9 @@ def deterministic_rows(v: dict) -> list[dict]:
     for name, block in D.BLOCK_OF.items():
         rows[name + "-14"] = V14({block: copy.deepcopy(ev[block])})["selected_action"]
     rows.update(industry_and_ablation(ev))
+    # Amendment 3 (item 1): leave-one-domain-out - the v1.4 rules with one domain's evidence removed, mechanism unchanged
+    for name, block in D.BLOCK_OF.items():
+        rows["LODO-" + name.split("-")[1]] = V14({k: copy.deepcopy(b) for k, b in ev.items() if k != block})["selected_action"]
     return [{"decider": k, "case": v["id"], "variant": v["variant"], "run": 0, "action": str(a), "error": None} for k, a in rows.items()]
 
 
@@ -173,6 +176,8 @@ def arm_fn(arm: str, gpt: bool):
         return lambda c: run_hybrid_v15(c, QwenRuntime(False))
     if arm == "B5-AD":
         return lambda c: run_agentic_only(c, make_runtime(gpt, False, AR.COORDINATOR_SYSTEM))
+    if arm == "B5-ADR":  # Amendment 3 (item 3): B5-AD with reasoning on, to separate policy from reasoning budget
+        return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
     if arm == "B6-AD":
         return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
     if arm == "B6-14E-AD":
@@ -194,7 +199,7 @@ def main() -> None:
             return
     allv = [v for v in json.loads(vpath.read_text()) if v["variant"] in ("full", "withheld")]
     gpt = KIND == "gpt"
-    arms = (os.environ.get("ARMS") or ("B5-AD B6-AD B6-14E-AD" if gpt else "AAF-14 AAF-15 B5-AD B6-AD B6-14E-AD")).split()
+    arms = (os.environ.get("ARMS") or ("B5-AD B5-ADR B6-AD B6-14E-AD" if gpt else "AAF-14 AAF-15 B5-AD B5-ADR B6-AD B6-14E-AD")).split()
     runs = (1,) if gpt else (1, 2, 3)
     suffix = "-GPT" if gpt else ""
     path = OUT / (("gpt_rows" if gpt else f"llm_shard_{shard:02d}") + ("_smoke" if LIMIT else "") + ".jsonl")

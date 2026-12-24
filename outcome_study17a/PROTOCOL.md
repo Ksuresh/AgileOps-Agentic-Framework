@@ -174,3 +174,24 @@ appended below.
       decider (Pipeline) or than B6-14E-AD-GPT, the paper's primary claim is reframed around that result; it is not
       softened or omitted.
    d. Reporting: every pre-specified result is reported whatever its direction; post hoc analyses are labelled as such.
+
+## Amendment 3 (24 Dec 2026, before any measurement or decision; from the external design review of Studies 17-18)
+1. Leave-one-domain-out (value of cross-domain evidence, mechanism unchanged): the v1.4 rules with the DevOps, SRE,
+   FinOps or security evidence block removed (LODO-DevOps, LODO-SRE, LODO-FinOps, LODO-Sec). Family H17.8: AAF-14 vs the
+   four, Holm over 4. Complements H17.2 (single-domain experts, which keep only one block).
+2. v1.5 independence: v1.4 and v1.5 stay as frozen. Any rule set refined after Study 17 results are seen (v1.6 or later)
+   is evaluated only on a new, untouched set of cases registered before it is run (e.g. Study 19); never on Studies 9-18.
+3. Reasoning control: B5-ADR, the B5-AD decider with reasoning on (Qwen3-8B thinking on, three runs; GPT-5.6 Luna medium
+   reasoning, one run), so that the no-policy vs policy comparison is not confounded by reasoning budget. Reported:
+   B5-ADR vs B5-AD (each model), AAF-14 vs B5-ADR (unadjusted). H17.3's family is unchanged.
+4. Original H2a comparators: B3-14, always-on investigation with the rules deciding, derived without new model calls from
+   every completed B5-AD run (agents always invoked; rules decide on the evidence merged with the tool results the agents
+   retrieved, as B3 in Studies 2-4). Withheld variants: AAF-14 vs B1-14, B2-14, B3-14. Study 18 reports the cost of
+   selective (gated) investigation counted only where its gate fires, against always-on investigation.
+5. Evidence attacks (Study 18, Amendment 3): see outcome_study18/PROTOCOL.md.
+6. Explanations: arms T (template), P1 (the frozen PM prompt; the arm the paper reported) and P3 (plain-language prompt,
+   explanation amendment A2), records built with the corrected builder of explanation amendment A1 and the plain layer of
+   A2; plain-language action descriptions follow the Study 17 action definitions. Measures unchanged (action fidelity,
+   unsupported numbers, claim-level faithfulness, readability) plus token cost; cap 2,000,000 tokens.
+7. Updated GPT-5.6 Luna caps (the author confirms the cost estimate before any GPT run; an arm the author declines is
+   reported as not run): Study 17 deciders 8,000 calls / 5.5M tokens; injection 1,200 / 1.2M; explanations 2.0M tokens.

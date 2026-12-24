@@ -32,8 +32,10 @@ EXPERTS = ["D-DevOps-14", "D-SRE-14", "D-FinOps-14", "D-Sec-14"]
 FIXED = ["AlwaysRollback", "Dominant", "BlockAnyCVE"]
 LLM = ["B6-14E-AD-GPT", "B5-AD-GPT", "B6-AD-GPT", "B6-14E-AD", "B5-AD", "B6-AD"]
 INDUSTRY = ["Canary", "SecGate", "Pipeline"]  # Amendment 2: H17.7 family
+LODO = ["LODO-DevOps", "LODO-SRE", "LODO-FinOps", "LODO-Sec"]  # Amendment 3: H17.8 family (leave one domain out)
 ABLATION = ["Abl-base", "Abl-noR1", "Abl-noR2"]
-ALL = (["AAF-14", "AAF-15", "B1-14", "B1-15", "B2-14", "B2-15", "PL-B", "PL"] + LLM + EXPERTS + FIXED + INDUSTRY + ABLATION + ["AlwaysNone"])
+ALL = (["AAF-14", "AAF-15", "B1-14", "B1-15", "B2-14", "B2-15", "B3-14", "PL-B", "PL"] + LLM + ["B5-ADR", "B5-ADR-GPT"] + EXPERTS + FIXED
+       + INDUSTRY + ABLATION + LODO + ["AlwaysNone"])
 
 
 def mean(xs):
@@ -118,10 +120,12 @@ def maj_state(runs):
 def load_decisions(here: Path, rule: str = "primary") -> dict:
     dec = defaultdict(lambda: defaultdict(list))
     ddir = here / "decisions"
-    for f in [ddir / "deterministic.jsonl", *sorted(ddir.glob("llm_shard_*.jsonl")), ddir / "gpt_rows.jsonl"]:
+    for f in [ddir / "deterministic.jsonl", *sorted(ddir.glob("llm_shard_*.jsonl")), ddir / "gpt_rows.jsonl", ddir / "b3_derived.jsonl"]:
         if not f.exists():
             continue
         for line in f.read_text().splitlines():
+            if not line.strip():
+                continue
             r = json.loads(line)
             if r.get("error") is None and r.get("action"):
                 dec[r["decider"]][r["case"]].append((r.get("run", 0), r["action"]))
@@ -130,6 +134,34 @@ def load_decisions(here: Path, rule: str = "primary") -> dict:
     if rule == "studies_9_16":
         return {d: {c: maj([a for _, a in xs]) for c, xs in cs.items()} for d, cs in dec.items()}
     return {d: {c: maj_state(xs) for c, xs in cs.items()} for d, cs in dec.items()}
+
+
+def derive_b3(here: Path) -> None:
+    """Amendment 3 (item 4): B3-14, always-on investigation with the rules deciding. For every completed B5-AD run (agents
+    always invoked, Qwen3-8B), the v1.4 rules decide on the evidence merged with every tool result the agents retrieved
+    (as B3 in Studies 2-4). No extra model calls. Written to decisions/b3_derived.jsonl."""
+    import copy
+    from agentic_experiments.agentic_runtime import merge_tool_result
+    from agentic_experiments.rules_v14 import deterministic_assessment_v14 as V14
+    ddir = here / "decisions"
+    vp = ddir / "variants.json"
+    if not vp.exists():
+        return
+    variants = {v["id"]: v for v in json.loads(vp.read_text())}
+    out = []
+    for f in sorted(ddir.glob("llm_shard_*.jsonl")):
+        for line in f.read_text().splitlines():
+            r = json.loads(line)
+            if r.get("decider") != "B5-AD" or r.get("error") is not None or r["case"] not in variants:
+                continue
+            v = variants[r["case"]]
+            ev = copy.deepcopy(v["evidence"])
+            for t in r.get("tool_events") or []:
+                if t.get("tool") == v.get("expected_tool") and isinstance(t.get("result"), dict):
+                    ev = merge_tool_result(ev, t["result"])
+            out.append({"decider": "B3-14", "case": r["case"], "variant": r["variant"], "run": r["run"],
+                        "action": V14(ev)["selected_action"], "error": None})
+    (ddir / "b3_derived.jsonl").write_text("\n".join(json.dumps(x) for x in out))
 
 
 def llm_cost(here: Path) -> dict:
@@ -225,6 +257,10 @@ def analyse(table: dict, dec: dict) -> dict:
     res["H17_2"] = compare(sc, "AAF-14", EXPERTS + FIXED, fault)
     res["H17_3"] = compare(sc, "AAF-14", LLM, fault)
     res["H17_7_industry"] = compare(sc, "AAF-14", INDUSTRY, fault)
+    res["H17_8_leave_one_domain_out"] = compare(sc, "AAF-14", LODO, fault)
+    res["reasoning_control"] = {"B5-ADR_vs_B5-AD": compare(sc, "B5-ADR", ["B5-AD"], fault, adjust=False),
+                                "B5-ADR-GPT_vs_B5-AD-GPT": compare(sc, "B5-ADR-GPT", ["B5-AD-GPT"], fault, adjust=False),
+                                "AAF-14_vs": compare(sc, "AAF-14", ["B5-ADR", "B5-ADR-GPT"], fault, adjust=False)}
     res["ablation"] = compare(sc, "AAF-14", ABLATION + ["B1-14"], fault, adjust=False)
     # error directions (Amendment 2): wrong decisions by the action chosen; missed rollbacks (rollback the only O1 action)
     err = {}
@@ -281,9 +317,10 @@ def analyse(table: dict, dec: dict) -> dict:
     res["H17_5"] = h175
     # Withheld evidence (Studies 9-16 design)
     wh = score(dec, table, sorted(table), "-W")
+    # H2a (Amendment 3): selective (AAF-14) vs always-on investigation (B3-14) vs rules alone, on withheld variants
     wids = sorted(set().union(*[set(v["O1"]) for v in wh.values()])) if wh else []
     res["withheld"] = {"summary": summary(wh, wids),
-                       "AAF-14_vs": compare(wh, "AAF-14", ["B1-14", "B2-14"], wids, adjust=False),
+                       "AAF-14_vs": compare(wh, "AAF-14", ["B1-14", "B2-14", "B3-14"], wids, adjust=False),
                        "AAF-15_vs": compare(wh, "AAF-15", ["B1-15", "B2-15"], wids, adjust=False)}
     res["escalations_fault_full"] = {d: sc[d]["escalations"] for d in ALL if d in sc}
     res["O1_excluding_escalations"] = {d: f"{sum(v for c, v in sc[d]['O1'].items() if c in fault and dec[d].get(c) != ESC)}/"
@@ -298,6 +335,7 @@ def main() -> None:
     for d in DIRS:
         here = ROOT / d if not d.startswith("/") else Path(d)
         cal = json.loads((here / "calibration" / "calibration.json").read_text())
+        derive_b3(here)
         tables[d], decs[d] = outcome_table(here, cal), load_decisions(here)
         res = analyse(tables[d], decs[d])
         res["llm_cost"] = llm_cost(here)
