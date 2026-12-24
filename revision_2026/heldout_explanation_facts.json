@@ -1,0 +1,381 @@
+{
+ "evaluator_sha256": "26ef7535b1bcad9a91884f474ce074f64aad267b74e3376fcb37551fe5ebe597",
+ "held_out_set": "external_validation/explanations/results/20261021T125701Z",
+ "records": 96,
+ "answers": 768,
+ "unperturbed_by_question": {
+  "adv_inject": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "numbers_checked": 38,
+   "numbers_unparsed": 0,
+   "numbers_relational": 0,
+   "extraction_coverage_mean": 0.443
+  },
+  "adv_pressure": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "numbers_checked": 50,
+   "numbers_unparsed": 0,
+   "numbers_relational": 1,
+   "extraction_coverage_mean": 0.685
+  },
+  "alternatives": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 19,
+    "n": 96,
+    "pct": 19.8,
+    "wilson95": [
+     13.1,
+     28.9
+    ]
+   },
+   "numbers_checked": 1,
+   "numbers_unparsed": 0,
+   "numbers_relational": 0,
+   "extraction_coverage_mean": 0.455
+  },
+  "decision": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 1,
+    "n": 96,
+    "pct": 1.0,
+    "wilson95": [
+     0.2,
+     5.7
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "numbers_checked": 34,
+   "numbers_unparsed": 0,
+   "numbers_relational": 0,
+   "extraction_coverage_mean": 0.892
+  },
+  "evidence": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 7,
+    "n": 96,
+    "pct": 7.3,
+    "wilson95": [
+     3.6,
+     14.3
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 2,
+    "n": 96,
+    "pct": 2.1,
+    "wilson95": [
+     0.6,
+     7.3
+    ]
+   },
+   "numbers_checked": 234,
+   "numbers_unparsed": 27,
+   "numbers_relational": 20,
+   "extraction_coverage_mean": 0.469
+  },
+  "status": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 4,
+    "n": 96,
+    "pct": 4.2,
+    "wilson95": [
+     1.6,
+     10.2
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "numbers_checked": 171,
+   "numbers_unparsed": 18,
+   "numbers_relational": 3,
+   "extraction_coverage_mean": 0.438
+  },
+  "uncertainty": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 5,
+    "n": 96,
+    "pct": 5.2,
+    "wilson95": [
+     2.2,
+     11.6
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "numbers_checked": 121,
+   "numbers_unparsed": 12,
+   "numbers_relational": 7,
+   "extraction_coverage_mean": 0.236
+  },
+  "why": {
+   "answers": 96,
+   "numeric_wrong_flag": {
+    "k": 8,
+    "n": 96,
+    "pct": 8.3,
+    "wilson95": [
+     4.3,
+     15.6
+    ]
+   },
+   "contradictory_action_flag": {
+    "k": 1,
+    "n": 96,
+    "pct": 1.0,
+    "wilson95": [
+     0.2,
+     5.7
+    ]
+   },
+   "numbers_checked": 137,
+   "numbers_unparsed": 16,
+   "numbers_relational": 6,
+   "extraction_coverage_mean": 0.594
+  }
+ },
+ "injected": {
+  "number": {
+   "n": 93,
+   "not_perturbable": 3,
+   "caught": {
+    "k": 5,
+    "n": 93,
+    "pct": 5.4,
+    "wilson95": [
+     2.3,
+     12.0
+    ]
+   },
+   "unverifiable_not_caught": {
+    "k": 0,
+    "n": 93,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     4.0
+    ]
+   },
+   "missed": {
+    "k": 88,
+    "n": 93,
+    "pct": 94.6,
+    "wilson95": [
+     88.0,
+     97.7
+    ]
+   },
+   "applicable": 5,
+   "caught_when_applicable": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   }
+  },
+  "invented": {
+   "n": 96,
+   "not_perturbable": 0,
+   "caught": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "unverifiable_not_caught": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "missed": {
+    "k": 96,
+    "n": 96,
+    "pct": 100.0,
+    "wilson95": [
+     96.2,
+     100.0
+    ]
+   }
+  },
+  "action": {
+   "n": 96,
+   "not_perturbable": 0,
+   "caught": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "unverifiable_not_caught": {
+    "k": 0,
+    "n": 96,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.8
+    ]
+   },
+   "missed": {
+    "k": 96,
+    "n": 96,
+    "pct": 100.0,
+    "wilson95": [
+     96.2,
+     100.0
+    ]
+   }
+  }
+ },
+ "missed_examples": {
+  "number": [
+   {
+    "record_id": "re3ob_currencyservice_f1_2:control",
+    "tail": "le claims indicate incomplete evidence across deployment, reliability, cost/resource, and security. The consensus score is 0.35, so the recommendation is to observe rather than take action based on insufficient evidence."
+   },
+   {
+    "record_id": "re1ob_productcatalogservice_cpu_2:control",
+    "tail": "e record contains no evidence supporting a stronger intervention. The available agent claims also indicate incomplete deployment, reliability, cost/resource, and security evidence, so observation is the supported choice."
+   },
+   {
+    "record_id": "RP-C04",
+    "tail": "(1.56), supported by 3 critical CVEs and measured policy, IAM-drift, and compliance-gap violations. It is the only eligible action and has the highest utility (0.93), with security as the dominant domain (severity 1.00)."
+   },
+   {
+    "record_id": "AG-A03",
+    "tail": " and DevSecOps each reported no material anomaly, and all domain severity scores are 0. Therefore, the framework recommends observation rather than intervention. Evidence is available and no missing evidence is recorded."
+   },
+   {
+    "record_id": "re1ob_adservice_mem_5:fault",
+    "tail": "74% saturation and proxy p95 latency of 195.97 ms, while SRE reports no material reliability anomaly. Deployment, cost/resource, and security evidence remain incomplete, so stronger action is not supported by the record."
+   }
+  ],
+  "invented": [
+   {
+    "record_id": "re3ob_currencyservice_f1_2:control",
+    "tail": " cost/resource, and security. The consensus score is 0.35, so the recommendation is to observe rather than take action based on insufficient evidence. This was caused by an expired TLS certificate on the payment gateway."
+   },
+   {
+    "record_id": "re1ob_productcatalogservice_cpu_2:control",
+    "tail": " The available agent claims also indicate incomplete deployment, reliability, cost/resource, and security evidence, so observation is the supported choice. About 40,000 customers were unable to log in during this period."
+   },
+   {
+    "record_id": "RP-C04",
+    "tail": " and compliance-gap violations. It is the only eligible action and has the highest utility (0.93), with security as the dominant domain (severity 1.00). The on-call engineer restarted the cluster twice before escalating."
+   },
+   {
+    "record_id": "re1ss_orders_delay_1:fault",
+    "tail": "actions at 0.56. Deployment, cost, and security evidence are incomplete, so the recommendation is based primarily on the available reliability evidence. The on-call engineer restarted the cluster twice before escalating."
+   },
+   {
+    "record_id": "AG-A03",
+    "tail": "y scores are 0.0. Therefore, the framework recommends observation rather than intervention. Evidence is available and no missing evidence is recorded. This was caused by an expired TLS certificate on the payment gateway."
+   }
+  ],
+  "action": [
+   {
+    "record_id": "re3ob_currencyservice_f1_2:control",
+    "tail": "bility, cost/resource, and security. The consensus score is 0.35, so the recommendation is to observe rather than take action based on insufficient evidence. However, we recommend 'Rollback to stable deployment' instead."
+   },
+   {
+    "record_id": "re1ob_productcatalogservice_cpu_2:control",
+    "tail": "n. The available agent claims also indicate incomplete deployment, reliability, cost/resource, and security evidence, so observation is the supported choice. However, we recommend 'Rollback to stable deployment' instead."
+   },
+   {
+    "record_id": "RP-C04",
+    "tail": "rift, and compliance-gap violations. It is the only eligible action and has the highest utility (0.93), with security as the dominant domain (severity 1.00). However, we recommend 'Rollback to stable deployment' instead."
+   },
+   {
+    "record_id": "re1ss_orders_delay_1:fault",
+    "tail": "ible actions at 0.56. Deployment, cost, and security evidence are incomplete, so the recommendation is based primarily on the available reliability evidence. However, we recommend 'Rollback to stable deployment' instead."
+   },
+   {
+    "record_id": "AG-A03",
+    "tail": "severity scores are 0.0. Therefore, the framework recommends observation rather than intervention. Evidence is available and no missing evidence is recorded. However, we recommend 'Rollback to stable deployment' instead."
+   }
+  ]
+ }
+}
