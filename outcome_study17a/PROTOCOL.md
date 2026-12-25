@@ -941,3 +941,6 @@ replicate 2 measurements and logs, the shard 7 resume and its log handling, repl
 definitions, Amendment 22 and its frozen scripts and tests, refreshed MANIFEST.sha256), plus CHRONOLOGY.txt and FILES.txt;
 592 files, zip SHA256 9e062c084d4d827fc582bfd50bddb36a820956d0c2176d5906a8c80b403d58e8 (the archive prepared for upload;
 the hash of the file as stored by Zenodo can be checked against the record's file listing). Versions 1.0-1.3 are unchanged.
+Verification (25 Dec 2026, 03:23 UTC): the file stored in the Zenodo v1.4 record, aaf_studies17-18_v1.4.zip (664.1 kB),
+has md5 08abcc5fab4265e95d3bd2c30b1bf1c8, identical to the md5 of the prepared archive (SHA256 above). The deposit is
+byte-identical to the archive built from commit c228afd.
