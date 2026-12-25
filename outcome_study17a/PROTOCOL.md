@@ -924,3 +924,8 @@ itself; that is a separate research question, not addressed here.
 - The oracle code is then not edited. Neither wrapper is run until the decisions exist.
 - This closes the methodological refinement workstream. Further amendments follow standing rule 8 only (implementation
   defect, protocol violation or data-integrity problem).
+
+Chronology entry for Amendment 22 (recorded after the freeze commit, which cannot contain its own hash): freeze commit
+c1d21ebdc1cd5ada3d5b443a925f74767cc1913f, 25 Dec 2026 01:52 UTC (07:22 IST), pushed to text-evidence-pilot with no
+workflow started. From this commit the four frozen files are not edited, and neither wrapper is run until decisions
+exist. The methodological refinement workstream is closed; further amendments follow standing rule 8 only.
