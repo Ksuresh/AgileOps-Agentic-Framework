@@ -1,3 +1,5 @@
+> SUPERSEDED: incorporated unchanged into outcome_study17a/PROTOCOL.md as Amendment 22 (25 Dec 2026).
+
 # Amendment 22 (DRAFT for author review): oracle sensitivity to governance preferences
 
 Status: draft revision 2, 25 Dec 2026 (revision 1: commit 8f55b32; revised after the author's review: Study 18 extension
