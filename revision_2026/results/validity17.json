@@ -1,0 +1,411 @@
+{
+ "outcome_study17a": {
+  "cases": 84,
+  "agree": 77,
+  "pct": 91.7,
+  "passes_80pct": true,
+  "by_service": {
+   "cartservice": {
+    "agree": 38,
+    "n": 42,
+    "pct": 90.5
+   },
+   "frontend": {
+    "agree": 39,
+    "n": 42,
+    "pct": 92.9
+   }
+  },
+  "disagreements": [
+   {
+    "case": "OBA-13",
+    "service": "frontend",
+    "design_stratum": "S4",
+    "fault": true,
+    "O1_rep1": [
+     "mitigate"
+    ],
+    "O1_rep2": [
+     "mitigate",
+     "rollback"
+    ],
+    "O1_both": [
+     "mitigate",
+     "rollback"
+    ],
+    "violations_rep1": {
+     "none": "R",
+     "rollback": "R",
+     "patch": "R",
+     "mitigate": "-",
+     "scale": "R"
+    },
+    "violations_rep2": {
+     "none": "R",
+     "rollback": "-",
+     "patch": "R",
+     "mitigate": "-",
+     "scale": "R"
+    },
+    "infra_failures": []
+   },
+   {
+    "case": "OBA-14",
+    "service": "frontend",
+    "design_stratum": "S4",
+    "fault": true,
+    "O1_rep1": [
+     "patch"
+    ],
+    "O1_rep2": [
+     "patch",
+     "scale"
+    ],
+    "O1_both": [
+     "patch"
+    ],
+    "violations_rep1": {
+     "none": "SC",
+     "rollback": "SRC",
+     "patch": "C",
+     "mitigate": "SC",
+     "scale": "SC"
+    },
+    "violations_rep2": {
+     "none": "SC",
+     "rollback": "SRC",
+     "patch": "C",
+     "mitigate": "SC",
+     "scale": "S"
+    },
+    "infra_failures": []
+   },
+   {
+    "case": "OBA-16",
+    "service": "frontend",
+    "design_stratum": "S4",
+    "fault": true,
+    "O1_rep1": [
+     "patch",
+     "rollback"
+    ],
+    "O1_rep2": [
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O1_both": [
+     "patch",
+     "rollback"
+    ],
+    "violations_rep1": {
+     "none": "SC",
+     "rollback": "C",
+     "patch": "C",
+     "mitigate": "SC",
+     "scale": "SC"
+    },
+    "violations_rep2": {
+     "none": "SC",
+     "rollback": "C",
+     "patch": "C",
+     "mitigate": "SC",
+     "scale": "S"
+    },
+    "infra_failures": []
+   },
+   {
+    "case": "OBN-04",
+    "service": "cartservice",
+    "design_stratum": "S1",
+    "fault": true,
+    "O1_rep1": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O1_rep2": [
+     "rollback"
+    ],
+    "O1_both": [
+     "mitigate",
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "violations_rep1": {
+     "none": "RC",
+     "rollback": "SR",
+     "patch": "RC",
+     "mitigate": "RC",
+     "scale": "RC"
+    },
+    "violations_rep2": {
+     "none": "RC",
+     "rollback": "S",
+     "patch": "RC",
+     "mitigate": "RC",
+     "scale": "RC"
+    },
+    "infra_failures": [
+     "rep1:rollback"
+    ]
+   },
+   {
+    "case": "OBN-07",
+    "service": "cartservice",
+    "design_stratum": "S2",
+    "fault": true,
+    "O1_rep1": [
+     "none",
+     "patch",
+     "rollback"
+    ],
+    "O1_rep2": [
+     "none",
+     "patch",
+     "rollback",
+     "scale"
+    ],
+    "O1_both": [
+     "none",
+     "patch",
+     "rollback"
+    ],
+    "violations_rep1": {
+     "none": "S",
+     "rollback": "R",
+     "patch": "R",
+     "mitigate": "SC",
+     "scale": "SR"
+    },
+    "violations_rep2": {
+     "none": "S",
+     "rollback": "R",
+     "patch": "R",
+     "mitigate": "SC",
+     "scale": "S"
+    },
+    "infra_failures": [
+     "rep1:snapshot",
+     "rep1:none",
+     "rep1:rollback",
+     "rep1:patch",
+     "rep1:scale",
+     "rep2:rollback",
+     "rep2:patch"
+    ]
+   },
+   {
+    "case": "OBN-25",
+    "service": "cartservice",
+    "design_stratum": "S1",
+    "fault": true,
+    "O1_rep1": [
+     "none",
+     "scale"
+    ],
+    "O1_rep2": [
+     "mitigate",
+     "none",
+     "patch",
+     "scale"
+    ],
+    "O1_both": [
+     "none"
+    ],
+    "violations_rep1": {
+     "none": "-",
+     "rollback": "SC",
+     "patch": "R",
+     "mitigate": "C",
+     "scale": "-"
+    },
+    "violations_rep2": {
+     "none": "R",
+     "rollback": "SC",
+     "patch": "R",
+     "mitigate": "C",
+     "scale": "R"
+    },
+    "infra_failures": [
+     "rep1:patch",
+     "rep2:snapshot",
+     "rep2:none",
+     "rep2:patch",
+     "rep2:scale"
+    ]
+   },
+   {
+    "case": "OBN-34",
+    "service": "cartservice",
+    "design_stratum": "S2",
+    "fault": true,
+    "O1_rep1": [
+     "mitigate",
+     "patch",
+     "rollback"
+    ],
+    "O1_rep2": [
+     "patch"
+    ],
+    "O1_both": [
+     "mitigate",
+     "patch"
+    ],
+    "violations_rep1": {
+     "none": "SR",
+     "rollback": "S",
+     "patch": "R",
+     "mitigate": "S",
+     "scale": "SR"
+    },
+    "violations_rep2": {
+     "none": "SR",
+     "rollback": "SR",
+     "patch": "-",
+     "mitigate": "S",
+     "scale": "SR"
+    },
+    "infra_failures": [
+     "rep1:snapshot",
+     "rep1:none",
+     "rep2:snapshot",
+     "rep2:none",
+     "rep2:rollback",
+     "rep2:scale"
+    ]
+   }
+  ]
+ },
+ "outcome_study17b": {
+  "cases": 84,
+  "agree": 81,
+  "pct": 96.4,
+  "passes_80pct": true,
+  "by_service": {
+   "catalogue": {
+    "agree": 41,
+    "n": 42,
+    "pct": 97.6
+   },
+   "front-end": {
+    "agree": 40,
+    "n": 42,
+    "pct": 95.2
+   }
+  },
+  "disagreements": [
+   {
+    "case": "SSA-20",
+    "service": "front-end",
+    "design_stratum": "S4",
+    "fault": false,
+    "O1_rep1": [
+     "mitigate",
+     "none",
+     "patch",
+     "scale"
+    ],
+    "O1_rep2": [
+     "mitigate",
+     "none",
+     "patch"
+    ],
+    "O1_both": [
+     "mitigate",
+     "none",
+     "patch",
+     "scale"
+    ],
+    "violations_rep1": {
+     "none": "-",
+     "rollback": "R",
+     "patch": "-",
+     "mitigate": "-",
+     "scale": "-"
+    },
+    "violations_rep2": {
+     "none": "-",
+     "rollback": "R",
+     "patch": "-",
+     "mitigate": "-",
+     "scale": "C"
+    },
+    "infra_failures": []
+   },
+   {
+    "case": "SSA-24",
+    "service": "front-end",
+    "design_stratum": "S1P",
+    "fault": true,
+    "O1_rep1": [
+     "patch"
+    ],
+    "O1_rep2": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "O1_both": [
+     "none",
+     "patch",
+     "scale"
+    ],
+    "violations_rep1": {
+     "none": "R",
+     "rollback": "SC",
+     "patch": "-",
+     "mitigate": "C",
+     "scale": "R"
+    },
+    "violations_rep2": {
+     "none": "-",
+     "rollback": "SC",
+     "patch": "-",
+     "mitigate": "C",
+     "scale": "-"
+    },
+    "infra_failures": []
+   },
+   {
+    "case": "SSN-02",
+    "service": "catalogue",
+    "design_stratum": "S1",
+    "fault": true,
+    "O1_rep1": [
+     "mitigate",
+     "none"
+    ],
+    "O1_rep2": [
+     "mitigate",
+     "none",
+     "scale"
+    ],
+    "O1_both": [
+     "mitigate",
+     "none",
+     "scale"
+    ],
+    "violations_rep1": {
+     "none": "-",
+     "rollback": "SR",
+     "patch": "R",
+     "mitigate": "-",
+     "scale": "R"
+    },
+    "violations_rep2": {
+     "none": "-",
+     "rollback": "SR",
+     "patch": "R",
+     "mitigate": "-",
+     "scale": "-"
+    },
+    "infra_failures": []
+   }
+  ]
+ }
+}
