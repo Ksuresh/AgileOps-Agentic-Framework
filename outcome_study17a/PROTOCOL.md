@@ -929,3 +929,15 @@ Chronology entry for Amendment 22 (recorded after the freeze commit, which canno
 c1d21ebdc1cd5ada3d5b443a925f74767cc1913f, 25 Dec 2026 01:52 UTC (07:22 IST), pushed to text-evidence-pilot with no
 workflow started. From this commit the four frozen files are not edited, and neither wrapper is run until decisions
 exist. The methodological refinement workstream is closed; further amendments follow standing rule 8 only.
+
+
+## Amendment 23 (25 Dec 2026; registry record, no change to the protocol)
+Zenodo version 1.4, DOI 10.5281/zenodo.25619462, published 25 Dec 2026 (new version of concept DOI
+10.5281/zenodo.25586339; previous version 1.3, 10.5281/zenodo.25603541). Deposited after the Study 17 measurement phase was
+complete (both applications, 84/84 cases in both replicates) and after Amendment 22 was frozen (c1d21eb), before any
+decider was run on Study 17 or Study 18 material, before replicate O1 agreement was computed and before any outcome was
+compared across deciders. Content: every file added or changed since 5341161 as at commit c228afd (Study 17a/17b
+replicate 2 measurements and logs, the shard 7 resume and its log handling, replicate 2 infrastructure checks under both
+definitions, Amendment 22 and its frozen scripts and tests, refreshed MANIFEST.sha256), plus CHRONOLOGY.txt and FILES.txt;
+592 files, zip SHA256 9e062c084d4d827fc582bfd50bddb36a820956d0c2176d5906a8c80b403d58e8 (the archive prepared for upload;
+the hash of the file as stored by Zenodo can be checked against the record's file listing). Versions 1.0-1.3 are unchanged.
