@@ -12,3 +12,7 @@
 - The runner had normal resources (4 CPU, 15.7 GB RAM, 14 GB available).
 - No other shard in 17b replicates 1 or 2 shows ImagePullBackOff in its pods or setup logs.
 - No case started, so no measurement was taken or affected. Classification: transient runner/registry failure, not an app, fault-injection or study-design problem.
+
+## Resume completed (25 Dec 2026)
+- Run 51687222209 completed successfully at 03:10 UTC (commit e73bb4a): SSN-08, SSN-36 and SSA-22 measured; replicate 2 now has 84/84 cases. That commit changed only the seven index-0 logs and the three new measurement files.
+- As planned above: the resume's index-0 logs were copied to the shard 7 names (images, pods, runner, setup, trivy_db, trivy_version: *_rep2_7.txt; outcomes_rep2_shard7.txt) and shard 0's original logs were restored byte-for-byte from this folder (verified with cmp). The failed first attempt's shard 7 logs remain here as shard7_failed_attempt_*. No measurement file was renamed or edited.
