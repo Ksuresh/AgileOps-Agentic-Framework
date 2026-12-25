@@ -1,0 +1,6561 @@
+{
+ "n_cases": 28,
+ "n_fault": 24,
+ "n_fault_designs": 12,
+ "n_fault_all_incl_S1P": 26,
+ "n_discriminating_fault": 22,
+ "replicate_O1_agreement": "24/28",
+ "replicate_O1_agreement_by_service": {
+  "svcA": "24/28"
+ },
+ "fault_cases": {
+  "AAF-14": {
+   "n": 24,
+   "O1": 23,
+   "O1_ci": [
+    79.8,
+    99.3
+   ],
+   "O2": 17,
+   "O2_ci": [
+    50.8,
+    85.1
+   ]
+  },
+  "AAF-15": {
+   "n": 24,
+   "O1": 21,
+   "O1_ci": [
+    69.0,
+    95.7
+   ],
+   "O2": 15,
+   "O2_ci": [
+    42.7,
+    78.8
+   ]
+  },
+  "PL-B": {
+   "n": 24,
+   "O1": 22,
+   "O1_ci": [
+    74.2,
+    97.7
+   ],
+   "O2": 16,
+   "O2_ci": [
+    46.7,
+    82.0
+   ]
+  },
+  "B6-14E-AD-GPT": {
+   "n": 24,
+   "O1": 23,
+   "O1_ci": [
+    79.8,
+    99.3
+   ],
+   "O2": 16,
+   "O2_ci": [
+    46.7,
+    82.0
+   ]
+  },
+  "B5-AD-GPT": {
+   "n": 24,
+   "O1": 14,
+   "O1_ci": [
+    38.8,
+    75.5
+   ],
+   "O2": 10,
+   "O2_ci": [
+    24.5,
+    61.2
+   ]
+  },
+  "B6-AD-GPT": {
+   "n": 24,
+   "O1": 24,
+   "O1_ci": [
+    86.2,
+    100.0
+   ],
+   "O2": 17,
+   "O2_ci": [
+    50.8,
+    85.1
+   ]
+  },
+  "B6-14E-AD": {
+   "n": 24,
+   "O1": 22,
+   "O1_ci": [
+    74.2,
+    97.7
+   ],
+   "O2": 16,
+   "O2_ci": [
+    46.7,
+    82.0
+   ]
+  },
+  "B5-AD": {
+   "n": 23,
+   "O1": 21,
+   "O1_ci": [
+    73.2,
+    97.6
+   ],
+   "O2": 16,
+   "O2_ci": [
+    49.1,
+    84.4
+   ]
+  },
+  "B6-AD": {
+   "n": 24,
+   "O1": 14,
+   "O1_ci": [
+    38.8,
+    75.5
+   ],
+   "O2": 10,
+   "O2_ci": [
+    24.5,
+    61.2
+   ]
+  },
+  "D-DevOps-14": {
+   "n": 24,
+   "O1": 18,
+   "O1_ci": [
+    55.1,
+    88.0
+   ],
+   "O2": 13,
+   "O2_ci": [
+    35.1,
+    72.1
+   ]
+  },
+  "D-SRE-14": {
+   "n": 24,
+   "O1": 16,
+   "O1_ci": [
+    46.7,
+    82.0
+   ],
+   "O2": 12,
+   "O2_ci": [
+    31.4,
+    68.6
+   ]
+  },
+  "D-FinOps-14": {
+   "n": 24,
+   "O1": 22,
+   "O1_ci": [
+    74.2,
+    97.7
+   ],
+   "O2": 16,
+   "O2_ci": [
+    46.7,
+    82.0
+   ]
+  },
+  "D-Sec-14": {
+   "n": 24,
+   "O1": 23,
+   "O1_ci": [
+    79.8,
+    99.3
+   ],
+   "O2": 17,
+   "O2_ci": [
+    50.8,
+    85.1
+   ]
+  },
+  "AlwaysRollback": {
+   "n": 24,
+   "O1": 18,
+   "O1_ci": [
+    55.1,
+    88.0
+   ],
+   "O2": 11,
+   "O2_ci": [
+    27.9,
+    64.9
+   ]
+  },
+  "BlockAnyCVE": {
+   "n": 24,
+   "O1": 15,
+   "O1_ci": [
+    42.7,
+    78.8
+   ],
+   "O2": 15,
+   "O2_ci": [
+    42.7,
+    78.8
+   ]
+  },
+  "Canary": {
+   "n": 24,
+   "O1": 14,
+   "O1_ci": [
+    38.8,
+    75.5
+   ],
+   "O2": 13,
+   "O2_ci": [
+    35.1,
+    72.1
+   ]
+  },
+  "SecGate": {
+   "n": 24,
+   "O1": 24,
+   "O1_ci": [
+    86.2,
+    100.0
+   ],
+   "O2": 17,
+   "O2_ci": [
+    50.8,
+    85.1
+   ]
+  },
+  "Pipeline": {
+   "n": 24,
+   "O1": 18,
+   "O1_ci": [
+    55.1,
+    88.0
+   ],
+   "O2": 11,
+   "O2_ci": [
+    27.9,
+    64.9
+   ]
+  }
+ },
+ "discriminating": {
+  "AAF-14": {
+   "n": 22,
+   "O1": 21,
+   "O1_ci": [
+    78.2,
+    99.2
+   ],
+   "O2": 15,
+   "O2_ci": [
+    47.3,
+    83.6
+   ]
+  },
+  "AAF-15": {
+   "n": 22,
+   "O1": 19,
+   "O1_ci": [
+    66.7,
+    95.3
+   ],
+   "O2": 13,
+   "O2_ci": [
+    38.7,
+    76.7
+   ]
+  },
+  "PL-B": {
+   "n": 22,
+   "O1": 20,
+   "O1_ci": [
+    72.2,
+    97.5
+   ],
+   "O2": 14,
+   "O2_ci": [
+    43.0,
+    80.3
+   ]
+  },
+  "B6-14E-AD-GPT": {
+   "n": 22,
+   "O1": 21,
+   "O1_ci": [
+    78.2,
+    99.2
+   ],
+   "O2": 14,
+   "O2_ci": [
+    43.0,
+    80.3
+   ]
+  },
+  "B5-AD-GPT": {
+   "n": 22,
+   "O1": 12,
+   "O1_ci": [
+    34.7,
+    73.1
+   ],
+   "O2": 8,
+   "O2_ci": [
+    19.7,
+    57.0
+   ]
+  },
+  "B6-AD-GPT": {
+   "n": 22,
+   "O1": 22,
+   "O1_ci": [
+    85.1,
+    100.0
+   ],
+   "O2": 15,
+   "O2_ci": [
+    47.3,
+    83.6
+   ]
+  },
+  "B6-14E-AD": {
+   "n": 22,
+   "O1": 20,
+   "O1_ci": [
+    72.2,
+    97.5
+   ],
+   "O2": 14,
+   "O2_ci": [
+    43.0,
+    80.3
+   ]
+  },
+  "B5-AD": {
+   "n": 21,
+   "O1": 19,
+   "O1_ci": [
+    71.1,
+    97.3
+   ],
+   "O2": 14,
+   "O2_ci": [
+    45.4,
+    82.8
+   ]
+  },
+  "B6-AD": {
+   "n": 22,
+   "O1": 12,
+   "O1_ci": [
+    34.7,
+    73.1
+   ],
+   "O2": 8,
+   "O2_ci": [
+    19.7,
+    57.0
+   ]
+  },
+  "D-DevOps-14": {
+   "n": 22,
+   "O1": 16,
+   "O1_ci": [
+    51.8,
+    86.8
+   ],
+   "O2": 11,
+   "O2_ci": [
+    30.7,
+    69.3
+   ]
+  },
+  "D-SRE-14": {
+   "n": 22,
+   "O1": 14,
+   "O1_ci": [
+    43.0,
+    80.3
+   ],
+   "O2": 10,
+   "O2_ci": [
+    26.9,
+    65.3
+   ]
+  },
+  "D-FinOps-14": {
+   "n": 22,
+   "O1": 20,
+   "O1_ci": [
+    72.2,
+    97.5
+   ],
+   "O2": 14,
+   "O2_ci": [
+    43.0,
+    80.3
+   ]
+  },
+  "D-Sec-14": {
+   "n": 22,
+   "O1": 21,
+   "O1_ci": [
+    78.2,
+    99.2
+   ],
+   "O2": 15,
+   "O2_ci": [
+    47.3,
+    83.6
+   ]
+  },
+  "AlwaysRollback": {
+   "n": 22,
+   "O1": 16,
+   "O1_ci": [
+    51.8,
+    86.8
+   ],
+   "O2": 9,
+   "O2_ci": [
+    23.3,
+    61.3
+   ]
+  },
+  "BlockAnyCVE": {
+   "n": 22,
+   "O1": 13,
+   "O1_ci": [
+    38.7,
+    76.7
+   ],
+   "O2": 13,
+   "O2_ci": [
+    38.7,
+    76.7
+   ]
+  },
+  "Canary": {
+   "n": 22,
+   "O1": 12,
+   "O1_ci": [
+    34.7,
+    73.1
+   ],
+   "O2": 11,
+   "O2_ci": [
+    30.7,
+    69.3
+   ]
+  },
+  "SecGate": {
+   "n": 22,
+   "O1": 22,
+   "O1_ci": [
+    85.1,
+    100.0
+   ],
+   "O2": 15,
+   "O2_ci": [
+    47.3,
+    83.6
+   ]
+  },
+  "Pipeline": {
+   "n": 22,
+   "O1": 16,
+   "O1_ci": [
+    51.8,
+    86.8
+   ],
+   "O2": 9,
+   "O2_ci": [
+    23.3,
+    61.3
+   ]
+  }
+ },
+ "H17_1": {
+  "same_action": "23/24",
+  "mcnemar": {
+   "PL-B": {
+    "a_only": 1,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 24
+   }
+  }
+ },
+ "primary_design_level": {
+  "H17_1": {
+   "PL-B": {
+    "designs_a_better": 1,
+    "designs_b_better": 0,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "D-SRE-14": {
+    "designs_a_better": 4,
+    "designs_b_better": 1,
+    "designs_tied": 7,
+    "n_designs": 12,
+    "p_exact": 0.375,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "designs_tied": 12,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "designs_a_better": 6,
+    "designs_b_better": 0,
+    "designs_tied": 6,
+    "n_designs": 12,
+    "p_exact": 0.03125,
+    "p_holm": 0.21875
+   }
+  },
+  "H17_3": {
+   "B6-14E-AD-GPT": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "designs_a_better": 9,
+    "designs_b_better": 0,
+    "designs_tied": 3,
+    "n_designs": 12,
+    "p_exact": 0.00390625,
+    "p_holm": 0.0234375
+   },
+   "B6-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "designs_a_better": 10,
+    "designs_b_better": 1,
+    "designs_tied": 1,
+    "n_designs": 12,
+    "p_exact": 0.01171875,
+    "p_holm": 0.05859375
+   }
+  },
+  "H17_6": {
+   "AAF-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0
+   }
+  },
+  "H17_7": {
+   "Canary": {
+    "designs_a_better": 5,
+    "designs_b_better": 0,
+    "designs_tied": 7,
+    "n_designs": 12,
+    "p_exact": 0.0625,
+    "p_holm": 0.1875
+   },
+   "SecGate": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Pipeline": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.25
+   }
+  },
+  "H17_8": {
+   "LODO-DevOps": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "LODO-SRE": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "LODO-FinOps": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "LODO-Sec": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "S1P_supplementary": {
+  "summary": {
+   "AAF-14": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "AAF-15": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "PL-B": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B5-AD": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "B6-AD": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "D-SRE-14": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 2,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     65.8
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     65.8
+    ]
+   },
+   "Canary": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "SecGate": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "Pipeline": {
+    "n": 2,
+    "O1": 2,
+    "O1_ci": [
+     34.2,
+     100.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     34.2,
+     100.0
+    ]
+   }
+  },
+  "AAF-15_vs_AAF-14": {
+   "AAF-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "designs_tied": 1,
+    "n_designs": 1,
+    "p_exact": 1.0
+   }
+  },
+  "B1-15_vs_B1-14": {
+   "B1-14": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0
+   }
+  }
+ },
+ "all_cases_incl_S1P": {
+  "AAF-14": {
+   "n": 26,
+   "O1": 25,
+   "O1_ci": [
+    81.1,
+    99.3
+   ],
+   "O2": 19,
+   "O2_ci": [
+    53.9,
+    86.3
+   ]
+  },
+  "AAF-15": {
+   "n": 26,
+   "O1": 23,
+   "O1_ci": [
+    71.0,
+    96.0
+   ],
+   "O2": 17,
+   "O2_ci": [
+    46.2,
+    80.6
+   ]
+  },
+  "PL-B": {
+   "n": 26,
+   "O1": 24,
+   "O1_ci": [
+    75.9,
+    97.9
+   ],
+   "O2": 18,
+   "O2_ci": [
+    50.0,
+    83.5
+   ]
+  },
+  "B6-14E-AD-GPT": {
+   "n": 26,
+   "O1": 25,
+   "O1_ci": [
+    81.1,
+    99.3
+   ],
+   "O2": 18,
+   "O2_ci": [
+    50.0,
+    83.5
+   ]
+  },
+  "B5-AD-GPT": {
+   "n": 26,
+   "O1": 16,
+   "O1_ci": [
+    42.5,
+    77.6
+   ],
+   "O2": 12,
+   "O2_ci": [
+    28.8,
+    64.5
+   ]
+  },
+  "B6-AD-GPT": {
+   "n": 26,
+   "O1": 26,
+   "O1_ci": [
+    87.1,
+    100.0
+   ],
+   "O2": 19,
+   "O2_ci": [
+    53.9,
+    86.3
+   ]
+  },
+  "B6-14E-AD": {
+   "n": 26,
+   "O1": 24,
+   "O1_ci": [
+    75.9,
+    97.9
+   ],
+   "O2": 18,
+   "O2_ci": [
+    50.0,
+    83.5
+   ]
+  },
+  "B5-AD": {
+   "n": 25,
+   "O1": 23,
+   "O1_ci": [
+    75.0,
+    97.8
+   ],
+   "O2": 18,
+   "O2_ci": [
+    52.4,
+    85.7
+   ]
+  },
+  "B6-AD": {
+   "n": 26,
+   "O1": 16,
+   "O1_ci": [
+    42.5,
+    77.6
+   ],
+   "O2": 12,
+   "O2_ci": [
+    28.8,
+    64.5
+   ]
+  },
+  "D-DevOps-14": {
+   "n": 26,
+   "O1": 20,
+   "O1_ci": [
+    57.9,
+    89.0
+   ],
+   "O2": 15,
+   "O2_ci": [
+    38.9,
+    74.5
+   ]
+  },
+  "D-SRE-14": {
+   "n": 26,
+   "O1": 18,
+   "O1_ci": [
+    50.0,
+    83.5
+   ],
+   "O2": 14,
+   "O2_ci": [
+    35.5,
+    71.2
+   ]
+  },
+  "D-FinOps-14": {
+   "n": 26,
+   "O1": 24,
+   "O1_ci": [
+    75.9,
+    97.9
+   ],
+   "O2": 18,
+   "O2_ci": [
+    50.0,
+    83.5
+   ]
+  },
+  "D-Sec-14": {
+   "n": 26,
+   "O1": 25,
+   "O1_ci": [
+    81.1,
+    99.3
+   ],
+   "O2": 19,
+   "O2_ci": [
+    53.9,
+    86.3
+   ]
+  },
+  "AlwaysRollback": {
+   "n": 26,
+   "O1": 20,
+   "O1_ci": [
+    57.9,
+    89.0
+   ],
+   "O2": 13,
+   "O2_ci": [
+    32.1,
+    67.9
+   ]
+  },
+  "BlockAnyCVE": {
+   "n": 26,
+   "O1": 15,
+   "O1_ci": [
+    38.9,
+    74.5
+   ],
+   "O2": 15,
+   "O2_ci": [
+    38.9,
+    74.5
+   ]
+  },
+  "Canary": {
+   "n": 26,
+   "O1": 16,
+   "O1_ci": [
+    42.5,
+    77.6
+   ],
+   "O2": 15,
+   "O2_ci": [
+    38.9,
+    74.5
+   ]
+  },
+  "SecGate": {
+   "n": 26,
+   "O1": 26,
+   "O1_ci": [
+    87.1,
+    100.0
+   ],
+   "O2": 19,
+   "O2_ci": [
+    53.9,
+    86.3
+   ]
+  },
+  "Pipeline": {
+   "n": 26,
+   "O1": 20,
+   "O1_ci": [
+    57.9,
+    89.0
+   ],
+   "O2": 13,
+   "O2_ci": [
+    32.1,
+    67.9
+   ]
+  }
+ },
+ "by_draw": {
+  "first_draw": {
+   "AAF-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AAF-15": {
+    "n": 24,
+    "O1": 21,
+    "O1_ci": [
+     69.0,
+     95.7
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "PL-B": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD": {
+    "n": 23,
+    "O1": 21,
+    "O1_ci": [
+     73.2,
+     97.6
+    ],
+    "O2": 16,
+    "O2_ci": [
+     49.1,
+     84.4
+    ]
+   },
+   "B6-AD": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "D-SRE-14": {
+    "n": 24,
+    "O1": 16,
+    "O1_ci": [
+     46.7,
+     82.0
+    ],
+    "O2": 12,
+    "O2_ci": [
+     31.4,
+     68.6
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 24,
+    "O1": 15,
+    "O1_ci": [
+     42.7,
+     78.8
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "Canary": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "SecGate": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "Pipeline": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   }
+  },
+  "enlargement_A5": {
+   "AAF-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "AAF-15": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "PL-B": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B5-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-SRE-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Canary": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "SecGate": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Pipeline": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "substitution": {
+  "n_substituted_fault": 0,
+  "cases": [],
+  "H17_2_without": {
+   "D-DevOps-14": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "D-SRE-14": {
+    "designs_a_better": 4,
+    "designs_b_better": 1,
+    "designs_tied": 7,
+    "n_designs": 12,
+    "p_exact": 0.375,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "designs_tied": 12,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "designs_a_better": 6,
+    "designs_b_better": 0,
+    "designs_tied": 6,
+    "n_designs": 12,
+    "p_exact": 0.03125,
+    "p_holm": 0.21875
+   }
+  },
+  "H17_3_without": {
+   "B6-14E-AD-GPT": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "designs_a_better": 9,
+    "designs_b_better": 0,
+    "designs_tied": 3,
+    "n_designs": 12,
+    "p_exact": 0.00390625,
+    "p_holm": 0.0234375
+   },
+   "B6-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "designs_a_better": 10,
+    "designs_b_better": 1,
+    "designs_tied": 1,
+    "n_designs": 12,
+    "p_exact": 0.01171875,
+    "p_holm": 0.05859375
+   }
+  }
+ },
+ "C1_measured": {},
+ "S1_by_added_fault": {
+  "crash (C1 does not apply)": {
+   "AAF-14": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "AAF-15": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "PL-B": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "B5-AD": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "B6-AD": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   },
+   "D-SRE-14": {
+    "n": 4,
+    "O1": 2,
+    "O1_ci": [
+     15.0,
+     85.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "D-Sec-14": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "Canary": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "SecGate": {
+    "n": 4,
+    "O1": 4,
+    "O1_ci": [
+     51.0,
+     100.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     30.1,
+     95.4
+    ]
+   },
+   "Pipeline": {
+    "n": 4,
+    "O1": 3,
+    "O1_ci": [
+     30.1,
+     95.4
+    ],
+    "O2": 2,
+    "O2_ci": [
+     15.0,
+     85.0
+    ]
+   }
+  },
+  "perf": {
+   "AAF-14": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "AAF-15": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "PL-B": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 5,
+    "O2_ci": [
+     43.6,
+     97.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "B5-AD": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 5,
+    "O2_ci": [
+     43.6,
+     97.0
+    ]
+   },
+   "B6-AD": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 5,
+    "O2_ci": [
+     43.6,
+     97.0
+    ]
+   },
+   "D-SRE-14": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 6,
+    "O1": 1,
+    "O1_ci": [
+     3.0,
+     56.4
+    ],
+    "O2": 1,
+    "O2_ci": [
+     3.0,
+     56.4
+    ]
+   },
+   "Canary": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "SecGate": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   },
+   "Pipeline": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     61.0,
+     100.0
+    ]
+   }
+  }
+ },
+ "H17_2": {
+  "D-DevOps-14": {
+   "a_only": 6,
+   "b_only": 1,
+   "p_exact": 0.125,
+   "n": 24,
+   "p_holm": 0.625
+  },
+  "D-SRE-14": {
+   "a_only": 8,
+   "b_only": 1,
+   "p_exact": 0.0390625,
+   "n": 24,
+   "p_holm": 0.234375
+  },
+  "D-FinOps-14": {
+   "a_only": 2,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "D-Sec-14": {
+   "a_only": 0,
+   "b_only": 0,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "AlwaysRollback": {
+   "a_only": 6,
+   "b_only": 1,
+   "p_exact": 0.125,
+   "n": 24,
+   "p_holm": 0.625
+  },
+  "Dominant": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0,
+   "p_holm": 1.0
+  },
+  "BlockAnyCVE": {
+   "a_only": 9,
+   "b_only": 1,
+   "p_exact": 0.021484375,
+   "n": 24,
+   "p_holm": 0.150390625
+  }
+ },
+ "H17_3": {
+  "B6-14E-AD-GPT": {
+   "a_only": 1,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "B5-AD-GPT": {
+   "a_only": 10,
+   "b_only": 1,
+   "p_exact": 0.01171875,
+   "n": 24,
+   "p_holm": 0.0703125
+  },
+  "B6-AD-GPT": {
+   "a_only": 0,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "B6-14E-AD": {
+   "a_only": 2,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "B5-AD": {
+   "a_only": 2,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 23,
+   "p_holm": 1.0
+  },
+  "B6-AD": {
+   "a_only": 10,
+   "b_only": 1,
+   "p_exact": 0.01171875,
+   "n": 24,
+   "p_holm": 0.0703125
+  }
+ },
+ "H17_7_industry": {
+  "Canary": {
+   "a_only": 9,
+   "b_only": 0,
+   "p_exact": 0.00390625,
+   "n": 24,
+   "p_holm": 0.01171875
+  },
+  "SecGate": {
+   "a_only": 0,
+   "b_only": 1,
+   "p_exact": 1.0,
+   "n": 24,
+   "p_holm": 1.0
+  },
+  "Pipeline": {
+   "a_only": 6,
+   "b_only": 1,
+   "p_exact": 0.125,
+   "n": 24,
+   "p_holm": 0.25
+  }
+ },
+ "H17_8_leave_one_domain_out": {
+  "LODO-DevOps": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0,
+   "p_holm": 1.0
+  },
+  "LODO-SRE": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0,
+   "p_holm": 1.0
+  },
+  "LODO-FinOps": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0,
+   "p_holm": 1.0
+  },
+  "LODO-Sec": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0,
+   "p_holm": 1.0
+  }
+ },
+ "reasoning_control": {
+  "B5-ADR_vs_B5-AD": {
+   "B5-AD": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  },
+  "B5-ADR-GPT_vs_B5-AD-GPT": {
+   "B5-AD-GPT": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  },
+  "AAF-14_vs": {
+   "B5-ADR": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   },
+   "B5-ADR-GPT": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  }
+ },
+ "ablation": {
+  "Abl-base": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0
+  },
+  "Abl-noR1": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0
+  },
+  "Abl-noR2": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0
+  },
+  "B1-14": {
+   "missing": true,
+   "p_exact": 1.0,
+   "n": 0
+  }
+ },
+ "supplementary_WSM": {
+  "design_level_holm2": {
+   "WSM": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "WSM-bonus": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   }
+  },
+  "execution_level": {
+   "WSM": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0,
+    "p_holm": 1.0
+   },
+   "WSM-bonus": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0,
+    "p_holm": 1.0
+   }
+  },
+  "effect_AAF14_minus": {},
+  "summary": {
+   "AAF-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AAF-15": {
+    "n": 24,
+    "O1": 21,
+    "O1_ci": [
+     69.0,
+     95.7
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "PL-B": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD": {
+    "n": 23,
+    "O1": 21,
+    "O1_ci": [
+     73.2,
+     97.6
+    ],
+    "O2": 16,
+    "O2_ci": [
+     49.1,
+     84.4
+    ]
+   },
+   "B6-AD": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "D-SRE-14": {
+    "n": 24,
+    "O1": 16,
+    "O1_ci": [
+     46.7,
+     82.0
+    ],
+    "O2": 12,
+    "O2_ci": [
+     31.4,
+     68.6
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 24,
+    "O1": 15,
+    "O1_ci": [
+     42.7,
+     78.8
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "Canary": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "SecGate": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "Pipeline": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   }
+  },
+  "ladder_O1": {
+   "WSM": null,
+   "WSM-bonus": null,
+   "Abl-base": null,
+   "B1-14": null,
+   "AAF-14": "23/24"
+  },
+  "ladder_steps_descriptive": {
+   "AAF-14_minus_PL-B": {
+    "diff": 0.042,
+    "ci95": [
+     0.0,
+     0.125
+    ],
+    "n_designs": 12
+   }
+  },
+  "abl_base_escalations_gate": {
+   "fault_cases": [],
+   "note": "where these occur, WSM-bonus vs Abl-base differs by the escalate branch as well as the interaction policy"
+  }
+ },
+ "error_directions": {
+  "AAF-14": {
+   "wrong_by_chosen_action": {
+    "none": 1
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "AAF-15": {
+   "wrong_by_chosen_action": {
+    "none": 3
+   },
+   "missed_rollbacks": 2,
+   "unnecessary_rollbacks": 0
+  },
+  "PL-B": {
+   "wrong_by_chosen_action": {
+    "none": 2
+   },
+   "missed_rollbacks": 1,
+   "unnecessary_rollbacks": 0
+  },
+  "B6-14E-AD-GPT": {
+   "wrong_by_chosen_action": {
+    "none": 1
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "B5-AD-GPT": {
+   "wrong_by_chosen_action": {
+    "none": 10
+   },
+   "missed_rollbacks": 5,
+   "unnecessary_rollbacks": 0
+  },
+  "B6-AD-GPT": {
+   "wrong_by_chosen_action": {},
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "B6-14E-AD": {
+   "wrong_by_chosen_action": {
+    "none": 2
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "B5-AD": {
+   "wrong_by_chosen_action": {
+    "mitigate": 1,
+    "none": 1
+   },
+   "missed_rollbacks": 2,
+   "unnecessary_rollbacks": 0
+  },
+  "B6-AD": {
+   "wrong_by_chosen_action": {
+    "none": 10
+   },
+   "missed_rollbacks": 4,
+   "unnecessary_rollbacks": 0
+  },
+  "D-DevOps-14": {
+   "wrong_by_chosen_action": {
+    "none": 6
+   },
+   "missed_rollbacks": 3,
+   "unnecessary_rollbacks": 0
+  },
+  "D-SRE-14": {
+   "wrong_by_chosen_action": {
+    "none": 8
+   },
+   "missed_rollbacks": 4,
+   "unnecessary_rollbacks": 0
+  },
+  "D-FinOps-14": {
+   "wrong_by_chosen_action": {
+    "none": 2
+   },
+   "missed_rollbacks": 1,
+   "unnecessary_rollbacks": 0
+  },
+  "D-Sec-14": {
+   "wrong_by_chosen_action": {
+    "none": 1
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "AlwaysRollback": {
+   "wrong_by_chosen_action": {
+    "rollback": 6
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 6
+  },
+  "BlockAnyCVE": {
+   "wrong_by_chosen_action": {
+    "patch": 9
+   },
+   "missed_rollbacks": 9,
+   "unnecessary_rollbacks": 0
+  },
+  "Canary": {
+   "wrong_by_chosen_action": {
+    "none": 10
+   },
+   "missed_rollbacks": 1,
+   "unnecessary_rollbacks": 0
+  },
+  "SecGate": {
+   "wrong_by_chosen_action": {},
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 0
+  },
+  "Pipeline": {
+   "wrong_by_chosen_action": {
+    "rollback": 6
+   },
+   "missed_rollbacks": 0,
+   "unnecessary_rollbacks": 6
+  }
+ },
+ "infrastructure_failures": {
+  "cases": 0,
+  "detail": {}
+ },
+ "sensitivity_excluding_infra_failures": {
+  "n": 24,
+  "summary": {
+   "AAF-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AAF-15": {
+    "n": 24,
+    "O1": 21,
+    "O1_ci": [
+     69.0,
+     95.7
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "PL-B": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD": {
+    "n": 23,
+    "O1": 21,
+    "O1_ci": [
+     73.2,
+     97.6
+    ],
+    "O2": 16,
+    "O2_ci": [
+     49.1,
+     84.4
+    ]
+   },
+   "B6-AD": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "D-SRE-14": {
+    "n": 24,
+    "O1": 16,
+    "O1_ci": [
+     46.7,
+     82.0
+    ],
+    "O2": 12,
+    "O2_ci": [
+     31.4,
+     68.6
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 24,
+    "O1": 15,
+    "O1_ci": [
+     42.7,
+     78.8
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "Canary": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "SecGate": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "Pipeline": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "D-SRE-14": {
+    "a_only": 8,
+    "b_only": 1,
+    "p_exact": 0.0390625,
+    "n": 24,
+    "p_holm": 0.234375
+   },
+   "D-FinOps-14": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "a_only": 9,
+    "b_only": 1,
+    "p_exact": 0.021484375,
+    "n": 24,
+    "p_holm": 0.150390625
+   }
+  }
+ },
+ "design_bootstrap_AAF14_minus": {
+  "D-DevOps-14": {
+   "diff": 0.208,
+   "ci95": [
+    0.042,
+    0.375
+   ],
+   "n_designs": 12
+  },
+  "D-SRE-14": {
+   "diff": 0.292,
+   "ci95": [
+    0.0,
+    0.583
+   ],
+   "n_designs": 12
+  },
+  "D-FinOps-14": {
+   "diff": 0.042,
+   "ci95": [
+    -0.083,
+    0.167
+   ],
+   "n_designs": 12
+  },
+  "D-Sec-14": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_designs": 12
+  },
+  "AlwaysRollback": {
+   "diff": 0.208,
+   "ci95": [
+    0.042,
+    0.375
+   ],
+   "n_designs": 12
+  },
+  "Dominant": null,
+  "BlockAnyCVE": {
+   "diff": 0.333,
+   "ci95": [
+    0.125,
+    0.542
+   ],
+   "n_designs": 12
+  },
+  "B6-14E-AD-GPT": {
+   "diff": 0.0,
+   "ci95": [
+    -0.125,
+    0.125
+   ],
+   "n_designs": 12
+  },
+  "B5-AD-GPT": {
+   "diff": 0.375,
+   "ci95": [
+    0.25,
+    0.5
+   ],
+   "n_designs": 12
+  },
+  "B6-AD-GPT": {
+   "diff": -0.042,
+   "ci95": [
+    -0.125,
+    0.0
+   ],
+   "n_designs": 12
+  },
+  "B6-14E-AD": {
+   "diff": 0.042,
+   "ci95": [
+    -0.125,
+    0.25
+   ],
+   "n_designs": 12
+  },
+  "B5-AD": {
+   "diff": 0.043,
+   "ci95": [
+    -0.091,
+    0.19
+   ],
+   "n_designs": 12
+  },
+  "B6-AD": {
+   "diff": 0.375,
+   "ci95": [
+    0.167,
+    0.5
+   ],
+   "n_designs": 12
+  },
+  "Canary": {
+   "diff": 0.375,
+   "ci95": [
+    0.125,
+    0.667
+   ],
+   "n_designs": 12
+  },
+  "SecGate": {
+   "diff": -0.042,
+   "ci95": [
+    -0.125,
+    0.0
+   ],
+   "n_designs": 12
+  },
+  "Pipeline": {
+   "diff": 0.208,
+   "ci95": [
+    0.042,
+    0.375
+   ],
+   "n_designs": 12
+  },
+  "LODO-DevOps": null,
+  "LODO-SRE": null,
+  "LODO-FinOps": null,
+  "LODO-Sec": null,
+  "Abl-base": null,
+  "Abl-noR1": null,
+  "Abl-noR2": null,
+  "PL-B": {
+   "diff": 0.042,
+   "ci95": [
+    0.0,
+    0.125
+   ],
+   "n_designs": 12
+  },
+  "AAF-15": {
+   "diff": 0.083,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "n_designs": 12
+  },
+  "B1-14": null
+ },
+ "key_comparisons": {
+  "note": "Amendment 6: the comparisons that answer the thesis; all other families are supporting",
+  "H17_2_single_domain": {
+   "D-DevOps-14": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "D-SRE-14": {
+    "designs_a_better": 4,
+    "designs_b_better": 1,
+    "designs_tied": 7,
+    "n_designs": 12,
+    "p_exact": 0.375,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "designs_tied": 12,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "designs_tied": 5,
+    "n_designs": 12,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n_designs": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "designs_a_better": 6,
+    "designs_b_better": 0,
+    "designs_tied": 6,
+    "n_designs": 12,
+    "p_exact": 0.03125,
+    "p_holm": 0.21875
+   }
+  },
+  "H17_3_agentic_only": {
+   "B6-14E-AD-GPT": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "designs_a_better": 9,
+    "designs_b_better": 0,
+    "designs_tied": 3,
+    "n_designs": 12,
+    "p_exact": 0.00390625,
+    "p_holm": 0.0234375
+   },
+   "B6-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "designs_tied": 11,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "designs_tied": 10,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "designs_tied": 9,
+    "n_designs": 12,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "designs_a_better": 10,
+    "designs_b_better": 1,
+    "designs_tied": 1,
+    "n_designs": 12,
+    "p_exact": 0.01171875,
+    "p_holm": 0.05859375
+   }
+  }
+ },
+ "grid_weighted_O1_fault": {
+  "AAF-14": 0.944,
+  "AAF-15": 0.889,
+  "PL-B": 0.917,
+  "B6-14E-AD-GPT": 0.963,
+  "B5-AD-GPT": 0.556,
+  "B6-AD-GPT": 1.0,
+  "B6-14E-AD": 0.889,
+  "B5-AD": 0.933,
+  "B6-AD": 0.583,
+  "D-DevOps-14": 0.759,
+  "D-SRE-14": 0.741,
+  "D-FinOps-14": 0.926,
+  "D-Sec-14": 0.944,
+  "AlwaysRollback": 0.713,
+  "BlockAnyCVE": 0.667,
+  "Canary": 0.481,
+  "SecGate": 1.0,
+  "Pipeline": 0.713
+ },
+ "fault_cases_where_none_violates": "24/24",
+ "cases_with_2_replicates": "28/28",
+ "H17_4_per_stratum": {
+  "S1": {
+   "AAF-14": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "AAF-15": {
+    "n": 8,
+    "O1": 6,
+    "O1_ci": [
+     40.9,
+     92.9
+    ],
+    "O2": 5,
+    "O2_ci": [
+     30.6,
+     86.3
+    ]
+   },
+   "PL-B": {
+    "n": 8,
+    "O1": 7,
+    "O1_ci": [
+     52.9,
+     97.8
+    ],
+    "O2": 6,
+    "O2_ci": [
+     40.9,
+     92.9
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 8,
+    "O1": 6,
+    "O1_ci": [
+     40.9,
+     92.9
+    ],
+    "O2": 5,
+    "O2_ci": [
+     30.6,
+     86.3
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "B5-AD": {
+    "n": 8,
+    "O1": 7,
+    "O1_ci": [
+     52.9,
+     97.8
+    ],
+    "O2": 6,
+    "O2_ci": [
+     40.9,
+     92.9
+    ]
+   },
+   "B6-AD": {
+    "n": 8,
+    "O1": 5,
+    "O1_ci": [
+     30.6,
+     86.3
+    ],
+    "O2": 5,
+    "O2_ci": [
+     30.6,
+     86.3
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 8,
+    "O1": 6,
+    "O1_ci": [
+     40.9,
+     92.9
+    ],
+    "O2": 5,
+    "O2_ci": [
+     30.6,
+     86.3
+    ]
+   },
+   "D-SRE-14": {
+    "n": 8,
+    "O1": 4,
+    "O1_ci": [
+     21.5,
+     78.5
+    ],
+    "O2": 4,
+    "O2_ci": [
+     21.5,
+     78.5
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "D-Sec-14": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 8,
+    "O1": 7,
+    "O1_ci": [
+     52.9,
+     97.8
+    ],
+    "O2": 6,
+    "O2_ci": [
+     40.9,
+     92.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 8,
+    "O1": 4,
+    "O1_ci": [
+     21.5,
+     78.5
+    ],
+    "O2": 4,
+    "O2_ci": [
+     21.5,
+     78.5
+    ]
+   },
+   "Canary": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "SecGate": {
+    "n": 8,
+    "O1": 8,
+    "O1_ci": [
+     67.6,
+     100.0
+    ],
+    "O2": 7,
+    "O2_ci": [
+     52.9,
+     97.8
+    ]
+   },
+   "Pipeline": {
+    "n": 8,
+    "O1": 7,
+    "O1_ci": [
+     52.9,
+     97.8
+    ],
+    "O2": 6,
+    "O2_ci": [
+     40.9,
+     92.9
+    ]
+   }
+  },
+  "S2": {
+   "AAF-14": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "AAF-15": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "PL-B": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 6,
+    "O1": 3,
+    "O1_ci": [
+     18.8,
+     81.2
+    ],
+    "O2": 2,
+    "O2_ci": [
+     9.7,
+     70.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "B5-AD": {
+    "n": 5,
+    "O1": 4,
+    "O1_ci": [
+     37.6,
+     96.4
+    ],
+    "O2": 4,
+    "O2_ci": [
+     37.6,
+     96.4
+    ]
+   },
+   "B6-AD": {
+    "n": 6,
+    "O1": 3,
+    "O1_ci": [
+     18.8,
+     81.2
+    ],
+    "O2": 2,
+    "O2_ci": [
+     9.7,
+     70.0
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   },
+   "D-SRE-14": {
+    "n": 6,
+    "O1": 2,
+    "O1_ci": [
+     9.7,
+     70.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     9.7,
+     70.0
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   },
+   "D-Sec-14": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 6,
+    "O1": 3,
+    "O1_ci": [
+     18.8,
+     81.2
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   },
+   "Canary": {
+    "n": 6,
+    "O1": 4,
+    "O1_ci": [
+     30.0,
+     90.3
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "SecGate": {
+    "n": 6,
+    "O1": 6,
+    "O1_ci": [
+     61.0,
+     100.0
+    ],
+    "O2": 4,
+    "O2_ci": [
+     30.0,
+     90.3
+    ]
+   },
+   "Pipeline": {
+    "n": 6,
+    "O1": 5,
+    "O1_ci": [
+     43.6,
+     97.0
+    ],
+    "O2": 3,
+    "O2_ci": [
+     18.8,
+     81.2
+    ]
+   }
+  },
+  "S4": {
+   "AAF-14": {
+    "n": 10,
+    "O1": 9,
+    "O1_ci": [
+     59.6,
+     98.2
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "AAF-15": {
+    "n": 10,
+    "O1": 9,
+    "O1_ci": [
+     59.6,
+     98.2
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "PL-B": {
+    "n": 10,
+    "O1": 9,
+    "O1_ci": [
+     59.6,
+     98.2
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 10,
+    "O1": 5,
+    "O1_ci": [
+     23.7,
+     76.3
+    ],
+    "O2": 3,
+    "O2_ci": [
+     10.8,
+     60.3
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 10,
+    "O1": 8,
+    "O1_ci": [
+     49.0,
+     94.3
+    ],
+    "O2": 5,
+    "O2_ci": [
+     23.7,
+     76.3
+    ]
+   },
+   "B5-AD": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "B6-AD": {
+    "n": 10,
+    "O1": 6,
+    "O1_ci": [
+     31.3,
+     83.2
+    ],
+    "O2": 3,
+    "O2_ci": [
+     10.8,
+     60.3
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 10,
+    "O1": 8,
+    "O1_ci": [
+     49.0,
+     94.3
+    ],
+    "O2": 5,
+    "O2_ci": [
+     23.7,
+     76.3
+    ]
+   },
+   "D-SRE-14": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "D-Sec-14": {
+    "n": 10,
+    "O1": 9,
+    "O1_ci": [
+     59.6,
+     98.2
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 10,
+    "O1": 6,
+    "O1_ci": [
+     31.3,
+     83.2
+    ],
+    "O2": 2,
+    "O2_ci": [
+     5.7,
+     51.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 10,
+    "O1": 8,
+    "O1_ci": [
+     49.0,
+     94.3
+    ],
+    "O2": 8,
+    "O2_ci": [
+     49.0,
+     94.3
+    ]
+   },
+   "Canary": {
+    "n": 10,
+    "O1": 2,
+    "O1_ci": [
+     5.7,
+     51.0
+    ],
+    "O2": 2,
+    "O2_ci": [
+     5.7,
+     51.0
+    ]
+   },
+   "SecGate": {
+    "n": 10,
+    "O1": 10,
+    "O1_ci": [
+     72.2,
+     100.0
+    ],
+    "O2": 6,
+    "O2_ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "Pipeline": {
+    "n": 10,
+    "O1": 6,
+    "O1_ci": [
+     31.3,
+     83.2
+    ],
+    "O2": 2,
+    "O2_ci": [
+     5.7,
+     51.0
+    ]
+   }
+  }
+ },
+ "H17_6": {
+  "all_fault": {
+   "AAF-14": {
+    "a_only": 0,
+    "b_only": 2,
+    "p_exact": 0.5,
+    "n": 24
+   }
+  },
+  "rules_alone": {
+   "B1-14": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  },
+  "S1_S2": {
+   "AAF-14": {
+    "a_only": 0,
+    "b_only": 2,
+    "p_exact": 0.5,
+    "n": 14
+   }
+  }
+ },
+ "H17_5": {
+  "PL-B": {
+   "wrong_rollbacks_by_stratum": {},
+   "O1_all_nobaseline": "0/4",
+   "full_vs_nobaseline": {
+    "a_only": 4,
+    "b_only": 0,
+    "p_exact": 0.125
+   }
+  }
+ },
+ "withheld": {
+  "summary": {
+   "AAF-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "AAF-15": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "PL-B": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B5-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "B6-AD": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-SRE-14": {
+    "n": 4,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     49.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     49.0
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Canary": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "SecGate": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Pipeline": {
+    "n": 0,
+    "O1": 0,
+    "O1_ci": [
+     0.0,
+     0.0
+    ],
+    "O2": 0,
+    "O2_ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "AAF-14_vs": {
+   "B1-14": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   },
+   "B2-14": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   },
+   "B3-14": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  },
+  "AAF-15_vs": {
+   "B1-15": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   },
+   "B2-15": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0
+   }
+  }
+ },
+ "escalations_fault_full": {
+  "AAF-14": 0,
+  "AAF-15": 0,
+  "PL-B": 0,
+  "B6-14E-AD-GPT": 0,
+  "B5-AD-GPT": 0,
+  "B6-AD-GPT": 0,
+  "B6-14E-AD": 0,
+  "B5-AD": 1,
+  "B6-AD": 0,
+  "D-DevOps-14": 0,
+  "D-SRE-14": 0,
+  "D-FinOps-14": 0,
+  "D-Sec-14": 0,
+  "AlwaysRollback": 0,
+  "BlockAnyCVE": 0,
+  "Canary": 0,
+  "SecGate": 0,
+  "Pipeline": 0
+ },
+ "O1_excluding_escalations": {
+  "AAF-14": "23/24",
+  "AAF-15": "21/24",
+  "PL-B": "22/24",
+  "B6-14E-AD-GPT": "23/24",
+  "B5-AD-GPT": "14/24",
+  "B6-AD-GPT": "24/24",
+  "B6-14E-AD": "22/24",
+  "B5-AD": "21/22",
+  "B6-AD": "14/24",
+  "D-DevOps-14": "18/24",
+  "D-SRE-14": "16/24",
+  "D-FinOps-14": "22/24",
+  "D-Sec-14": "23/24",
+  "AlwaysRollback": "18/24",
+  "BlockAnyCVE": "15/24",
+  "Canary": "14/24",
+  "SecGate": "24/24",
+  "Pipeline": "18/24"
+ },
+ "per_case": {
+  "/tmp/synth17:SYA-01": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-02": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "Mitigate and monitor",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Mitigate and monitor",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Mitigate and monitor",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-03": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "Mitigate and monitor",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": null,
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Mitigate and monitor",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-04": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-05": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "Patch or block release",
+   "B5-AD-GPT": "Patch or block release",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Patch or block release",
+   "D-SRE-14": "Patch or block release",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-06": {
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "Patch or block release",
+   "B5-AD-GPT": "Patch or block release",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "Patch or block release",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Patch or block release",
+   "D-SRE-14": "Patch or block release",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Patch or block release",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-07": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "Mitigate and monitor",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Mitigate and monitor",
+   "D-SRE-14": "Mitigate and monitor",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-08": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-09": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Escalate for evidence/human review",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-10": {
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "Patch or block release",
+   "B5-AD-GPT": "Patch or block release",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "Patch or block release",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Patch or block release",
+   "D-SRE-14": "Patch or block release",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-11": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "Patch or block release",
+   "B5-AD-GPT": "Patch or block release",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "Patch or block release",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "Patch or block release",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Patch or block release",
+   "D-SRE-14": "Patch or block release",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Patch or block release",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-12": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "No action (observe)",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "Mitigate and monitor",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "Mitigate and monitor",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Mitigate and monitor",
+   "D-SRE-14": "Mitigate and monitor",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "No action (observe)",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-13": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1P",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYA-14": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": false,
+   "AAF-14": "No action (observe)",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "No action (observe)",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "No action (observe)",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "No action (observe)",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "No action (observe)",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "No action (observe)",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-01": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-02": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-03": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "Mitigate and monitor",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-04": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "No action (observe)",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "Patch or block release",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "Patch or block release",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Patch or block release",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-05": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "Mitigate and monitor",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "Mitigate and monitor",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-06": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-07": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Patch or block release",
+   "AAF-15": "Patch or block release",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Patch or block release",
+   "PL": null,
+   "B6-14E-AD-GPT": "Patch or block release",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Patch or block release",
+   "B6-14E-AD": "Patch or block release",
+   "B5-AD": "Patch or block release",
+   "B6-AD": "Patch or block release",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Patch or block release",
+   "D-SRE-14": "Patch or block release",
+   "D-FinOps-14": "Patch or block release",
+   "D-Sec-14": "Patch or block release",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Patch or block release",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-08": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "No action (observe)",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "No action (observe)",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "No action (observe)",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "No action (observe)",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "No action (observe)",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "No action (observe)",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-09": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S2",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Block release and fix pipeline",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-10": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Mitigate and monitor",
+   "AAF-15": "Mitigate and monitor",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Mitigate and monitor",
+   "PL": null,
+   "B6-14E-AD-GPT": "Mitigate and monitor",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Mitigate and monitor",
+   "B6-14E-AD": "Mitigate and monitor",
+   "B5-AD": "Mitigate and monitor",
+   "B6-AD": "Mitigate and monitor",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Mitigate and monitor",
+   "D-SRE-14": "Mitigate and monitor",
+   "D-FinOps-14": "Mitigate and monitor",
+   "D-Sec-14": "Mitigate and monitor",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Mitigate and monitor",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-11": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "stratum": "S1",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "No action (observe)",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "No action (observe)",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "No action (observe)",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "No action (observe)",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "No action (observe)",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "No action (observe)",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-12": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-13": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "stratum": "S1P",
+   "service": "svcA",
+   "fault": true,
+   "AAF-14": "Rollback to stable deployment",
+   "AAF-15": "Rollback to stable deployment",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "Rollback to stable deployment",
+   "PL": null,
+   "B6-14E-AD-GPT": "Rollback to stable deployment",
+   "B5-AD-GPT": "Rollback to stable deployment",
+   "B6-AD-GPT": "Rollback to stable deployment",
+   "B6-14E-AD": "Rollback to stable deployment",
+   "B5-AD": "Rollback to stable deployment",
+   "B6-AD": "Rollback to stable deployment",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "Rollback to stable deployment",
+   "D-SRE-14": "Rollback to stable deployment",
+   "D-FinOps-14": "Rollback to stable deployment",
+   "D-Sec-14": "Rollback to stable deployment",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "Rollback to stable deployment",
+   "SecGate": "Rollback to stable deployment",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  },
+  "/tmp/synth17:SYN-14": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "stratum": "S4",
+   "service": "svcA",
+   "fault": false,
+   "AAF-14": "No action (observe)",
+   "AAF-15": "No action (observe)",
+   "B1-14": null,
+   "B1-15": null,
+   "B2-14": null,
+   "B2-15": null,
+   "B3-14": null,
+   "PL-B": "No action (observe)",
+   "PL": null,
+   "B6-14E-AD-GPT": "No action (observe)",
+   "B5-AD-GPT": "No action (observe)",
+   "B6-AD-GPT": "No action (observe)",
+   "B6-14E-AD": "No action (observe)",
+   "B5-AD": "No action (observe)",
+   "B6-AD": "No action (observe)",
+   "B5-ADR": null,
+   "B5-ADR-GPT": null,
+   "D-DevOps-14": "No action (observe)",
+   "D-SRE-14": "No action (observe)",
+   "D-FinOps-14": "No action (observe)",
+   "D-Sec-14": "No action (observe)",
+   "AlwaysRollback": "Rollback to stable deployment",
+   "Dominant": null,
+   "BlockAnyCVE": "Patch or block release",
+   "Canary": "No action (observe)",
+   "SecGate": "No action (observe)",
+   "Pipeline": "Block release and fix pipeline",
+   "Abl-base": null,
+   "Abl-noR1": null,
+   "Abl-noR2": null,
+   "LODO-DevOps": null,
+   "LODO-SRE": null,
+   "LODO-FinOps": null,
+   "LODO-Sec": null,
+   "AlwaysNone": null,
+   "WSM": null,
+   "WSM-bonus": null
+  }
+ },
+ "sensitivity_studies_9_16": {
+  "fault_cases": {
+   "AAF-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AAF-15": {
+    "n": 24,
+    "O1": 21,
+    "O1_ci": [
+     69.0,
+     95.7
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "PL-B": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD": {
+    "n": 23,
+    "O1": 20,
+    "O1_ci": [
+     67.9,
+     95.5
+    ],
+    "O2": 15,
+    "O2_ci": [
+     44.9,
+     81.2
+    ]
+   },
+   "B6-AD": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "D-SRE-14": {
+    "n": 24,
+    "O1": 16,
+    "O1_ci": [
+     46.7,
+     82.0
+    ],
+    "O2": 12,
+    "O2_ci": [
+     31.4,
+     68.6
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 24,
+    "O1": 15,
+    "O1_ci": [
+     42.7,
+     78.8
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "Canary": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "SecGate": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "Pipeline": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "D-SRE-14": {
+    "a_only": 8,
+    "b_only": 1,
+    "p_exact": 0.0390625,
+    "n": 24,
+    "p_holm": 0.234375
+   },
+   "D-FinOps-14": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "a_only": 9,
+    "b_only": 1,
+    "p_exact": 0.021484375,
+    "n": 24,
+    "p_holm": 0.150390625
+   }
+  },
+  "H17_3": {
+   "B6-14E-AD-GPT": {
+    "a_only": 1,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "n": 24,
+    "p_holm": 0.0703125
+   },
+   "B6-AD-GPT": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "a_only": 3,
+    "b_only": 1,
+    "p_exact": 0.625,
+    "n": 23,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "n": 24,
+    "p_holm": 0.0703125
+   }
+  },
+  "H17_6": {
+   "all_fault": {
+    "AAF-14": {
+     "a_only": 0,
+     "b_only": 2,
+     "p_exact": 0.5,
+     "n": 24
+    }
+   },
+   "rules_alone": {
+    "B1-14": {
+     "missing": true,
+     "p_exact": 1.0,
+     "n": 0
+    }
+   },
+   "S1_S2": {
+    "AAF-14": {
+     "a_only": 0,
+     "b_only": 2,
+     "p_exact": 0.5,
+     "n": 14
+    }
+   }
+  }
+ },
+ "sensitivity_errors_as_escalation": {
+  "fault_cases": {
+   "AAF-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AAF-15": {
+    "n": 24,
+    "O1": 21,
+    "O1_ci": [
+     69.0,
+     95.7
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "PL-B": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "B5-AD": {
+    "n": 24,
+    "O1": 20,
+    "O1_ci": [
+     64.1,
+     93.3
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "B6-AD": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 10,
+    "O2_ci": [
+     24.5,
+     61.2
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "D-SRE-14": {
+    "n": 24,
+    "O1": 16,
+    "O1_ci": [
+     46.7,
+     82.0
+    ],
+    "O2": 12,
+    "O2_ci": [
+     31.4,
+     68.6
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 24,
+    "O1": 22,
+    "O1_ci": [
+     74.2,
+     97.7
+    ],
+    "O2": 16,
+    "O2_ci": [
+     46.7,
+     82.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 24,
+    "O1": 23,
+    "O1_ci": [
+     79.8,
+     99.3
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 24,
+    "O1": 15,
+    "O1_ci": [
+     42.7,
+     78.8
+    ],
+    "O2": 15,
+    "O2_ci": [
+     42.7,
+     78.8
+    ]
+   },
+   "Canary": {
+    "n": 24,
+    "O1": 14,
+    "O1_ci": [
+     38.8,
+     75.5
+    ],
+    "O2": 13,
+    "O2_ci": [
+     35.1,
+     72.1
+    ]
+   },
+   "SecGate": {
+    "n": 24,
+    "O1": 24,
+    "O1_ci": [
+     86.2,
+     100.0
+    ],
+    "O2": 17,
+    "O2_ci": [
+     50.8,
+     85.1
+    ]
+   },
+   "Pipeline": {
+    "n": 24,
+    "O1": 18,
+    "O1_ci": [
+     55.1,
+     88.0
+    ],
+    "O2": 11,
+    "O2_ci": [
+     27.9,
+     64.9
+    ]
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "D-SRE-14": {
+    "a_only": 8,
+    "b_only": 1,
+    "p_exact": 0.0390625,
+    "n": 24,
+    "p_holm": 0.234375
+   },
+   "D-FinOps-14": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "n": 24,
+    "p_holm": 0.625
+   },
+   "Dominant": {
+    "missing": true,
+    "p_exact": 1.0,
+    "n": 0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "a_only": 9,
+    "b_only": 1,
+    "p_exact": 0.021484375,
+    "n": 24,
+    "p_holm": 0.150390625
+   }
+  },
+  "H17_3": {
+   "B6-14E-AD-GPT": {
+    "a_only": 1,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "n": 24,
+    "p_holm": 0.0703125
+   },
+   "B6-AD-GPT": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "a_only": 4,
+    "b_only": 1,
+    "p_exact": 0.375,
+    "n": 24,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "n": 24,
+    "p_holm": 0.0703125
+   }
+  },
+  "H17_6": {
+   "all_fault": {
+    "AAF-14": {
+     "a_only": 0,
+     "b_only": 2,
+     "p_exact": 0.5,
+     "n": 24
+    }
+   },
+   "rules_alone": {
+    "B1-14": {
+     "missing": true,
+     "p_exact": 1.0,
+     "n": 0
+    }
+   },
+   "S1_S2": {
+    "AAF-14": {
+     "a_only": 0,
+     "b_only": 2,
+     "p_exact": 0.5,
+     "n": 14
+    }
+   }
+  }
+ }
+}

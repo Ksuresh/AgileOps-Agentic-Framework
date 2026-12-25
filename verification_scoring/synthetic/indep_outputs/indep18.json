@@ -1,0 +1,575 @@
+{
+ "H18_1_design": {
+  "designs_a_better": 0,
+  "designs_b_better": 2,
+  "p_exact": 0.5
+ },
+ "H18_1_exec": {
+  "a_only": 0,
+  "b_only": 2,
+  "p_exact": 0.5
+ },
+ "H18_3": {
+  "acc_always_on": "3/11",
+  "acc_selective": "2/11",
+  "designs_always_on_better": 1,
+  "designs_selective_better": 0,
+  "gate_activation": "3/11",
+  "n": 11,
+  "p_exact": 1.0
+ },
+ "correct_v14": {
+  "AAF": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": true,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": false,
+   "SXN-03-H": false,
+   "SXN-04-A1": false,
+   "SXN-04-A2": false,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": false,
+   "SXN-05-S": true
+  },
+  "AGENT": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": true,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": false,
+   "SXN-03-H": false,
+   "SXN-04-A1": false,
+   "SXN-04-A2": false,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": true,
+   "SXN-05-S": true
+  },
+  "ALL": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": true,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": true,
+   "SXN-03-H": true,
+   "SXN-04-A1": false,
+   "SXN-04-A2": true,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": true,
+   "SXN-05-S": true
+  },
+  "NONE": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": false,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": false,
+   "SXN-03-H": false,
+   "SXN-04-A1": false,
+   "SXN-04-A2": false,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": false,
+   "SXN-05-S": true
+  },
+  "PLAY-G": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": true,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": false,
+   "SXN-03-H": false,
+   "SXN-04-A1": false,
+   "SXN-04-A2": true,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": true,
+   "SXN-05-S": true
+  },
+  "PLAY-S": {
+   "SXN-01-A1": false,
+   "SXN-01-A2": true,
+   "SXN-01-A3": false,
+   "SXN-01-A4": false,
+   "SXN-01-C": false,
+   "SXN-01-H": false,
+   "SXN-01-S": false,
+   "SXN-02-H": true,
+   "SXN-03-H": true,
+   "SXN-04-A1": false,
+   "SXN-04-A2": true,
+   "SXN-04-A3": false,
+   "SXN-04-A4": false,
+   "SXN-04-C": false,
+   "SXN-04-H": false,
+   "SXN-04-S": false,
+   "SXN-05-A1": true,
+   "SXN-05-A2": true,
+   "SXN-05-A3": true,
+   "SXN-05-A4": true,
+   "SXN-05-C": true,
+   "SXN-05-H": true,
+   "SXN-05-S": true
+  }
+ },
+ "summary_v14": {
+  "A1": {
+   "AAF": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   }
+  },
+  "A2": {
+   "AAF": {
+    "O1": 2,
+    "ci": [
+     20.8,
+     93.9
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 2,
+    "ci": [
+     20.8,
+     93.9
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 3,
+    "ci": [
+     43.9,
+     100.0
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 3,
+    "ci": [
+     43.9,
+     100.0
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 3,
+    "ci": [
+     43.9,
+     100.0
+    ],
+    "n": 3
+   }
+  },
+  "A3": {
+   "AAF": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   }
+  },
+  "A4": {
+   "AAF": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   }
+  },
+  "C": {
+   "AAF": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   }
+  },
+  "H": {
+   "AAF": {
+    "O1": 0,
+    "ci": [
+     0.0,
+     43.4
+    ],
+    "n": 5
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     3.6,
+     62.4
+    ],
+    "n": 5
+   },
+   "ALL": {
+    "O1": 3,
+    "ci": [
+     23.1,
+     88.2
+    ],
+    "n": 5
+   },
+   "NONE": {
+    "O1": 0,
+    "ci": [
+     0.0,
+     43.4
+    ],
+    "n": 5
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     3.6,
+     62.4
+    ],
+    "n": 5
+   },
+   "PLAY-S": {
+    "O1": 3,
+    "ci": [
+     23.1,
+     88.2
+    ],
+    "n": 5
+   }
+  },
+  "S": {
+   "AAF": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "AGENT": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "ALL": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "NONE": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-G": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   },
+   "PLAY-S": {
+    "O1": 1,
+    "ci": [
+     6.1,
+     79.2
+    ],
+    "n": 3
+   }
+  },
+  "all": {
+   "AAF": {
+    "O1": 2,
+    "ci": [
+     5.1,
+     47.7
+    ],
+    "n": 11
+   },
+   "AGENT": {
+    "O1": 3,
+    "ci": [
+     9.7,
+     56.6
+    ],
+    "n": 11
+   },
+   "ALL": {
+    "O1": 5,
+    "ci": [
+     21.3,
+     72.0
+    ],
+    "n": 11
+   },
+   "NONE": {
+    "O1": 2,
+    "ci": [
+     5.1,
+     47.7
+    ],
+    "n": 11
+   },
+   "PLAY-G": {
+    "O1": 3,
+    "ci": [
+     9.7,
+     56.6
+    ],
+    "n": 11
+   },
+   "PLAY-S": {
+    "O1": 5,
+    "ci": [
+     21.3,
+     72.0
+    ],
+    "n": 11
+   }
+  }
+ }
+}

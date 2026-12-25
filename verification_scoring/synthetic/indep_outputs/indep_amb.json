@@ -1,0 +1,357 @@
+{
+ "O3": {
+  "SYN-15": {
+   "O3-CRS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SRC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ]
+  }
+ },
+ "cases": {
+  "SYN-15": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "design": "SY-15",
+   "discriminating": false,
+   "fault": true,
+   "primary": true,
+   "violations": {
+    "mitigate": {
+     "cost": false,
+     "reliability": true,
+     "security": false
+    },
+    "none": {
+     "cost": false,
+     "reliability": true,
+     "security": false
+    },
+    "patch": {
+     "cost": false,
+     "reliability": true,
+     "security": false
+    },
+    "rollback": {
+     "cost": false,
+     "reliability": true,
+     "security": false
+    },
+    "scale": {
+     "cost": false,
+     "reliability": true,
+     "security": false
+    }
+   }
+  }
+ },
+ "decided_state": {
+  "AAF-14": {
+   "SYN-15": "patch"
+  }
+ },
+ "design_sign": {
+  "H17_1": {
+   "PL-B": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_2": {
+   "AlwaysRollback": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-DevOps-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-SRE-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Dominant": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "H17_3": {
+   "B5-AD": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "H17_6": {
+   "AAF-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_7": {
+   "Canary": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Pipeline": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "SecGate": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "exec_mcnemar": {
+  "H17_1": {
+   "PL-B": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_2": {
+   "AlwaysRollback": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-DevOps-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-SRE-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Dominant": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "H17_3": {
+   "B5-AD": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD-GPT": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD-GPT": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "H17_6": {
+   "AAF-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_7": {
+   "Canary": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Pipeline": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "SecGate": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "summary_primary_fault": {
+  "AAF-14": {
+   "O1": 1,
+   "O1_wilson95_pct": [
+    20.7,
+    100.0
+   ],
+   "O2": 1,
+   "O2_wilson95_pct": [
+    20.7,
+    100.0
+   ],
+   "n": 1
+  }
+ }
+}

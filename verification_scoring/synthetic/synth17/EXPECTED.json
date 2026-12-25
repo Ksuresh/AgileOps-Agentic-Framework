@@ -1,0 +1,2959 @@
+{
+ "primary_cases": [
+  "SYA-01",
+  "SYA-02",
+  "SYA-03",
+  "SYA-04",
+  "SYA-05",
+  "SYA-06",
+  "SYA-07",
+  "SYA-08",
+  "SYA-09",
+  "SYA-10",
+  "SYA-11",
+  "SYA-12",
+  "SYN-01",
+  "SYN-02",
+  "SYN-03",
+  "SYN-04",
+  "SYN-05",
+  "SYN-06",
+  "SYN-07",
+  "SYN-08",
+  "SYN-09",
+  "SYN-10",
+  "SYN-11",
+  "SYN-12"
+ ],
+ "n_primary": 24,
+ "cases": {
+  "SYA-01": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-01",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYA-02": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-02",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYA-03": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-03",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYA-04": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-04",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYA-05": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-05",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYA-06": {
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-06",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYA-07": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-07",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYA-08": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-08",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYA-09": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-09",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYA-10": {
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-10",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYA-11": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-11",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYA-12": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-12",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYA-13": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": false,
+   "design": "SY-13",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYA-14": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "fault": false,
+   "primary": false,
+   "design": "SY-14",
+   "discriminating": false,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYN-01": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-01",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-02": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-02",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-03": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-03",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYN-04": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-04",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYN-05": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-05",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYN-06": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-06",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-07": {
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-07",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYN-08": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-08",
+   "discriminating": false,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYN-09": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-09",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-10": {
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-10",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": false,
+     "security": true,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": false,
+     "security": true,
+     "cost": true
+    }
+   }
+  },
+  "SYN-11": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-11",
+   "discriminating": false,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  },
+  "SYN-12": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": true,
+   "design": "SY-12",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-13": {
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "fault": true,
+   "primary": false,
+   "design": "SY-13",
+   "discriminating": true,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": false,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": true
+    }
+   }
+  },
+  "SYN-14": {
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O2": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "fault": false,
+   "primary": false,
+   "design": "SY-14",
+   "discriminating": false,
+   "violations": {
+    "none": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "rollback": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "patch": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "mitigate": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    },
+    "scale": {
+     "reliability": true,
+     "security": false,
+     "cost": false
+    }
+   }
+  }
+ },
+ "decided_state": {
+  "AAF-14": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "none",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "AAF-15": {
+   "SYA-01": "none",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "none",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "none",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "D-DevOps-14": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "none",
+   "SYN-02": "none",
+   "SYN-03": "none",
+   "SYN-04": "none",
+   "SYN-05": "none",
+   "SYN-06": "none",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "D-SRE-14": {
+   "SYA-01": "none",
+   "SYA-02": "none",
+   "SYA-03": "none",
+   "SYA-04": "none",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "none",
+   "SYN-02": "none",
+   "SYN-03": "none",
+   "SYN-04": "none",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "D-FinOps-14": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "none",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "none",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "D-Sec-14": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "none",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "PL-B": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "none",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "none",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "Canary": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "none",
+   "SYA-04": "rollback",
+   "SYA-05": "none",
+   "SYA-06": "patch",
+   "SYA-07": "none",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "none",
+   "SYA-11": "patch",
+   "SYA-12": "none",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "none",
+   "SYN-04": "patch",
+   "SYN-05": "none",
+   "SYN-06": "rollback",
+   "SYN-07": "none",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "none",
+   "SYN-11": "none",
+   "SYN-12": "none",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "SecGate": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "B5-AD-GPT": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "none",
+   "SYN-02": "none",
+   "SYN-03": "none",
+   "SYN-04": "none",
+   "SYN-05": "none",
+   "SYN-06": "none",
+   "SYN-07": "none",
+   "SYN-08": "none",
+   "SYN-09": "none",
+   "SYN-10": "none",
+   "SYN-11": "none",
+   "SYN-12": "none",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "B6-AD-GPT": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "B6-14E-AD-GPT": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "none",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "B6-AD": {
+   "SYA-01": "none",
+   "SYA-02": "none",
+   "SYA-03": "none",
+   "SYA-04": "none",
+   "SYA-05": "none",
+   "SYA-06": "none",
+   "SYA-07": "none",
+   "SYA-08": "none",
+   "SYA-09": "none",
+   "SYA-10": "none",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "B6-14E-AD": {
+   "SYA-01": "rollback",
+   "SYA-02": "mitigate",
+   "SYA-03": "mitigate",
+   "SYA-04": "rollback",
+   "SYA-05": "none",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "mitigate",
+   "SYN-04": "patch",
+   "SYN-05": "none",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  },
+  "AlwaysRollback": {
+   "SYA-01": "rollback",
+   "SYA-02": "rollback",
+   "SYA-03": "rollback",
+   "SYA-04": "rollback",
+   "SYA-05": "rollback",
+   "SYA-06": "rollback",
+   "SYA-07": "rollback",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "rollback",
+   "SYA-11": "rollback",
+   "SYA-12": "rollback",
+   "SYA-13": "rollback",
+   "SYA-14": "rollback",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "rollback",
+   "SYN-04": "rollback",
+   "SYN-05": "rollback",
+   "SYN-06": "rollback",
+   "SYN-07": "rollback",
+   "SYN-08": "rollback",
+   "SYN-09": "rollback",
+   "SYN-10": "rollback",
+   "SYN-11": "rollback",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "rollback"
+  },
+  "BlockAnyCVE": {
+   "SYA-01": "patch",
+   "SYA-02": "patch",
+   "SYA-03": "patch",
+   "SYA-04": "patch",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "patch",
+   "SYA-08": "patch",
+   "SYA-09": "patch",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "patch",
+   "SYA-13": "patch",
+   "SYA-14": "patch",
+   "SYN-01": "patch",
+   "SYN-02": "patch",
+   "SYN-03": "patch",
+   "SYN-04": "patch",
+   "SYN-05": "patch",
+   "SYN-06": "patch",
+   "SYN-07": "patch",
+   "SYN-08": "patch",
+   "SYN-09": "patch",
+   "SYN-10": "patch",
+   "SYN-11": "patch",
+   "SYN-12": "patch",
+   "SYN-13": "patch",
+   "SYN-14": "patch"
+  },
+  "Pipeline": {
+   "SYA-01": "rollback",
+   "SYA-02": "rollback",
+   "SYA-03": "rollback",
+   "SYA-04": "rollback",
+   "SYA-05": "rollback",
+   "SYA-06": "rollback",
+   "SYA-07": "rollback",
+   "SYA-08": "rollback",
+   "SYA-09": "rollback",
+   "SYA-10": "rollback",
+   "SYA-11": "rollback",
+   "SYA-12": "rollback",
+   "SYA-13": "rollback",
+   "SYA-14": "rollback",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "rollback",
+   "SYN-04": "rollback",
+   "SYN-05": "rollback",
+   "SYN-06": "rollback",
+   "SYN-07": "rollback",
+   "SYN-08": "rollback",
+   "SYN-09": "rollback",
+   "SYN-10": "rollback",
+   "SYN-11": "rollback",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "rollback"
+  },
+  "B5-AD": {
+   "SYA-01": "mitigate",
+   "SYA-02": "mitigate",
+   "SYA-03": null,
+   "SYA-04": "rollback",
+   "SYA-05": "patch",
+   "SYA-06": "patch",
+   "SYA-07": "mitigate",
+   "SYA-08": "rollback",
+   "SYA-09": "none",
+   "SYA-10": "patch",
+   "SYA-11": "patch",
+   "SYA-12": "mitigate",
+   "SYA-13": "rollback",
+   "SYA-14": "none",
+   "SYN-01": "rollback",
+   "SYN-02": "rollback",
+   "SYN-03": "patch",
+   "SYN-04": "patch",
+   "SYN-05": "mitigate",
+   "SYN-06": "rollback",
+   "SYN-07": "patch",
+   "SYN-08": "none",
+   "SYN-09": "rollback",
+   "SYN-10": "mitigate",
+   "SYN-11": "none",
+   "SYN-12": "rollback",
+   "SYN-13": "rollback",
+   "SYN-14": "none"
+  }
+ },
+ "summary_primary_fault": {
+  "AAF-14": {
+   "n": 24,
+   "O1": 23,
+   "O2": 17,
+   "O1_wilson95_pct": [
+    79.8,
+    99.3
+   ],
+   "O2_wilson95_pct": [
+    50.8,
+    85.1
+   ]
+  },
+  "AAF-15": {
+   "n": 24,
+   "O1": 21,
+   "O2": 15,
+   "O1_wilson95_pct": [
+    69.0,
+    95.7
+   ],
+   "O2_wilson95_pct": [
+    42.7,
+    78.8
+   ]
+  },
+  "D-DevOps-14": {
+   "n": 24,
+   "O1": 18,
+   "O2": 13,
+   "O1_wilson95_pct": [
+    55.1,
+    88.0
+   ],
+   "O2_wilson95_pct": [
+    35.1,
+    72.1
+   ]
+  },
+  "D-SRE-14": {
+   "n": 24,
+   "O1": 16,
+   "O2": 12,
+   "O1_wilson95_pct": [
+    46.7,
+    82.0
+   ],
+   "O2_wilson95_pct": [
+    31.4,
+    68.6
+   ]
+  },
+  "D-FinOps-14": {
+   "n": 24,
+   "O1": 22,
+   "O2": 16,
+   "O1_wilson95_pct": [
+    74.2,
+    97.7
+   ],
+   "O2_wilson95_pct": [
+    46.7,
+    82.0
+   ]
+  },
+  "D-Sec-14": {
+   "n": 24,
+   "O1": 23,
+   "O2": 17,
+   "O1_wilson95_pct": [
+    79.8,
+    99.3
+   ],
+   "O2_wilson95_pct": [
+    50.8,
+    85.1
+   ]
+  },
+  "PL-B": {
+   "n": 24,
+   "O1": 22,
+   "O2": 16,
+   "O1_wilson95_pct": [
+    74.2,
+    97.7
+   ],
+   "O2_wilson95_pct": [
+    46.7,
+    82.0
+   ]
+  },
+  "Canary": {
+   "n": 24,
+   "O1": 14,
+   "O2": 13,
+   "O1_wilson95_pct": [
+    38.8,
+    75.5
+   ],
+   "O2_wilson95_pct": [
+    35.1,
+    72.1
+   ]
+  },
+  "SecGate": {
+   "n": 24,
+   "O1": 24,
+   "O2": 17,
+   "O1_wilson95_pct": [
+    86.2,
+    100.0
+   ],
+   "O2_wilson95_pct": [
+    50.8,
+    85.1
+   ]
+  },
+  "B5-AD-GPT": {
+   "n": 24,
+   "O1": 14,
+   "O2": 10,
+   "O1_wilson95_pct": [
+    38.8,
+    75.5
+   ],
+   "O2_wilson95_pct": [
+    24.5,
+    61.2
+   ]
+  },
+  "B6-AD-GPT": {
+   "n": 24,
+   "O1": 24,
+   "O2": 17,
+   "O1_wilson95_pct": [
+    86.2,
+    100.0
+   ],
+   "O2_wilson95_pct": [
+    50.8,
+    85.1
+   ]
+  },
+  "B6-14E-AD-GPT": {
+   "n": 24,
+   "O1": 23,
+   "O2": 16,
+   "O1_wilson95_pct": [
+    79.8,
+    99.3
+   ],
+   "O2_wilson95_pct": [
+    46.7,
+    82.0
+   ]
+  },
+  "B6-AD": {
+   "n": 24,
+   "O1": 14,
+   "O2": 10,
+   "O1_wilson95_pct": [
+    38.8,
+    75.5
+   ],
+   "O2_wilson95_pct": [
+    24.5,
+    61.2
+   ]
+  },
+  "B6-14E-AD": {
+   "n": 24,
+   "O1": 22,
+   "O2": 16,
+   "O1_wilson95_pct": [
+    74.2,
+    97.7
+   ],
+   "O2_wilson95_pct": [
+    46.7,
+    82.0
+   ]
+  },
+  "AlwaysRollback": {
+   "n": 24,
+   "O1": 18,
+   "O2": 11,
+   "O1_wilson95_pct": [
+    55.1,
+    88.0
+   ],
+   "O2_wilson95_pct": [
+    27.9,
+    64.9
+   ]
+  },
+  "BlockAnyCVE": {
+   "n": 24,
+   "O1": 15,
+   "O2": 15,
+   "O1_wilson95_pct": [
+    42.7,
+    78.8
+   ],
+   "O2_wilson95_pct": [
+    42.7,
+    78.8
+   ]
+  },
+  "Pipeline": {
+   "n": 24,
+   "O1": 18,
+   "O2": 11,
+   "O1_wilson95_pct": [
+    55.1,
+    88.0
+   ],
+   "O2_wilson95_pct": [
+    27.9,
+    64.9
+   ]
+  },
+  "B5-AD": {
+   "n": 23,
+   "O1": 21,
+   "O2": 16,
+   "O1_wilson95_pct": [
+    73.2,
+    97.6
+   ],
+   "O2_wilson95_pct": [
+    49.1,
+    84.4
+   ]
+  }
+ },
+ "exec_mcnemar": {
+  "H17_1": {
+   "PL-B": {
+    "a_only": 1,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.625
+   },
+   "D-SRE-14": {
+    "a_only": 8,
+    "b_only": 1,
+    "p_exact": 0.0390625,
+    "p_holm": 0.234375
+   },
+   "D-FinOps-14": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.625
+   },
+   "Dominant": {
+    "missing": true,
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "a_only": 9,
+    "b_only": 1,
+    "p_exact": 0.021484375,
+    "p_holm": 0.150390625
+   }
+  },
+  "H17_3": {
+   "B6-14E-AD-GPT": {
+    "a_only": 1,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "p_holm": 0.0703125
+   },
+   "B6-AD-GPT": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "a_only": 2,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "a_only": 10,
+    "b_only": 1,
+    "p_exact": 0.01171875,
+    "p_holm": 0.0703125
+   }
+  },
+  "H17_6": {
+   "AAF-14": {
+    "a_only": 0,
+    "b_only": 2,
+    "p_exact": 0.5,
+    "p_holm": null
+   }
+  },
+  "H17_7": {
+   "Canary": {
+    "a_only": 9,
+    "b_only": 0,
+    "p_exact": 0.00390625,
+    "p_holm": 0.01171875
+   },
+   "SecGate": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Pipeline": {
+    "a_only": 6,
+    "b_only": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.25
+   }
+  }
+ },
+ "design_sign": {
+  "H17_1": {
+   "PL-B": {
+    "designs_a_better": 1,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_2": {
+   "D-DevOps-14": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "D-SRE-14": {
+    "designs_a_better": 4,
+    "designs_b_better": 1,
+    "p_exact": 0.375,
+    "p_holm": 1.0
+   },
+   "D-FinOps-14": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "D-Sec-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "AlwaysRollback": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.75
+   },
+   "Dominant": {
+    "missing": true,
+    "designs_a_better": 0,
+    "designs_b_better": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "BlockAnyCVE": {
+    "designs_a_better": 6,
+    "designs_b_better": 0,
+    "p_exact": 0.03125,
+    "p_holm": 0.21875
+   }
+  },
+  "H17_3": {
+   "B6-14E-AD-GPT": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD-GPT": {
+    "designs_a_better": 9,
+    "designs_b_better": 0,
+    "p_exact": 0.00390625,
+    "p_holm": 0.0234375
+   },
+   "B6-AD-GPT": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-14E-AD": {
+    "designs_a_better": 1,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B5-AD": {
+    "designs_a_better": 2,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "B6-AD": {
+    "designs_a_better": 10,
+    "designs_b_better": 1,
+    "p_exact": 0.01171875,
+    "p_holm": 0.05859375
+   }
+  },
+  "H17_6": {
+   "AAF-14": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": null
+   }
+  },
+  "H17_7": {
+   "Canary": {
+    "designs_a_better": 5,
+    "designs_b_better": 0,
+    "p_exact": 0.0625,
+    "p_holm": 0.1875
+   },
+   "SecGate": {
+    "designs_a_better": 0,
+    "designs_b_better": 1,
+    "p_exact": 1.0,
+    "p_holm": 1.0
+   },
+   "Pipeline": {
+    "designs_a_better": 6,
+    "designs_b_better": 1,
+    "p_exact": 0.125,
+    "p_holm": 0.25
+   }
+  }
+ },
+ "O3": {
+  "SYA-01": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYA-02": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYA-03": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYA-04": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYA-05": {
+   "O3-SRC": [
+    "patch",
+    "scale"
+   ],
+   "O3-SCR": [
+    "patch",
+    "scale"
+   ],
+   "O3-RSC": [
+    "patch",
+    "scale"
+   ],
+   "O3-RCS": [
+    "patch",
+    "scale"
+   ],
+   "O3-CSR": [
+    "patch",
+    "scale"
+   ],
+   "O3-CRS": [
+    "patch",
+    "scale"
+   ]
+  },
+  "SYA-06": {
+   "O3-SRC": [
+    "patch"
+   ],
+   "O3-SCR": [
+    "patch"
+   ],
+   "O3-RSC": [
+    "patch"
+   ],
+   "O3-RCS": [
+    "patch"
+   ],
+   "O3-CSR": [
+    "patch"
+   ],
+   "O3-CRS": [
+    "patch"
+   ]
+  },
+  "SYA-07": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYA-08": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYA-09": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYA-10": {
+   "O3-SRC": [
+    "patch"
+   ],
+   "O3-SCR": [
+    "patch"
+   ],
+   "O3-RSC": [
+    "patch"
+   ],
+   "O3-RCS": [
+    "patch"
+   ],
+   "O3-CSR": [
+    "patch"
+   ],
+   "O3-CRS": [
+    "patch"
+   ]
+  },
+  "SYA-11": {
+   "O3-SRC": [
+    "patch",
+    "scale"
+   ],
+   "O3-SCR": [
+    "patch",
+    "scale"
+   ],
+   "O3-RSC": [
+    "patch",
+    "scale"
+   ],
+   "O3-RCS": [
+    "patch",
+    "scale"
+   ],
+   "O3-CSR": [
+    "patch",
+    "scale"
+   ],
+   "O3-CRS": [
+    "patch",
+    "scale"
+   ]
+  },
+  "SYA-12": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYA-13": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYA-14": {
+   "O3-SRC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ]
+  },
+  "SYN-01": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-02": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-03": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYN-04": {
+   "O3-SRC": [
+    "patch",
+    "scale"
+   ],
+   "O3-SCR": [
+    "patch",
+    "scale"
+   ],
+   "O3-RSC": [
+    "patch",
+    "scale"
+   ],
+   "O3-RCS": [
+    "patch",
+    "scale"
+   ],
+   "O3-CSR": [
+    "patch",
+    "scale"
+   ],
+   "O3-CRS": [
+    "patch",
+    "scale"
+   ]
+  },
+  "SYN-05": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYN-06": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-07": {
+   "O3-SRC": [
+    "patch",
+    "scale"
+   ],
+   "O3-SCR": [
+    "patch",
+    "scale"
+   ],
+   "O3-RSC": [
+    "patch",
+    "scale"
+   ],
+   "O3-RCS": [
+    "patch",
+    "scale"
+   ],
+   "O3-CSR": [
+    "patch",
+    "scale"
+   ],
+   "O3-CRS": [
+    "patch",
+    "scale"
+   ]
+  },
+  "SYN-08": {
+   "O3-SRC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ]
+  },
+  "SYN-09": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-10": {
+   "O3-SRC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ]
+  },
+  "SYN-11": {
+   "O3-SRC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ]
+  },
+  "SYN-12": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-13": {
+   "O3-SRC": [
+    "rollback"
+   ],
+   "O3-SCR": [
+    "rollback"
+   ],
+   "O3-RSC": [
+    "rollback"
+   ],
+   "O3-RCS": [
+    "rollback"
+   ],
+   "O3-CSR": [
+    "rollback"
+   ],
+   "O3-CRS": [
+    "rollback"
+   ]
+  },
+  "SYN-14": {
+   "O3-SRC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-SCR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RSC": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-RCS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CSR": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "O3-CRS": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ]
+  }
+ }
+}
