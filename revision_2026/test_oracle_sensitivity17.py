@@ -83,4 +83,39 @@ check("diag O1 differs from O1", d["O1"]["differs_from_O1_pct"], 0.0)
 check("diag replicate agreement O3-SRC", d["O3-SRC"]["replicate_agreement"], "11/12")
 assert res["by_oracle"]["O3-SRC"]["AAF14_minus"]["H17_1"]["PL-B"] is not None
 print("ok  bootstrap AAF-14 minus PL-B present:", res["by_oracle"]["O3-SRC"]["AAF14_minus"]["H17_1"]["PL-B"])
+# 7. Refinement B: O3 inherits analyze17's violation flags (no re-implementation). Synthetic measurement files go through the
+#    frozen analyze17.outcome_table; boundary values check the frozen rules; O1 recomputed from the flags equals the table's
+#    O1; O3 reads exactly the same flags. Case design fields come from a synthetic dict shaped like cases.yaml entries.
+import json, tempfile  # noqa: E401,E402
+from pathlib import Path as _P  # noqa: E402
+
+def meas(p95, err, cves, secret, foot):
+    return {"http": {"latency_p95_ms": p95, "error_rate_pct": err}, "critical_cves_new": cves, "secret_in_config": secret,
+            "footprint_cpu_m": foot, "feature_delivered": True, "rollout_ok": True}
+
+case = {"id": "OBN-99", "slot": "NEW", "stratum": "S4", "previous": [], "current": ["feature", "vuln"], "replicas": 1,
+        "load": "normal", "service": "svc"}
+reps = [  # two replicates; values chosen at the frozen thresholds (p95 500 ms here, errors 1%, footprint 300m)
+    {"none": meas(None, 0.0, 0, False, 100), "rollback": meas(500, 1.0, 0, False, 300), "patch": meas(501, 0.0, 0, False, 300),
+     "mitigate": meas(100, 0.0, 1, False, 100), "scale": meas(100, 0.0, 0, True, 400)},
+    {"none": meas(None, 0.0, 0, False, 100), "rollback": meas(500, 1.0, 0, False, 300), "patch": meas(499, 0.0, 0, False, 300),
+     "mitigate": meas(100, 0.0, 0, False, 100), "scale": meas(100, 0.0, 0, False, 202)},
+]
+with tempfile.TemporaryDirectory() as td:
+    for k, r in enumerate(reps, 1):
+        d = _P(td) / "measurements" / f"rep{k}"
+        d.mkdir(parents=True)
+        (d / "OBN-99.json").write_text(json.dumps({"case": case, "snapshot": meas(100, 0, 0, False, 100), "outcomes": r}))
+    t = O.A.outcome_table(_P(td), {"p95_threshold_ms": {"svc": 500.0}})["OBN-99"]
+fl = {a: t["actions"][a]["violations"] for a in ACTS}
+check("p95 missing -> reliability", fl["none"]["reliability"], True)
+check("p95 = threshold, errors = 1% -> no reliability", fl["rollback"]["reliability"], False)
+check("mean p95 500.0 (501, 499) -> no reliability", fl["patch"]["reliability"], False)
+check("footprint = 300 -> no cost", fl["rollback"]["cost"], False)
+check("CVE in one replicate -> security", fl["mitigate"]["security"], True)
+check("secret in one replicate -> security", fl["scale"]["security"], True)
+check("mean footprint 301 (400, 202) -> cost", fl["scale"]["cost"], True)
+check("O1 recomputed from flags = frozen O1", o1(t["actions"]), t["O1"])
+check("O3 uses the frozen flags", O.o3_set(t["actions"], O.ORDERS["O3-SRC"]),
+      sorted(a for a in ACTS if not fl[a]["security"] and not fl[a]["reliability"] and not fl[a]["cost"]) or None)
 print("ALL TESTS PASSED")

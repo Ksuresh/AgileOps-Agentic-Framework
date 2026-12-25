@@ -1,6 +1,7 @@
 # Amendment 22 (DRAFT for author review): oracle sensitivity to governance preferences
 
-Status: draft, 25 Dec 2026. Not yet part of PROTOCOL.md. On approval it is appended to PROTOCOL.md unchanged, with the
+Status: draft revision 2, 25 Dec 2026 (revision 1: commit 8f55b32; revised after the author's review: Study 18 extension
+and refinements A–D). Not yet part of PROTOCOL.md. On approval it is appended to PROTOCOL.md unchanged, with the
 freeze commit recorded, before any Study 17 decision is scored.
 
 ## 1. Nature and timing
@@ -31,7 +32,9 @@ over-provisioned footprint, healthy latency, and a previous release that is also
 (Illustrative, not Study 17 data.)
 
 - O1 accepts patch and scale equally.
-- O2, which prefers the lower footprint among O1 actions, would prefer scale, leaving the vulnerability in place.
+- O2 first prefers O1 actions that keep the feature, then the lower footprint. **Assuming patch and scale both keep the
+  feature** (as in this example, where both run the current release), O2 would prefer scale, leaving the vulnerability
+  in place. If only one of them kept the feature, O2 would prefer that one regardless of footprint.
 - The combined action patch + scale is not in the measured action space.
 
 **The distinction behind this amendment:**
@@ -53,10 +56,18 @@ v(a) = (v_S(a), v_R(a), v_C(a)):
 - v_R is the reliability violation;
 - v_C is the resource-footprint violation, used as a cost proxy.
 
-Each is computed exactly as for O1 (outcome_study/analyze17.py, `outcome_table`, unchanged):
-- **Reliability:** mean p95 over replicates above the service's calibrated threshold, or mean error rate above 1%.
-- **Security:** critical CVEs above the stable image, or an exposed secret, in either replicate.
-- **Cost:** mean CPU footprint above 300m.
+The O3 code does not recompute these flags. It reads the `violations` field that the frozen
+outcome_study/analyze17.py `outcome_table` produces for O1, so O1 and O3 use identical flags by construction.
+Mechanically verified against that implementation (revision_2026/test_oracle_sensitivity17.py, section 7, synthetic
+measurement files passed through the frozen function, boundary values included):
+- **Reliability:** the mean over replicates of p95 is strictly above the service's calibrated threshold
+  (calibration `p95_threshold_ms` for that service), **or** the mean error rate is strictly above 1%, **or** p95 is missing
+  (no successful response measured). p95 exactly at the threshold and errors of exactly 1% are not violations.
+- **Security:** in **either** replicate, critical CVEs above the stable image (`critical_cves_new` = max(0, critical CVEs
+  of the running image − those of the stable image)) **or** a secret-like value in the runtime configuration.
+- **Cost:** the mean over replicates of the CPU footprint is strictly above 300m. The footprint is replicas × CPU
+  request (outcome_study/testbed.py), i.e. **provisioned** CPU, not measured usage or spend.
+- O1 recomputed from these flags equals the frozen O1 (verified in the same test).
 
 O1 (unchanged) is O1 = argmin over a of [v_S(a) + v_R(a) + v_C(a)].
 
@@ -95,9 +106,12 @@ Everything below is reported per application and pooled, for two populations:
 - all cases.
 
 The reports:
-1. **Accuracy** of every decider under O1, O2 and each of the six O3 oracles, with counts and Wilson intervals.
+1. **Accuracy** of every decider under O1, O2 and each of the six O3 oracles, with counts and Wilson intervals. The
+   Wilson intervals are kept for consistency with existing reporting; they are **execution-level descriptive intervals
+   that do not account for within-design dependence**.
 2. **Paired differences:** AAF-14 minus each comparator of the registered families, under each oracle, with
-   design-cluster bootstrap 95% intervals (`analyze17.design_bootstrap`, unchanged, seed 1717). The families are:
+   design-cluster bootstrap 95% intervals (`analyze17.design_bootstrap`, unchanged, seed 1717). **Design-cluster
+   intervals are the principal basis for interpreting comparative differences.** The families are:
    - H17.1: PL-B;
    - H17.2: experts and fixed policies;
    - H17.3: LLM deciders;
@@ -124,6 +138,17 @@ The reports:
 ## 5. Alignment of decider priorities with the oracles (disclosure)
 Some deciders' internal priorities resemble one ordering, which could favour them under that oracle by construction.
 Alignment is approximate and does not mean equivalence. The assessments below are read from the frozen implementations.
+
+Two kinds of alignment are distinguished:
+- **Prioritises a domain:** the decider sees all domains and ranks one above the others (for example AAF's R2, security
+  over cost).
+- **Observes only a domain:** the decider sees one domain's evidence and nothing else (single-domain experts, Canary,
+  SecGate, BlockAnyCVE). Such a decider is **not** equivalent to the oracle that puts that domain first: the oracle still
+  ranks the remaining domains when the first one ties, while the decider cannot see them.
+
+The frozen action mappings (SecGate's block scored as rollback; BlockAnyCVE's "Patch or block release" scored as patch)
+are unchanged. They are abstractions of real operational policies, which may block, quarantine or patch in ways the
+five-action space does not represent.
 
 **AAF v1.4.** Its frozen rule text (agentic_experiments/rules_v14.py) reads:
 
@@ -154,15 +179,15 @@ Alignment is approximate and does not mean equivalence. The assessments below ar
 |---|---|---|
 | PL-B | Release regression or restarts → rollback; else security → patch; else reliability → mitigate; else cost → scale (revision_2026/priority_list.py) | O3-RSC for release-caused faults; O3-SRC for pre-existing reliability faults |
 | PL | As PL-B, but rolls back after any recent release with material reliability | O3-RSC |
-| D-DevOps-14, D-SRE-14 | v1.4 on the deployment or SRE evidence block only (outcome_study/decide17.py) | Reliability-first orderings (O3-RSC, O3-RCS); sees no security or cost evidence |
-| D-Sec-14 | v1.4 on the security block only | Security-first (O3-SRC, O3-SCR) |
-| D-FinOps-14 | v1.4 on the FinOps block only | Cost-first (O3-CSR, O3-CRS) |
+| D-DevOps-14, D-SRE-14 | v1.4 on the deployment or SRE evidence block only (outcome_study/decide17.py) | Observes reliability only; nearest O3-RSC, O3-RCS, not equivalent |
+| D-Sec-14 | v1.4 on the security block only | Observes security only; nearest O3-SRC, O3-SCR, not equivalent |
+| D-FinOps-14 | v1.4 on the FinOps block only | Observes cost only; nearest O3-CSR, O3-CRS, not equivalent |
 | Dominant | Acts on the single most severe domain (orchestrator/decision_baselines.py) | No fixed ordering |
-| BlockAnyCVE | Any finding, critical or not → "Patch or block release" (scored as patch); else observe | Security-first |
+| BlockAnyCVE | Any finding, critical or not → "Patch or block release" (scored as patch); else observe | Observes security only |
 | AlwaysRollback, AlwaysNone | Constant action | None |
-| Canary | Reliability checks only → rollback | Reliability-first; ignores security and cost |
-| SecGate | Critical CVE or secret → block (scored as rollback) | Security-first; ignores reliability and cost |
-| Pipeline | SecGate, then Canary | O3-SRC with cost ignored |
+| Canary | Reliability checks only → rollback | Observes reliability only |
+| SecGate | Critical CVE or secret → block (scored as rollback) | Observes security only |
+| Pipeline | SecGate, then Canary | Prioritises security over reliability; does not observe cost |
 | WSM, WSM-bonus | Weighted sum (compensatory) | No strict ordering |
 | LLM deciders | Depend on the supplied instructions and model reasoning | Not assessable in advance |
 | LODO-*, ablations | v1.4 with one evidence block or rule removed | As v1.4, minus the removed domain or rule |
@@ -199,11 +224,52 @@ together with this alignment, and is not presented as evidence of general superi
 | New confirmatory hypotheses or significance tests | Not approved |
 | Changes to AAF, comparators or the action space | Not approved |
 | Retrospective Studies 9–16 analysis | Approved in principle, labelled post hoc |
+| Six oracles applied to Study 18 arms; descriptive wrapper | Approved |
+| Re-running Study 18 significance tests under O3; additional LLM runs | Not approved / not required |
 
-## 9. Open item for the author
-**Study 18.** Study 18 scores its arms against Study 17's outcome table (outcome_study/analyze18.py, O1 field). Should
-the six oracles also be reported for the Study 18 arms (NONE, PLAY-S, PLAY-G, AGENT, AAF-GATE, ALL)?
+## 9. Study 18 extension (approved by the author, 25 Dec)
+Study 18 scores its arms against Study 17's outcome table, so the same evaluation dependency exists there. The six
+oracles are therefore also applied to the existing Study 18 recommendations. **No new LLM calls, investigation runs or
+decision runs:** only the evaluation of existing recommendations changes.
 
-- **If yes:** a separate wrapper runs analyze18.py unchanged, with the O1 field replaced by each O3 set, writing to a
-  separate output folder. This would be specified in this amendment before freezing.
-- **If no:** the paper states that the oracle sensitivity analysis covers Study 17 only.
+**Method.** A separate descriptive wrapper (revision_2026/oracle_sensitivity18.py) re-scores the existing rows using the
+frozen Study 18 conventions copied from outcome_study/analyze18.py:
+- rows with an error are skipped;
+- each arm's action per variant is the majority of its runs (`analyze17.maj_state`);
+- AAF-GATE takes AGENT's action where its gate fired and NONE's action otherwise;
+- a design is the Study 17 application-design (NEW and ANCHOR executions with all their variants);
+- the clean population is the registered H, S and C variants;
+- paired differences are D(d) summed per design over the variants, with the 10,000-resample design-cluster bootstrap
+  (seed 1818) used for H18.3.
+
+analyze18.py itself is not edited and its significance tests are not re-run under the new oracles.
+
+**Recalculated under each oracle (O1 and the six O3):**
+
+| Metric | Recalculated? |
+|---|---|
+| Decision accuracy per arm, per variant type and on the clean population (rules v14, v15, PL-B) | Yes |
+| Paired accuracy differences (rule v14, clean population): AGENT − PLAY-S (agentic vs deterministic playbook); AAF-GATE − AGENT (selective invocation); AAF-GATE − NONE (selective evidence recovery); ALL − PLAY-S, ALL − PLAY-G, ALL − AGENT, ALL − AAF-GATE (remaining recovery opportunity vs each bounded arm) | Yes, with design-cluster intervals |
+| Clean-to-attacked accuracy degradation, attacks A1–A4 | Yes |
+| Correct-to-incorrect transitions under attack | Yes |
+| Evidence recovery, gate activation, tool calls, tokens, latency | No (oracle independent) |
+| Frozen-action integrity, explanation faithfulness | No (oracle independent) |
+| Hypothesis tests, p-values | No |
+| Study validity or success criteria | No |
+
+**Consistency safeguard.** The wrapper's O1 results must equal the unchanged analyze18.py output (analysis18.json) on
+every quantity both compute: accuracy counts per arm, variant type and rule; attack counts; and the H18.3 difference and
+interval. Any mismatch aborts the wrapper without writing results. Tested on a synthetic Study 18 folder
+(revision_2026/test_oracle_sensitivity18.py): the check passes on agreement, aborts on a deliberate mismatch, and O3
+re-scoring matches hand-computed values; the output contains no p-values.
+
+**Interpretation limit.** These results show whether the value of additional evidence depends on the governance
+preference used to judge it. They are **not** evidence that an agent can select the appropriate governance priority
+itself; that is a separate research question, not addressed here.
+
+## 10. Freeze and closure
+- On the author's approval of this revision, this text is appended to PROTOCOL.md unchanged, with the commit that
+  freezes revision_2026/oracle_sensitivity17.py, oracle_sensitivity18.py and both test files.
+- The oracle code is then not edited. Neither wrapper is run until the decisions exist.
+- This closes the methodological refinement workstream. Further amendments follow standing rule 8 only (implementation
+  defect, protocol violation or data-integrity problem).
