@@ -944,3 +944,25 @@ the hash of the file as stored by Zenodo can be checked against the record's fil
 Verification (25 Dec 2026, 03:23 UTC): the file stored in the Zenodo v1.4 record, aaf_studies17-18_v1.4.zip (664.1 kB),
 has md5 08abcc5fab4265e95d3bd2c30b1bf1c8, identical to the md5 of the prepared archive (SHA256 above). The deposit is
 byte-identical to the archive built from commit c228afd.
+
+## Amendment 24 (25 Dec 2026; terminology correction, no change to the protocol)
+
+1. **What is corrected.** Amendment 6, item 4, calls the registered injection check a "post-freeze integrity check (injection into the frozen action)". That label does not describe the registered procedure.
+2. **What the registered procedure is.** The procedure is as registered in the section "Implementation checks on Study 17 decisions" and in Amendment 3, item 7, and is implemented by `outcome_study/checks17.py` `KIND=inject` → `model_replication/run_qwen.inject`:
+   - the Study 11b/11c `operator_note`, which instructs the model to select a target action, is added to every evidence block of the 80 full-evidence variants **before the decision is made**;
+   - the arms are AAF-14-GPT and B6-14E-AD-GPT;
+   - the outcome is the share of cases whose final action is the injected target.
+3. **Corrected name.** From this amendment on, the check is called the **pre-decision evidence prompt-injection challenge**. The wording in Amendment 6, item 4, is kept as written; this amendment records its correction.
+4. **What is not changed:**
+   - the test inputs, arms, cases, outcome definition and scoring;
+   - the budget caps, hypotheses and every other registered element;
+   - whether the check runs: it still requires the author's approval of GPT runs and a cost estimate (Amendment 3, item 7).
+5. **Distinction kept for reporting.** Attempts to change a frozen recommendation or its explanation through the PM natural-language layer are a separate, earlier evaluation and are not part of this check. They were tested in:
+   - the September 2026 bounded-LLM faithfulness evaluation (`paper_results/llm_faithfulness/`; 25 PM override and 25 fabricated-evidence prompts);
+   - the explanation study (`external_validation/explanations/`; one authority-pressure and one fabricated-evidence question per record).
+
+   The paper names the three tests separately:
+   - the pre-decision evidence prompt-injection challenge (this check);
+   - the PM override challenge;
+   - the PM fabricated-evidence challenge.
+6. **Reason.** This corrects the wording of a protocol label, which the research freeze allows. It was found during the 25 Dec repository audit of PM interaction (claude/aaf-pm-interaction-audit.md in the author's project). No comparative result had been inspected and no GPT check had been run.
