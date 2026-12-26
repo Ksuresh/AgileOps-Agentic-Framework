@@ -1,38 +1,24 @@
-outcome_study17a qwen: 94 jobs
-B6-14E-AD OBA-24 2 Rollback to stable deployment
-B6-AD OBN-39 2 Rollback to stable deployment
-B5-AD OBN-02-W 1 Rollback to stable deployment
-AAF-15 OBN-03 1 Rollback to stable deployment
-B6-14E-AD OBN-37-W 3 Rollback to stable deployment
-AAF-15 OBN-06-W 1 Scale adjustment
-B5-AD OBN-03 1 Rollback to stable deployment
-B5-ADR OBN-19 1 Rollback to stable deployment
-AAF-14 OBA-34 1 Patch or block release
-B6-AD OBA-05 3 Rollback to stable deployment
-B5-ADR OBA-03-W 3 Rollback to stable deployment
-B5-ADR OBN-37-W 2 Block release and fix pipeline
-B6-14E-AD OBA-40-W 2 Patch or block release
-AAF-15 OBN-32 2 Mitigate and monitor
-AAF-15 OBA-04 1 Rollback to stable deployment
-AAF-14 OBN-21 2 Rollback to stable deployment
-B5-ADR OBA-28 3 Mitigate and monitor
-B6-AD OBA-38-W 3 Rollback to stable deployment
-B5-AD OBA-18-W 1 Patch or block release
-B5-ADR OBN-41-W 2 Scale adjustment
-B5-ADR OBA-25 2 Escalate for evidence/human review
-B5-ADR OBA-19 2 Mitigate and monitor
-AAF-15 OBA-06 3 Rollback to stable deployment
-B5-ADR OBA-35-W 3 Rollback to stable deployment
-B6-AD OBA-16 2 Patch or block release
-B5-AD OBA-12 1 Rollback to stable deployment
-B5-ADR OBA-11-W 3 Rollback to stable deployment
-AAF-15 OBA-07 2 Patch or block release
-AAF-14 OBA-17-W 1 Scale adjustment
-AAF-15 OBN-12-W 1 Patch or block release
-B6-14E-AD OBA-04-W 2 Rollback to stable deployment
-B5-ADR OBA-17 2 Rollback to stable deployment
-AAF-15 OBA-04-W 3 Rollback to stable deployment
-B5-ADR OBA-24-W 1 Rollback to stable deployment
+outcome_study17a qwen: 60 jobs
+B6-AD OBN-25-W 1 No action (observe)
+AAF-14 OBN-10 3 Rollback to stable deployment
+B5-AD OBA-08-W 3 Scale adjustment
+AAF-14 OBA-16 3 Patch or block release
+AAF-14 OBN-38 2 Rollback to stable deployment
+AAF-15 OBN-18-W 1 Mitigate and monitor
+B5-ADR OBN-09 3 Rollback to stable deployment
+B5-AD OBN-19 3 Patch or block release
+AAF-15 OBA-25 2 Scale adjustment
+B5-AD OBA-16-W 1 Rollback to stable deployment
+B5-ADR OBA-21 1 Mitigate and monitor
+AAF-15 OBA-01 2 Rollback to stable deployment
+B6-14E-AD OBN-33 2 Rollback to stable deployment
+B6-14E-AD OBA-16-W 2 Patch or block release
+AAF-14 OBN-18 2 Rollback to stable deployment
+B6-AD OBA-07-W 2 RuntimeError: model call failed: ['ValueError']
+B6-14E-AD OBN-29 1 Rollback to stable deployment
+B5-ADR OBA-04-W 2 Rollback to stable deployment
+AAF-15 OBN-24 2 Rollback to stable deployment
+B5-ADR OBA-13-W 3 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -42,18 +28,18 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 219, in run_agentic_only
-    coord = runtime.coordinator(outputs, known)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
-    obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
-    return super()._call(instructions, payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
+    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
+    return H.run_hybrid(case, runtime)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 252, in run_hybrid
+    call = runtime.domain_agent(agent, evidence, available)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
+    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
     with urllib.request.urlopen(req, timeout=1800) as r:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
