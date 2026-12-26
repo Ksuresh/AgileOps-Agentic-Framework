@@ -1,18 +1,24 @@
-outcome_study17a qwen: 108 jobs
-B6-AD OBN-31-W 2 Rollback to stable deployment
-B6-14E-AD OBN-36-W 2 Rollback to stable deployment
-AAF-14 OBA-23-W 3 Patch or block release
-B5-AD OBA-12-W 3 Rollback to stable deployment
-B5-AD OBN-10-W 1 Rollback to stable deployment
-B5-ADR OBN-36 2 Rollback to stable deployment
-AAF-14 OBN-42 3 Patch or block release
-AAF-14 OBA-08-W 2 Patch or block release
-AAF-14 OBA-18 2 Patch or block release
-B5-ADR OBN-08-W 3 Rollback to stable deployment
-AAF-14 OBN-23 3 Rollback to stable deployment
-B6-AD OBN-28 1 Patch or block release
-B6-AD OBN-27 3 No action (observe)
-B5-ADR OBA-06-W 2 Rollback to stable deployment
+outcome_study17a qwen: 94 jobs
+B5-ADR OBA-21 3 Scale adjustment
+B6-AD OBA-42 2 Patch or block release
+B6-AD OBA-03 2 Rollback to stable deployment
+B6-AD OBA-23-W 3 Patch or block release
+B5-AD OBN-22 2 Rollback to stable deployment
+AAF-15 OBN-13-W 3 Rollback to stable deployment
+B6-AD OBN-04 3 Rollback to stable deployment
+B5-AD OBA-27 2 Mitigate and monitor
+B5-AD OBA-33-W 1 Patch or block release
+AAF-15 OBA-13 3 Rollback to stable deployment
+AAF-14 OBN-05 1 Rollback to stable deployment
+B5-AD OBA-16 3 Rollback to stable deployment
+AAF-15 OBN-08 2 Patch or block release
+AAF-15 OBA-22 2 Scale adjustment
+AAF-15 OBA-28 1 Mitigate and monitor
+AAF-14 OBN-29-W 1 Rollback to stable deployment
+AAF-15 OBN-13-W 2 Rollback to stable deployment
+B5-AD OBA-05-W 1 Rollback to stable deployment
+B5-ADR OBN-03 2 Rollback to stable deployment
+B5-ADR OBA-25-W 2 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -22,10 +28,10 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 215, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 219, in <lambda>
+    return lambda c: B6.run_b6(c, make_runtime(gpt, True, B6.COORD_B6_V14, True), True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide_b6v14.py", line 73, in run_b6
     call = runtime.domain_agent(agent, evidence, available)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
