@@ -1,15 +1,74 @@
-outcome_study17b qwen: 123 jobs
-B5-AD SSN-06-W 2 Rollback to stable deployment
-AAF-14 SSN-13 3 Patch or block release
-B6-14E-AD SSA-28 3 Patch or block release
-B6-14E-AD SSA-03-W 2 Rollback to stable deployment
-B5-ADR SSN-36-W 2 No action (observe)
-B5-ADR SSN-22 3 Rollback to stable deployment
-B6-14E-AD SSN-23 1 Patch or block release
-B5-ADR SSA-12-W 2 Rollback to stable deployment
-AAF-15 SSN-33-W 3 Patch or block release
-B5-AD SSN-17 3 Rollback to stable deployment
-B6-14E-AD SSA-01 2 Rollback to stable deployment
-B5-ADR SSN-35 1 Rollback to stable deployment
-AAF-15 SSN-09 1 Patch or block release
-B5-AD SSA-01-W 3 Rollback to stable deployment
+outcome_study17b qwen: 109 jobs
+B6-AD SSA-12 1 Patch or block release
+B6-AD SSN-36-W 1 RuntimeError: model call failed: ['ValueError']
+B6-14E-AD SSN-34 2 Patch or block release
+B6-AD SSN-11 1 Patch or block release
+B5-ADR SSA-25 1 Escalate for evidence/human review
+B6-AD SSA-35-W 2 Rollback to stable deployment
+B5-AD SSA-09 3 Rollback to stable deployment
+B5-AD SSN-29-W 1 Rollback to stable deployment
+AAF-15 SSN-15-W 3 Patch or block release
+B6-14E-AD SSA-11 1 Patch or block release
+B6-14E-AD SSA-05-W 1 RuntimeError: model call failed: ['ValueError']
+AAF-14 SSA-10-W 3 Rollback to stable deployment
+B6-14E-AD SSA-11-W 2 Patch or block release
+B6-14E-AD SSN-39-W 1 Rollback to stable deployment
+AAF-14 SSN-31-W 2 Rollback to stable deployment
+B5-ADR SSA-15-W 3 Patch or block release
+B5-AD SSN-28 2 Scale adjustment
+B5-AD SSA-19 2 Patch or block release
+AAF-14 SSN-17-W 1 Rollback to stable deployment
+Traceback (most recent call last):
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
+    main()
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 284, in main
+    row = one(job)
+          ^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
+    res = fns[arm](v)
+          ^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 219, in <lambda>
+    return lambda c: B6.run_b6(c, make_runtime(gpt, True, B6.COORD_B6_V14, True), True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide_b6v14.py", line 73, in run_b6
+    call = runtime.domain_agent(agent, evidence, available)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
+    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
+    return super()._call(instructions, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
+    with urllib.request.urlopen(req, timeout=1800) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1390, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1365, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1443, in getresponse
+    response.begin()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 337, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 298, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 718, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
