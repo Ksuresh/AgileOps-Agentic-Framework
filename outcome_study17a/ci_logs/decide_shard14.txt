@@ -1,27 +1,21 @@
-outcome_study17a qwen: 90 jobs
-B6-AD OBA-14 3 Patch or block release
-B6-AD OBA-39 1 Patch or block release
-AAF-14 OBA-06 1 Rollback to stable deployment
-AAF-15 OBA-33-W 2 Patch or block release
+outcome_study17a qwen: 68 jobs
 B5-ADR OBN-24 1 RuntimeError: model call failed: ['ValueError']
-AAF-14 OBN-36-W 2 Rollback to stable deployment
-B5-ADR OBA-14 2 Rollback to stable deployment
-AAF-15 OBN-04 2 Mitigate and monitor
-B6-14E-AD OBN-31-W 2 Rollback to stable deployment
-B5-ADR OBN-17-W 2 Rollback to stable deployment
-AAF-14 OBA-08 2 Patch or block release
-B5-ADR OBN-01 3 Rollback to stable deployment
-B5-ADR OBA-35 2 Rollback to stable deployment
-B5-AD OBA-34 1 Rollback to stable deployment
-B5-ADR OBN-02-W 2 Rollback to stable deployment
-AAF-14 OBA-02-W 1 Mitigate and monitor
-B5-ADR OBA-42 1 Patch or block release
-B6-AD OBA-39 2 Patch or block release
-AAF-14 OBA-23 3 Patch or block release
-B6-14E-AD OBN-14 3 Patch or block release
-AAF-14 OBN-27-W 2 Mitigate and monitor
-B5-ADR OBN-34-W 1 Rollback to stable deployment
-AAF-15 OBA-12-W 1 Patch or block release
+AAF-14 OBA-09-W 1 Rollback to stable deployment
+B5-AD OBN-38 3 Rollback to stable deployment
+B5-AD OBN-42-W 1 Rollback to stable deployment
+AAF-14 OBA-10-W 2 Rollback to stable deployment
+AAF-14 OBA-13-W 1 Rollback to stable deployment
+B6-AD OBA-14-W 3 RuntimeError: model call failed: ['ValueError']
+AAF-14 OBA-23 2 Patch or block release
+B6-14E-AD OBN-17-W 1 Rollback to stable deployment
+B6-14E-AD OBN-28 2 RuntimeError: model call failed: ['ValueError']
+B6-14E-AD OBN-17-W 2 Rollback to stable deployment
+AAF-15 OBN-32-W 2 Mitigate and monitor
+AAF-14 OBA-15 3 Mitigate and monitor
+B5-AD OBA-39-W 3 Mitigate and monitor
+B5-ADR OBN-25-W 3 Rollback to stable deployment
+AAF-14 OBA-29 1 Mitigate and monitor
+B5-ADR OBA-32 3 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -31,18 +25,18 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
-    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
-    return H.run_hybrid(case, runtime)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 266, in run_hybrid
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
+    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 219, in run_agentic_only
     coord = runtime.coordinator(outputs, known)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
     obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
+    return super()._call(instructions, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
     with urllib.request.urlopen(req, timeout=1800) as r:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
