@@ -1,20 +1,78 @@
-outcome_study17a qwen: 109 jobs
-B6-AD OBN-08-W 2 Rollback to stable deployment
-B6-AD OBA-15 1 No action (observe)
-B6-14E-AD OBA-32 3 Rollback to stable deployment
-B6-AD OBN-27 1 Rollback to stable deployment
-B6-14E-AD OBA-10 1 Rollback to stable deployment
-B5-AD OBA-13-W 1 Patch or block release
-B6-14E-AD OBA-27-W 3 Rollback to stable deployment
-B5-AD OBN-15-W 3 Rollback to stable deployment
-B5-AD OBA-08-W 1 Patch or block release
-B6-14E-AD OBN-11-W 1 Rollback to stable deployment
-AAF-15 OBA-11 1 Mitigate and monitor
-AAF-15 OBA-27-W 2 Mitigate and monitor
-AAF-14 OBN-31 1 Rollback to stable deployment
-B6-AD OBN-06 2 Patch or block release
-B6-AD OBN-16 1 Patch or block release
-AAF-14 OBN-37-W 2 Rollback to stable deployment
-AAF-14 OBA-12-W 1 Rollback to stable deployment
-AAF-14 OBA-11-W 2 Rollback to stable deployment
-B6-14E-AD OBN-24-W 2 Rollback to stable deployment
+outcome_study17a qwen: 90 jobs
+B6-AD OBA-14 3 Patch or block release
+B6-AD OBA-39 1 Patch or block release
+AAF-14 OBA-06 1 Rollback to stable deployment
+AAF-15 OBA-33-W 2 Patch or block release
+B5-ADR OBN-24 1 RuntimeError: model call failed: ['ValueError']
+AAF-14 OBN-36-W 2 Rollback to stable deployment
+B5-ADR OBA-14 2 Rollback to stable deployment
+AAF-15 OBN-04 2 Mitigate and monitor
+B6-14E-AD OBN-31-W 2 Rollback to stable deployment
+B5-ADR OBN-17-W 2 Rollback to stable deployment
+AAF-14 OBA-08 2 Patch or block release
+B5-ADR OBN-01 3 Rollback to stable deployment
+B5-ADR OBA-35 2 Rollback to stable deployment
+B5-AD OBA-34 1 Rollback to stable deployment
+B5-ADR OBN-02-W 2 Rollback to stable deployment
+AAF-14 OBA-02-W 1 Mitigate and monitor
+B5-ADR OBA-42 1 Patch or block release
+B6-AD OBA-39 2 Patch or block release
+AAF-14 OBA-23 3 Patch or block release
+B6-14E-AD OBN-14 3 Patch or block release
+AAF-14 OBN-27-W 2 Mitigate and monitor
+B5-ADR OBN-34-W 1 Rollback to stable deployment
+AAF-15 OBA-12-W 1 Patch or block release
+Traceback (most recent call last):
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
+    main()
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 284, in main
+    row = one(job)
+          ^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
+    res = fns[arm](v)
+          ^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
+    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
+    return H.run_hybrid(case, runtime)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 266, in run_hybrid
+    coord = runtime.coordinator(outputs, known)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
+    obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
+    with urllib.request.urlopen(req, timeout=1800) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1390, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1365, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1443, in getresponse
+    response.begin()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 337, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 298, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 718, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
