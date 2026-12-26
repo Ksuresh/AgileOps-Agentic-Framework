@@ -1,19 +1,21 @@
-outcome_study17a qwen: 85 jobs
-B6-14E-AD OBA-14 2 Escalate for evidence/human review
-B5-ADR OBA-32 2 Rollback to stable deployment
-B5-ADR OBA-40 2 Escalate for evidence/human review
-B6-AD OBN-13-W 2 Rollback to stable deployment
-B6-AD OBA-09 1 Rollback to stable deployment
-B5-ADR OBA-02-W 3 No action (observe)
-AAF-15 OBA-01 1 Rollback to stable deployment
-B6-14E-AD OBN-13 3 Rollback to stable deployment
-B5-ADR OBA-08 1 Patch or block release
-B6-14E-AD OBN-07-W 2 Patch or block release
-AAF-14 OBN-18 1 Rollback to stable deployment
-AAF-14 OBN-42-W 3 Patch or block release
-B6-AD OBN-41 2 No action (observe)
-B5-AD OBA-22-W 1 Patch or block release
-B5-AD OBN-40-W 1 Patch or block release
+outcome_study17a qwen: 70 jobs
+B6-14E-AD OBA-40 1 Patch or block release
+AAF-14 OBN-02 3 Rollback to stable deployment
+B5-AD OBN-20 1 Scale adjustment
+B6-AD OBA-21 3 Mitigate and monitor
+AAF-14 OBN-04 1 Rollback to stable deployment
+B6-14E-AD OBN-02 2 Rollback to stable deployment
+B6-AD OBA-02-W 2 No action (observe)
+B5-AD OBN-34-W 2 Rollback to stable deployment
+B5-AD OBA-42-W 2 Rollback to stable deployment
+AAF-14 OBA-25-W 3 Scale adjustment
+B6-14E-AD OBA-06 3 Patch or block release
+AAF-14 OBA-42 3 Patch or block release
+AAF-14 OBA-14 2 Patch or block release
+B6-14E-AD OBN-06-W 1 Patch or block release
+B6-AD OBN-30-W 3 Rollback to stable deployment
+B5-ADR OBA-25-W 1 Mitigate and monitor
+AAF-15 OBN-37-W 2 Patch or block release
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
