@@ -1,24 +1,26 @@
-outcome_study17a qwen: 60 jobs
-B6-AD OBN-25-W 1 No action (observe)
-AAF-14 OBN-10 3 Rollback to stable deployment
-B5-AD OBA-08-W 3 Scale adjustment
-AAF-14 OBA-16 3 Patch or block release
-AAF-14 OBN-38 2 Rollback to stable deployment
-AAF-15 OBN-18-W 1 Mitigate and monitor
-B5-ADR OBN-09 3 Rollback to stable deployment
-B5-AD OBN-19 3 Patch or block release
-AAF-15 OBA-25 2 Scale adjustment
-B5-AD OBA-16-W 1 Rollback to stable deployment
-B5-ADR OBA-21 1 Mitigate and monitor
-AAF-15 OBA-01 2 Rollback to stable deployment
-B6-14E-AD OBN-33 2 Rollback to stable deployment
-B6-14E-AD OBA-16-W 2 Patch or block release
-AAF-14 OBN-18 2 Rollback to stable deployment
-B6-AD OBA-07-W 2 RuntimeError: model call failed: ['ValueError']
-B6-14E-AD OBN-29 1 Rollback to stable deployment
-B5-ADR OBA-04-W 2 Rollback to stable deployment
-AAF-15 OBN-24 2 Rollback to stable deployment
-B5-ADR OBA-13-W 3 Rollback to stable deployment
+outcome_study17a qwen: 41 jobs
+B6-AD OBA-07-W 2 Patch or block release
+AAF-14 OBA-25-W 1 Scale adjustment
+B5-AD OBN-23 1 Rollback to stable deployment
+B5-AD OBA-37-W 3 Scale adjustment
+B6-14E-AD OBN-30 2 Rollback to stable deployment
+AAF-15 OBN-39 3 Rollback to stable deployment
+B6-AD OBN-42 1 Patch or block release
+B5-ADR OBA-07 1 Rollback to stable deployment
+AAF-15 OBA-16 1 Patch or block release
+AAF-14 OBN-01-W 1 Rollback to stable deployment
+AAF-15 OBN-11 3 Mitigate and monitor
+AAF-15 OBN-02 1 Mitigate and monitor
+B6-AD OBA-35 1 Rollback to stable deployment
+B5-ADR OBN-06-W 1 Rollback to stable deployment
+AAF-14 OBN-30 2 Rollback to stable deployment
+AAF-14 OBA-18 3 Patch or block release
+AAF-14 OBN-29-W 3 Rollback to stable deployment
+B6-AD OBA-14-W 2 Patch or block release
+AAF-15 OBN-26-W 3 Scale adjustment
+AAF-15 OBA-11-W 1 Mitigate and monitor
+B6-14E-AD OBN-28 3 Rollback to stable deployment
+AAF-15 OBN-16 1 Patch or block release
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -28,18 +30,18 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
-    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
-    return H.run_hybrid(case, runtime)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 252, in run_hybrid
-    call = runtime.domain_agent(agent, evidence, available)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 215, in <lambda>
+    return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 214, in run_agentic_only
+    second = runtime.domain_agent(agent, evidence, available, [result])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
     obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
+    return super()._call(instructions, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
     with urllib.request.urlopen(req, timeout=1800) as r:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
