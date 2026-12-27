@@ -1,16 +1,28 @@
-outcome_study17a qwen: 94 jobs
-B6-AD OBA-17 2 Rollback to stable deployment
-B6-AD OBA-08-W 1 Patch or block release
-B6-14E-AD OBN-18-W 2 Rollback to stable deployment
-AAF-15 OBA-02-W 2 Mitigate and monitor
-B6-AD OBN-41-W 3 No action (observe)
-AAF-14 OBN-09-W 2 Rollback to stable deployment
-B5-ADR OBN-38 3 Rollback to stable deployment
+outcome_study17a qwen: 83 jobs
 B6-14E-AD OBN-40 1 RuntimeError: model call failed: ['ValueError']
-AAF-15 OBA-09 1 Patch or block release
-AAF-15 OBN-27-W 3 Mitigate and monitor
-AAF-14 OBA-09-W 3 Rollback to stable deployment
-AAF-14 OBN-13-W 2 Rollback to stable deployment
+B6-AD OBA-13 1 Rollback to stable deployment
+B5-ADR OBN-24-W 2 Rollback to stable deployment
+B5-AD OBN-06-W 1 Rollback to stable deployment
+AAF-14 OBN-36 1 Rollback to stable deployment
+B6-AD OBA-32-W 2 Rollback to stable deployment
+AAF-14 OBN-40 2 Patch or block release
+B6-14E-AD OBA-39-W 1 Patch or block release
+B5-AD OBA-40 2 Patch or block release
+AAF-15 OBA-35 1 Scale adjustment
+AAF-15 OBA-23-W 2 Mitigate and monitor
+AAF-15 OBA-23 1 Patch or block release
+B5-ADR OBN-33-W 2 Rollback to stable deployment
+B5-AD OBA-42 3 Rollback to stable deployment
+AAF-14 OBA-38-W 1 Rollback to stable deployment
+B5-ADR OBA-11-W 1 Rollback to stable deployment
+AAF-15 OBN-34 3 Patch or block release
+B6-14E-AD OBN-06-W 2 Patch or block release
+B5-ADR OBA-29 3 Scale adjustment
+B5-AD OBA-36-W 3 Rollback to stable deployment
+B6-AD OBN-01 3 Patch or block release
+B5-ADR OBN-29 2 Mitigate and monitor
+B5-AD OBA-35 2 Rollback to stable deployment
+B6-14E-AD OBN-07 3 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -20,10 +32,10 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 219, in <lambda>
+    return lambda c: B6.run_b6(c, make_runtime(gpt, True, B6.COORD_B6_V14, True), True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide_b6v14.py", line 73, in run_b6
     call = runtime.domain_agent(agent, evidence, available)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
