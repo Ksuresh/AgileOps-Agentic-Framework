@@ -1,28 +1,29 @@
-outcome_study17b qwen: 107 jobs
-B6-14E-AD SSA-26-W 2 Rollback to stable deployment
-B6-14E-AD SSA-40 2 Patch or block release
-AAF-15 SSN-14 1 Rollback to stable deployment
-AAF-14 SSN-30 1 Rollback to stable deployment
-B6-14E-AD SSA-27 2 Rollback to stable deployment
-AAF-15 SSA-27 2 Rollback to stable deployment
-AAF-14 SSN-25-W 1 Rollback to stable deployment
-AAF-15 SSA-08 2 Patch or block release
-AAF-15 SSN-29-W 1 Rollback to stable deployment
-B6-AD SSA-29 3 Rollback to stable deployment
-B5-ADR SSA-28-W 1 Escalate for evidence/human review
-B5-AD SSA-37 2 Rollback to stable deployment
-AAF-14 SSN-02-W 3 No action (observe)
-AAF-14 SSA-03 1 Rollback to stable deployment
-AAF-14 SSN-33-W 1 Rollback to stable deployment
-AAF-15 SSA-02 3 Mitigate and monitor
-AAF-14 SSN-14-W 3 Rollback to stable deployment
-AAF-14 SSA-24 2 Scale adjustment
-B5-ADR SSA-13-W 2 Rollback to stable deployment
-B5-AD SSA-24-W 3 Mitigate and monitor
-B5-ADR SSN-25-W 1 Rollback to stable deployment
-AAF-14 SSA-02-W 2 Rollback to stable deployment
-AAF-15 SSA-42 1 Patch or block release
-B5-AD SSA-36 3 Scale adjustment
+outcome_study17b qwen: 83 jobs
+B6-AD SSA-02 3 Mitigate and monitor
+B5-AD SSN-09-W 1 Rollback to stable deployment
+B5-ADR SSN-39 2 Rollback to stable deployment
+AAF-14 SSA-22-W 3 Rollback to stable deployment
+B5-AD SSA-01-W 1 Rollback to stable deployment
+B5-AD SSA-39 3 Scale adjustment
+AAF-15 SSN-32 1 Patch or block release
+B6-14E-AD SSA-31 1 Rollback to stable deployment
+B6-14E-AD SSN-26-W 2 Scale adjustment
+AAF-14 SSA-21 2 Scale adjustment
+B6-14E-AD SSN-16 1 Patch or block release
+B6-AD SSA-36-W 3 RuntimeError: model call failed: ['ValueError']
+B5-AD SSA-09-W 1 Rollback to stable deployment
+B5-ADR SSN-08 2 Rollback to stable deployment
+AAF-15 SSN-30 3 Rollback to stable deployment
+B5-ADR SSA-34 2 Rollback to stable deployment
+B5-ADR SSA-14-W 3 Rollback to stable deployment
+B6-AD SSN-27-W 1 Rollback to stable deployment
+B6-14E-AD SSN-35-W 2 Rollback to stable deployment
+B6-14E-AD SSA-27 1 Rollback to stable deployment
+B5-ADR SSA-05 3 Rollback to stable deployment
+AAF-14 SSA-14-W 1 Rollback to stable deployment
+B5-AD SSN-27 1 Rollback to stable deployment
+B5-AD SSN-12 2 Rollback to stable deployment
+AAF-14 SSN-06-W 2 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -32,18 +33,18 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
+    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
+    return H.run_hybrid(case, runtime)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 252, in run_hybrid
     call = runtime.domain_agent(agent, evidence, available)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
     obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
-    return super()._call(instructions, payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
     with urllib.request.urlopen(req, timeout=1800) as r:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
