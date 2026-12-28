@@ -1,70 +1,16 @@
-outcome_study17b qwen: 30 jobs
-B6-14E-AD SSA-18 1 Patch or block release
-B6-14E-AD SSN-23 3 Scale adjustment
-B6-AD SSN-36-W 3 Rollback to stable deployment
-B5-ADR SSN-38 2 Patch or block release
-B6-AD SSN-29 1 Patch or block release
-B5-AD SSN-30 1 Rollback to stable deployment
-B6-AD SSA-30 2 Patch or block release
-AAF-15 SSA-29 2 Rollback to stable deployment
-B5-ADR SSN-21-W 2 No action (observe)
-AAF-15 SSA-13 1 Rollback to stable deployment
-B5-AD SSN-01-W 3 Rollback to stable deployment
-B6-AD SSN-18-W 2 Patch or block release
-B5-ADR SSN-14-W 2 Rollback to stable deployment
-B5-AD SSA-15 3 Rollback to stable deployment
-B5-AD SSN-27 3 Rollback to stable deployment
-Traceback (most recent call last):
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
-    main()
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 284, in main
-    row = one(job)
-          ^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
-    res = fns[arm](v)
-          ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
-    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
-    return H.run_hybrid(case, runtime)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 252, in run_hybrid
-    call = runtime.domain_agent(agent, evidence, available)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
-    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
-    with urllib.request.urlopen(req, timeout=1800) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1390, in http_open
-    return self.do_open(http.client.HTTPConnection, req)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1365, in do_open
-    r = h.getresponse()
-        ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1443, in getresponse
-    response.begin()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 337, in begin
-    version, status, reason = self._read_status()
-                              ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 298, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 718, in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-KeyboardInterrupt
+outcome_study17b qwen: 15 jobs
+AAF-14 SSN-40-W 3 Scale adjustment
+B5-ADR SSN-33 2 Rollback to stable deployment
+AAF-15 SSN-16 2 Patch or block release
+B5-ADR SSA-37 3 Block release and fix pipeline
+B6-AD SSN-07 3 Patch or block release
+B5-ADR SSA-36 2 Scale adjustment
+B5-AD SSN-10-W 2 Rollback to stable deployment
+B5-AD SSA-21 3 Scale adjustment
+B6-AD SSN-15 1 Patch or block release
+B6-AD SSA-19 2 No action (observe)
+B5-AD SSN-15 1 Rollback to stable deployment
+B6-14E-AD SSN-35-W 1 Rollback to stable deployment
+B5-AD SSA-06-W 3 Rollback to stable deployment
+B6-AD SSA-25-W 3 Rollback to stable deployment
+B6-14E-AD SSN-22 2 Rollback to stable deployment
