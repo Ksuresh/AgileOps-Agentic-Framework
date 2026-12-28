@@ -1,16 +1,19 @@
-outcome_study17b qwen: 54 jobs
-B5-ADR SSN-28 1 No action (observe)
-B6-AD SSA-38 2 No action (observe)
-AAF-15 SSN-30-W 1 Rollback to stable deployment
-B6-AD SSN-07-W 3 RuntimeError: model call failed: ['ValueError']
-AAF-14 SSA-19 3 No action (observe)
-AAF-14 SSN-09 1 Rollback to stable deployment
-B5-AD SSA-05-W 2 Rollback to stable deployment
-B5-ADR SSN-39 1 Rollback to stable deployment
-B5-ADR SSN-29-W 2 Rollback to stable deployment
-B5-AD SSN-31-W 1 Rollback to stable deployment
-B5-ADR SSN-26 3 No action (observe)
-B6-14E-AD SSN-08 1 Patch or block release
+outcome_study17b qwen: 43 jobs
+B6-AD SSN-07-W 3 Patch or block release
+B6-14E-AD SSA-02 1 Rollback to stable deployment
+AAF-14 SSN-21-W 1 Scale adjustment
+B6-AD SSA-04 1 Patch or block release
+B5-ADR SSN-32-W 1 Patch or block release
+B6-14E-AD SSN-26 2 Scale adjustment
+B6-AD SSA-27 1 Rollback to stable deployment
+B5-AD SSN-22 1 Rollback to stable deployment
+B6-14E-AD SSN-11 1 Patch or block release
+B6-AD SSA-33-W 2 Patch or block release
+B6-AD SSN-36 1 RuntimeError: model call failed: ['ValueError']
+AAF-14 SSN-15 2 Patch or block release
+B5-ADR SSN-13-W 2 Rollback to stable deployment
+AAF-15 SSA-10-W 3 Scale adjustment
+AAF-15 SSA-20 2 No action (observe)
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -20,15 +23,15 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 219, in <lambda>
-    return lambda c: B6.run_b6(c, make_runtime(gpt, True, B6.COORD_B6_V14, True), True)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide_b6v14.py", line 89, in run_b6
-    coord = runtime.coordinator(outputs, known)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
-    obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
+    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+    call = runtime.domain_agent(agent, evidence, available)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
+    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
     return super()._call(instructions, payload)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
