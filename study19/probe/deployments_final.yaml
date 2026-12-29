@@ -1,0 +1,2963 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: accounting
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: accounting
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: accounting
+    name: accounting
+    namespace: default
+    resourceVersion: "1400"
+    uid: 17b9ccc5-532a-494d-b60a-383149d70af3
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: accounting
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: accounting
+          app.kubernetes.io/name: accounting
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: accounting
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: KAFKA_ADDR
+            value: kafka:9092
+          - name: KAFKA_TOPIC
+            value: orders
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: DB_CONNECTION_STRING
+            value: Host=astronomy-db;Username=astronomy_user;Password=astronomy_password;Database=astronomy_db
+          - name: OTEL_DOTNET_AUTO_TRACES_ENTITYFRAMEWORKCORE_INSTRUMENTATION_ENABLED
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-accounting
+          imagePullPolicy: IfNotPresent
+          name: accounting
+          resources:
+            limits:
+              memory: 250Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 kafka 9092; do echo waiting for kafka; sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-kafka
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:44Z"
+      lastUpdateTime: "2026-12-29T03:48:44Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:48:44Z"
+      message: ReplicaSet "accounting-78fdc4fdc6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: ad
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: ad
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: ad
+    name: ad
+    namespace: default
+    resourceVersion: "1097"
+    uid: 75296240-3cdb-4f1e-a1ee-a35c8dbeca0c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: ad
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: ad
+          app.kubernetes.io/name: ad
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: ad
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: AD_PORT
+            value: "8080"
+          - name: AD_PROMETHEUS_PORT
+            value: "9465"
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_CONFIG_FILE
+            value: /otel-config.yml
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=medium
+          image: ghcr.io/open-telemetry/demo:3.2.0-ad
+          imagePullPolicy: IfNotPresent
+          name: ad
+          ports:
+          - containerPort: 9465
+            name: prometheus
+            protocol: TCP
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 300Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /otel-config.yml
+            name: ad-otel-config
+            subPath: otel-config.yml
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: ad-ad-otel-config
+          name: ad-otel-config
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:17Z"
+      lastUpdateTime: "2026-12-29T03:47:17Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:47:17Z"
+      message: ReplicaSet "ad-56656d6f67" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: agent
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: agent
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: agent
+    name: agent
+    namespace: default
+    resourceVersion: "1306"
+    uid: 1bdbb525-5884-468f-8001-7af407c4bc37
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: agent
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: agent
+          app.kubernetes.io/name: agent
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: agent
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: AGENT_PORT
+            value: "8010"
+          - name: AGENT_ENDPOINT
+            value: agent
+          - name: GRAPH_RECURSION_LIMIT
+            value: "25"
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: FLAGD_OFREP_PORT
+            value: "8016"
+          - name: FLAGD_PROTOCOL
+            value: grpc
+          - name: MCP_ENDPOINT
+            value: mcp
+          - name: MCP_PORT
+            value: "8011"
+          - name: MCP_ENABLED
+            value: "False"
+          - name: LLM_BASE_URL
+            value: https://local-llm.com
+          - name: LLM_MODEL
+            value: claude-opus-4-7
+          - name: API_KEY
+          - name: OPENAI_API_KEY
+            value: $(API_KEY)
+          - name: USE_VCR
+            value: "True"
+          - name: VCR_MATCH_THRESHOLD
+            value: "0.85"
+          - name: LLM_TLS_VERIFY
+            value: "True"
+          - name: APPLICATION_ENDPOINT
+            value: frontend:8080
+          - name: TRACELOOP_BASE_URL
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_INSECURE
+            value: "true"
+          - name: OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED
+            value: "true"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-agent
+          imagePullPolicy: IfNotPresent
+          name: agent
+          ports:
+          - containerPort: 8010
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app/fixtures/vcr_cassettes
+            name: agent-fixtures
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: agent-fixtures
+          name: agent-fixtures
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:21Z"
+      lastUpdateTime: "2026-12-29T03:48:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:31Z"
+      lastUpdateTime: "2026-12-29T03:48:21Z"
+      message: ReplicaSet "agent-7cc688dcf9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: astronomy-db
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: astronomy-db
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: astronomy-db
+    name: astronomy-db
+    namespace: default
+    resourceVersion: "1280"
+    uid: 4ad334fc-6061-4db2-b429-f3aa90225b11
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: astronomy-db
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          io.opentelemetry.discovery.metrics/config: |
+            username: monitoring_user
+            password: monitoring_password
+            metrics:
+              postgresql.blks_hit:
+                enabled: true
+              postgresql.blks_read:
+                enabled: true
+              postgresql.tup_fetched:
+                enabled: true
+              postgresql.tup_returned:
+                enabled: true
+              postgresql.tup_inserted:
+                enabled: true
+              postgresql.tup_updated:
+                enabled: true
+              postgresql.tup_deleted:
+                enabled: true
+              postgresql.deadlocks:
+                enabled: true
+            tls:
+              insecure: true
+          io.opentelemetry.discovery.metrics/enabled: "true"
+          io.opentelemetry.discovery.metrics/scraper: postgresql
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: astronomy-db
+          app.kubernetes.io/name: astronomy-db
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: astronomy-db
+      spec:
+        containers:
+        - command:
+          - docker-entrypoint.sh
+          - postgres
+          - -c
+          - shared_preload_libraries=pg_stat_statements
+          env:
+          - name: POSTGRES_PASSWORD
+            value: changeit
+          image: postgres:19.0
+          imagePullPolicy: IfNotPresent
+          name: astronomy-db
+          ports:
+          - containerPort: 5432
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 100Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /docker-entrypoint-initdb.d
+            name: postgresql-init
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: postgresql-init
+          name: postgresql-init
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:11Z"
+      lastUpdateTime: "2026-12-29T03:48:11Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:31Z"
+      lastUpdateTime: "2026-12-29T03:48:11Z"
+      message: ReplicaSet "astronomy-db-799747d88c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: cart
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: cart
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: cart
+    name: cart
+    namespace: default
+    resourceVersion: "1346"
+    uid: 6e876fb8-3402-43f2-a909-cd665a0bf7a6
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: cart
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: cart
+          app.kubernetes.io/name: cart
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: cart
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: CART_PORT
+            value: "8080"
+          - name: ASPNETCORE_HTTP_PORTS
+            value: $(CART_PORT)
+          - name: VALKEY_ADDR
+            value: valkey-cart:6379
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: http/protobuf
+          - name: OPAMP_SERVER_ENDPOINT
+            value: ws://opamp-server:4320/v1/opamp
+          - name: OPAMP_SERVER_TLS_INSECURE_SKIP_VERIFY
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=high
+          image: ghcr.io/open-telemetry/demo:3.2.0-cart
+          imagePullPolicy: IfNotPresent
+          name: cart
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 160Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 valkey-cart 6379; do echo waiting for valkey-cart;
+            sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-valkey-cart
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:27Z"
+      lastUpdateTime: "2026-12-29T03:48:27Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:30Z"
+      lastUpdateTime: "2026-12-29T03:48:27Z"
+      message: ReplicaSet "cart-7b76d98b97" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: chatbot
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: chatbot
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: chatbot
+    name: chatbot
+    namespace: default
+    resourceVersion: "1213"
+    uid: 857cbff6-5f52-4419-b331-068901d20db0
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: chatbot
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: chatbot
+          app.kubernetes.io/name: chatbot
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: chatbot
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: CHATBOT_PORT
+            value: "7860"
+          - name: CHATBOT_ROOT_PATH
+            value: /chatbot
+          - name: AGENT_PORT
+            value: "8010"
+          - name: AGENT_ENDPOINT
+            value: agent
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_INSECURE
+            value: "true"
+          - name: OPAMP_SERVER_ENDPOINT
+            value: ws://opamp-server:4320/v1/opamp
+          - name: OPAMP_SERVER_TLS_INSECURE_SKIP_VERIFY
+            value: "false"
+          - name: OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED
+            value: "true"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-chatbot
+          imagePullPolicy: IfNotPresent
+          name: chatbot
+          ports:
+          - containerPort: 7860
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:47Z"
+      lastUpdateTime: "2026-12-29T03:47:47Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:31Z"
+      lastUpdateTime: "2026-12-29T03:47:47Z"
+      message: ReplicaSet "chatbot-86cd6d4f56" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: checkout
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: checkout
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: checkout
+    name: checkout
+    namespace: default
+    resourceVersion: "1412"
+    uid: 98154686-b407-4543-9106-05f3a57d99ae
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: checkout
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: checkout
+          app.kubernetes.io/name: checkout
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: checkout
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: CHECKOUT_PORT
+            value: "8080"
+          - name: CART_ADDR
+            value: cart:8080
+          - name: CURRENCY_ADDR
+            value: currency:8080
+          - name: EMAIL_ADDR
+            value: http://email:8080
+          - name: PAYMENT_ADDR
+            value: payment:8080
+          - name: PRODUCT_CATALOG_ADDR
+            value: product-catalog:8080
+          - name: SHIPPING_ADDR
+            value: http://shipping:8080
+          - name: KAFKA_ADDR
+            value: kafka:9092
+          - name: KAFKA_TOPIC
+            value: orders
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: FLAGD_OFREP_PORT
+            value: "8016"
+          - name: FLAGD_PROTOCOL
+            value: grpc
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: http/protobuf
+          - name: GOMEMLIMIT
+            value: 16MiB
+          - name: OTEL_GO_X_OBSERVABILITY
+            value: "true"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=critical
+          image: ghcr.io/open-telemetry/demo:3.2.0-checkout
+          imagePullPolicy: IfNotPresent
+          name: checkout
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 32Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 kafka 9092; do echo waiting for kafka; sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-kafka
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: tmp
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:46Z"
+      lastUpdateTime: "2026-12-29T03:48:46Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:48:46Z"
+      message: ReplicaSet "checkout-6678cd59dd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: currency
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: currency
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: currency
+    name: currency
+    namespace: default
+    resourceVersion: "1126"
+    uid: d3dfcf6c-63c2-4499-955f-291e4e6b12e2
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: currency
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: currency
+          app.kubernetes.io/name: currency
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: currency
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: CURRENCY_PORT
+            value: "8080"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: VERSION
+            value: 3.2.0
+          - name: IPV6_ENABLED
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=high
+          image: ghcr.io/open-telemetry/demo:3.2.0-currency
+          imagePullPolicy: IfNotPresent
+          name: currency
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 20Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:24Z"
+      lastUpdateTime: "2026-12-29T03:47:24Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:47:24Z"
+      message: ReplicaSet "currency-6dc9fd7789" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: email
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: email
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: email
+    name: email
+    namespace: default
+    resourceVersion: "995"
+    uid: 89f88329-ae4e-4bdb-bc57-a7f9053f0b50
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: email
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: email
+          app.kubernetes.io/name: email
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: email
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: EMAIL_PORT
+            value: "8080"
+          - name: APP_ENV
+            value: production
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: FLAGD_OFREP_PORT
+            value: "8016"
+          - name: FLAGD_PROTOCOL
+            value: grpc
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=medium
+          image: ghcr.io/open-telemetry/demo:3.2.0-email
+          imagePullPolicy: IfNotPresent
+          name: email
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 100Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:46:48Z"
+      lastUpdateTime: "2026-12-29T03:46:48Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:46:48Z"
+      message: ReplicaSet "email-5b5965bf7d" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: flagd
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: flagd
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: flagd
+    name: flagd
+    namespace: default
+    resourceVersion: "1438"
+    uid: 67cdd7ca-41ec-4061-82b6-e2b5c4b02202
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: flagd
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: flagd
+          app.kubernetes.io/name: flagd
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: flagd
+      spec:
+        containers:
+        - command:
+          - /flagd-build
+          - start
+          - --port
+          - "8013"
+          - --ofrep-port
+          - "8016"
+          - --uri
+          - file:./etc/flagd/demo.flagd.json
+          env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: http/protobuf
+          - name: GOMEMLIMIT
+            value: 60MiB
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-feature/flagd:v0.19.0
+          imagePullPolicy: IfNotPresent
+          name: flagd
+          ports:
+          - containerPort: 8013
+            name: rpc
+            protocol: TCP
+          - containerPort: 8016
+            name: ofrep
+            protocol: TCP
+          resources:
+            limits:
+              memory: 75Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/flagd
+            name: config-rw
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: FLAGD_UI_PORT
+            value: "4000"
+          - name: SECRET_KEY_BASE
+            value: yYrECL4qbNwleYInGJYvVnSkwJuSQJ4ijPTx5tirGUXrbznFIBFVJdPl5t6O9ASw
+          - name: PHX_HOST
+            value: localhost
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-flagd-ui
+          imagePullPolicy: IfNotPresent
+          name: flagd-ui
+          ports:
+          - containerPort: 4000
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 250Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app/data
+            name: config-rw
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - cp /config-ro/demo.flagd.json /config-rw/demo.flagd.json && cat /config-rw/demo.flagd.json
+          image: busybox
+          imagePullPolicy: Always
+          name: init-config
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /config-ro
+            name: config-ro
+          - mountPath: /config-rw
+            name: config-rw
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: config-rw
+        - configMap:
+            defaultMode: 420
+            name: flagd-config
+          name: config-ro
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:51Z"
+      lastUpdateTime: "2026-12-29T03:48:51Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:32Z"
+      lastUpdateTime: "2026-12-29T03:48:51Z"
+      message: ReplicaSet "flagd-589886d76" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: fraud-detection
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: fraud-detection
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: fraud-detection
+    name: fraud-detection
+    namespace: default
+    resourceVersion: "1374"
+    uid: fe81f230-02c1-4fa8-850d-7a9778466235
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: fraud-detection
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: fraud-detection
+          app.kubernetes.io/name: fraud-detection
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: fraud-detection
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: KAFKA_ADDR
+            value: kafka:9092
+          - name: KAFKA_TOPIC
+            value: orders
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_INSTRUMENTATION_KAFKA_EXPERIMENTAL_SPAN_ATTRIBUTES
+            value: "true"
+          - name: OTEL_INSTRUMENTATION_MESSAGING_EXPERIMENTAL_RECEIVE_TELEMETRY_ENABLED
+            value: "true"
+          - name: OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION
+            value: latest
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-fraud-detection
+          imagePullPolicy: IfNotPresent
+          name: fraud-detection
+          resources:
+            limits:
+              memory: 300Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 kafka 9092; do echo waiting for kafka; sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-kafka
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:37Z"
+      lastUpdateTime: "2026-12-29T03:48:37Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:48:37Z"
+      message: ReplicaSet "fraud-detection-5859c557fb" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: frontend
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: frontend
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: frontend
+    name: frontend
+    namespace: default
+    resourceVersion: "970"
+    uid: 3ed59344-6d71-4c52-a45d-68cc38cf0c72
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: frontend
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: frontend
+          app.kubernetes.io/name: frontend
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: frontend
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: FRONTEND_PORT
+            value: "8080"
+          - name: PORT
+            value: $(FRONTEND_PORT)
+          - name: FRONTEND_ADDR
+            value: frontend:8080
+          - name: AD_ADDR
+            value: ad:8080
+          - name: CART_ADDR
+            value: cart:8080
+          - name: CHECKOUT_ADDR
+            value: checkout:8080
+          - name: CURRENCY_ADDR
+            value: currency:8080
+          - name: PRODUCT_CATALOG_ADDR
+            value: product-catalog:8080
+          - name: RECOMMENDATION_ADDR
+            value: recommendation:8080
+          - name: SHIPPING_ADDR
+            value: http://shipping:8080
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: ENV_PLATFORM
+            value: kubernetes
+          - name: OTEL_COLLECTOR_HOST
+            value: $(OTEL_COLLECTOR_NAME)
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: WEB_OTEL_SERVICE_NAME
+            value: frontend-web
+          - name: PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+            value: http://localhost:8080/otlp-http/v1/traces
+          - name: PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+            value: http://localhost:8080/otlp-http/v1/logs
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=critical
+          image: ghcr.io/open-telemetry/demo:3.2.0-frontend
+          imagePullPolicy: IfNotPresent
+          name: frontend
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 250Mi
+          securityContext:
+            runAsGroup: 1001
+            runAsNonRoot: true
+            runAsUser: 1001
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:46:41Z"
+      lastUpdateTime: "2026-12-29T03:46:41Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:46:41Z"
+      message: ReplicaSet "frontend-5b544cb55f" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: frontend-proxy
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: frontend-proxy
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: frontend-proxy
+    name: frontend-proxy
+    namespace: default
+    resourceVersion: "1171"
+    uid: c9ef7fd7-dc96-438d-a2b1-5c56ae42d3e9
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: frontend-proxy
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          io.opentelemetry.discovery.metrics/config: |
+            targets:
+              - endpoint: "http://`endpoint`"
+          io.opentelemetry.discovery.metrics/enabled: "true"
+          io.opentelemetry.discovery.metrics/scraper: httpcheck
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: frontend-proxy
+          app.kubernetes.io/name: frontend-proxy
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: frontend-proxy
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: ENVOY_PORT
+            value: "8080"
+          - name: ENVOY_ADDR
+            value: 0.0.0.0
+          - name: ENVOY_ADMIN_PORT
+            value: "10000"
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: FLAGD_UI_HOST
+            value: flagd
+          - name: FLAGD_UI_PORT
+            value: "4000"
+          - name: FRONTEND_HOST
+            value: frontend
+          - name: FRONTEND_PORT
+            value: "8080"
+          - name: GRAFANA_HOST
+            value: grafana
+          - name: GRAFANA_PORT
+            value: "80"
+          - name: IMAGE_PROVIDER_HOST
+            value: image-provider
+          - name: IMAGE_PROVIDER_PORT
+            value: "8081"
+          - name: JAEGER_HOST
+            value: jaeger
+          - name: JAEGER_UI_PORT
+            value: "16686"
+          - name: CHATBOT_HOST
+            value: chatbot
+          - name: CHATBOT_PORT
+            value: "7860"
+          - name: OPAMP_SERVER_HOST
+            value: opamp-server
+          - name: OPAMP_SERVER_UI_PORT
+            value: "4321"
+          - name: FIREPIT_HOST
+            value: firepit
+          - name: FIREPIT_PORT
+            value: "8080"
+          - name: TELEMETRY_DOCS_HOST
+            value: telemetry-docs
+          - name: TELEMETRY_DOCS_PORT
+            value: "8000"
+          - name: OTEL_COLLECTOR_HOST
+            value: $(OTEL_COLLECTOR_NAME)
+          - name: OTEL_COLLECTOR_PORT_GRPC
+            value: "4317"
+          - name: OTEL_COLLECTOR_PORT_HTTP
+            value: "4318"
+          - name: LOCUST_WEB_HOST
+            value: load-generator
+          - name: LOCUST_WEB_PORT
+            value: "8089"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=critical
+          image: ghcr.io/open-telemetry/demo:3.2.0-frontend-proxy
+          imagePullPolicy: IfNotPresent
+          name: frontend-proxy
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 90Mi
+          securityContext:
+            runAsGroup: 101
+            runAsNonRoot: true
+            runAsUser: 101
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:33Z"
+      lastUpdateTime: "2026-12-29T03:47:33Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:30Z"
+      lastUpdateTime: "2026-12-29T03:47:33Z"
+      message: ReplicaSet "frontend-proxy-d7fb5448" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: image-provider
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: image-provider
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: image-provider
+    name: image-provider
+    namespace: default
+    resourceVersion: "1015"
+    uid: 7ab0092b-5b6f-43bc-80ee-dc64c52209dd
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: image-provider
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          io.opentelemetry.discovery.metrics/config: |
+            endpoint: "http://`endpoint`/status"
+            collection_interval: "10s"
+            timeout: "20s"
+          io.opentelemetry.discovery.metrics/enabled: "true"
+          io.opentelemetry.discovery.metrics/scraper: nginx
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: image-provider
+          app.kubernetes.io/name: image-provider
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: image-provider
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: IMAGE_PROVIDER_PORT
+            value: "8081"
+          - name: OTEL_COLLECTOR_PORT_GRPC
+            value: "4317"
+          - name: OTEL_COLLECTOR_HOST
+            value: $(OTEL_COLLECTOR_NAME)
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-image-provider
+          imagePullPolicy: IfNotPresent
+          name: image-provider
+          ports:
+          - containerPort: 8081
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 50Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:46:53Z"
+      lastUpdateTime: "2026-12-29T03:46:53Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:46:53Z"
+      message: ReplicaSet "image-provider-757f56864c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: kafka
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: kafka
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: kafka
+    name: kafka
+    namespace: default
+    resourceVersion: "1233"
+    uid: 6d8d0421-9e8a-4f6d-8ec1-406c5d9bdf87
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: kafka
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: kafka
+          app.kubernetes.io/name: kafka
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: kafka
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: KAFKA_ADVERTISED_LISTENERS
+            value: PLAINTEXT://kafka:9092
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: KAFKA_HEAP_OPTS
+            value: -Xmx400M -Xms400M
+          - name: KAFKA_LISTENERS
+            value: PLAINTEXT://:9092,CONTROLLER://:9093
+          - name: KAFKA_CONTROLLER_LISTENER_NAMES
+            value: CONTROLLER
+          - name: KAFKA_CONTROLLER_QUORUM_VOTERS
+            value: 1@kafka:9093
+          - name: OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION
+            value: latest
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-kafka
+          imagePullPolicy: IfNotPresent
+          name: kafka
+          ports:
+          - containerPort: 9092
+            name: plaintext
+            protocol: TCP
+          - containerPort: 9093
+            name: controller
+            protocol: TCP
+          resources:
+            limits:
+              memory: 700Mi
+          securityContext:
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:55Z"
+      lastUpdateTime: "2026-12-29T03:47:55Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:31Z"
+      lastUpdateTime: "2026-12-29T03:47:55Z"
+      message: ReplicaSet "kafka-7fb44464b6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: mcp
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: mcp
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: mcp
+    name: mcp
+    namespace: default
+    resourceVersion: "1045"
+    uid: 2a5c84ce-140a-456b-befa-561ba2d461cf
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: mcp
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: mcp
+          app.kubernetes.io/name: mcp
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: mcp
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: MCP_PORT
+            value: "8011"
+          - name: MCP_ENDPOINT
+            value: mcp
+          - name: APPLICATION_ENDPOINT
+            value: frontend:8080
+          - name: TRACELOOP_BASE_URL
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_INSECURE
+            value: "true"
+          - name: OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED
+            value: "true"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-mcp
+          imagePullPolicy: IfNotPresent
+          name: mcp
+          ports:
+          - containerPort: 8011
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:05Z"
+      lastUpdateTime: "2026-12-29T03:47:05Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:47:05Z"
+      message: ReplicaSet "mcp-74bc454c66" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: opamp-server
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: opamp-server
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: opamp-server
+    name: opamp-server
+    namespace: default
+    resourceVersion: "1058"
+    uid: 6eb99bf3-60dc-4735-b06c-9931c72342e5
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: opamp-server
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: opamp-server
+          app.kubernetes.io/name: opamp-server
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: opamp-server
+      spec:
+        containers:
+        - command:
+          - /opamp-server
+          - -no-tls
+          image: ghcr.io/open-telemetry/demo:3.2.0-opamp-server
+          imagePullPolicy: IfNotPresent
+          name: opamp-server
+          ports:
+          - containerPort: 4320
+            name: opamp
+            protocol: TCP
+          - containerPort: 4321
+            name: opamp-ui
+            protocol: TCP
+          resources:
+            limits:
+              memory: 65Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:07Z"
+      lastUpdateTime: "2026-12-29T03:47:07Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:47:07Z"
+      message: ReplicaSet "opamp-server-8568c44cf" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: payment
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: payment
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: payment
+    name: payment
+    namespace: default
+    resourceVersion: "1255"
+    uid: 7010c5a1-054b-4293-830f-ccdac13f560d
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: payment
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: payment
+          app.kubernetes.io/name: payment
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: payment
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: PAYMENT_PORT
+            value: "8080"
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: FLAGD_OFREP_PORT
+            value: "8016"
+          - name: FLAGD_PROTOCOL
+            value: grpc
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: IPV6_ENABLED
+            value: "false"
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: http/protobuf
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=critical
+          image: ghcr.io/open-telemetry/demo:3.2.0-payment
+          imagePullPolicy: IfNotPresent
+          name: payment
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 140Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: tmp
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:02Z"
+      lastUpdateTime: "2026-12-29T03:48:02Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:31Z"
+      lastUpdateTime: "2026-12-29T03:48:02Z"
+      message: ReplicaSet "payment-6d46466bdf" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: product-catalog
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: product-catalog
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: product-catalog
+    name: product-catalog
+    namespace: default
+    resourceVersion: "1424"
+    uid: 4ebaef67-db9b-41f3-97e7-8a771ff95d5c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: product-catalog
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: product-catalog
+          app.kubernetes.io/name: product-catalog
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: product-catalog
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: PRODUCT_CATALOG_PORT
+            value: "8080"
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: GOMEMLIMIT
+            value: 16MiB
+          - name: OTEL_GO_X_OBSERVABILITY
+            value: "true"
+          - name: DB_CONNECTION_STRING
+            value: postgres://astronomy_user:astronomy_password@astronomy-db/astronomy_db?sslmode=disable
+          - name: OTEL_SEMCONV_STABILITY_OPT_IN
+            value: database
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OPAMP_SERVER_ENDPOINT
+            value: ws://opamp-server:4320/v1/opamp
+          - name: OPAMP_SERVER_TLS_INSECURE_SKIP_VERIFY
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=high
+          image: ghcr.io/open-telemetry/demo:3.2.0-product-catalog
+          imagePullPolicy: IfNotPresent
+          name: product-catalog
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 32Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 astronomy-db 5432; do echo waiting for astronomy-db;
+            sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-astronomy-db
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: tmp
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:48:48Z"
+      lastUpdateTime: "2026-12-29T03:48:48Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:30Z"
+      lastUpdateTime: "2026-12-29T03:48:48Z"
+      message: ReplicaSet "product-catalog-bc5686479" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: quote
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: quote
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: quote
+    name: quote
+    namespace: default
+    resourceVersion: "980"
+    uid: b1328740-e310-4153-bd6c-daec32717d00
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: quote
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: quote
+          app.kubernetes.io/name: quote
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: quote
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: QUOTE_PORT
+            value: "8080"
+          - name: OTEL_PHP_AUTOLOAD_ENABLED
+            value: "true"
+          - name: OTEL_PHP_INTERNAL_METRICS_ENABLED
+            value: "true"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: IPV6_ENABLED
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=low
+          image: ghcr.io/open-telemetry/demo:3.2.0-quote
+          imagePullPolicy: IfNotPresent
+          name: quote
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 40Mi
+          securityContext:
+            runAsGroup: 33
+            runAsNonRoot: true
+            runAsUser: 33
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:46:44Z"
+      lastUpdateTime: "2026-12-29T03:46:44Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:46:44Z"
+      message: ReplicaSet "quote-595c764bf8" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: recommendation
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: recommendation
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: recommendation
+    name: recommendation
+    namespace: default
+    resourceVersion: "1143"
+    uid: 414417dc-782a-43ec-9ea8-1390345fe104
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: recommendation
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: recommendation
+          app.kubernetes.io/name: recommendation
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: recommendation
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: RECOMMENDATION_PORT
+            value: "8080"
+          - name: PRODUCT_CATALOG_ADDR
+            value: product-catalog:8080
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION
+            value: latest
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=medium
+          image: ghcr.io/open-telemetry/demo:3.2.0-recommendation
+          imagePullPolicy: IfNotPresent
+          name: recommendation
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:27Z"
+      lastUpdateTime: "2026-12-29T03:47:27Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:30Z"
+      lastUpdateTime: "2026-12-29T03:47:27Z"
+      message: ReplicaSet "recommendation-55c5965b66" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: shipping
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: shipping
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: shipping
+    name: shipping
+    namespace: default
+    resourceVersion: "1464"
+    uid: 58fc1d14-0a75-433a-83cc-63bb389642b2
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: shipping
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: shipping
+          app.kubernetes.io/name: shipping
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: shipping
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: SHIPPING_PORT
+            value: "8080"
+          - name: QUOTE_ADDR
+            value: http://quote:8080
+          - name: FLAGD_HOST
+            value: flagd
+          - name: FLAGD_PORT
+            value: "8013"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://$(OTEL_COLLECTOR_NAME):4318
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: http/protobuf
+          - name: IPV6_ENABLED
+            value: "false"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0,service.criticality=high
+          image: ghcr.io/open-telemetry/demo:3.2.0-shipping
+          imagePullPolicy: IfNotPresent
+          name: shipping
+          ports:
+          - containerPort: 8080
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 20Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - until nc -z -v -w30 flagd 8013; do echo waiting for flagd; sleep 2; done;
+          image: busybox:latest
+          imagePullPolicy: Always
+          name: wait-for-flagd
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: tmp
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:49:01Z"
+      lastUpdateTime: "2026-12-29T03:49:01Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:30Z"
+      lastUpdateTime: "2026-12-29T03:49:01Z"
+      message: ReplicaSet "shipping-7d65c6774c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: telemetry-docs
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: telemetry-docs
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: telemetry-docs
+    name: telemetry-docs
+    namespace: default
+    resourceVersion: "1112"
+    uid: 24da9139-ddf9-4808-bbdf-988478417f07
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: telemetry-docs
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: telemetry-docs
+          app.kubernetes.io/name: telemetry-docs
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: telemetry-docs
+      spec:
+        containers:
+        - env:
+          - name: OTEL_SERVICE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.labels['app.kubernetes.io/component']
+          - name: OTEL_COLLECTOR_NAME
+            value: otel-collector
+          - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+            value: cumulative
+          - name: OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+            value: explicit_bucket_histogram
+          - name: TELEMETRY_DOCS_PORT
+            value: "8000"
+          - name: OTEL_COLLECTOR_HOST
+            value: $(OTEL_COLLECTOR_NAME)
+          - name: OTEL_COLLECTOR_PORT_GRPC
+            value: "4317"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: service.version=3.2.0
+          image: ghcr.io/open-telemetry/demo:3.2.0-telemetry-docs
+          imagePullPolicy: IfNotPresent
+          name: telemetry-docs
+          ports:
+          - containerPort: 8000
+            name: service
+            protocol: TCP
+          resources:
+            limits:
+              memory: 100Mi
+          securityContext:
+            runAsGroup: 101
+            runAsNonRoot: true
+            runAsUser: 101
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:47:21Z"
+      lastUpdateTime: "2026-12-29T03:47:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:47:21Z"
+      message: ReplicaSet "telemetry-docs-6b6696b689" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: otel-demo
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-29T03:46:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: valkey-cart
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: valkey-cart
+      app.kubernetes.io/part-of: opentelemetry-demo
+      app.kubernetes.io/version: 3.2.0
+      helm.sh/chart: opentelemetry-demo-0.43.1
+      opentelemetry.io/name: valkey-cart
+    name: valkey-cart
+    namespace: default
+    resourceVersion: "1025"
+    uid: fc301a41-784f-4c52-adf0-b8fca25be1ad
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        opentelemetry.io/name: valkey-cart
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          io.opentelemetry.discovery.metrics/config: |
+            username: valkey
+            collection_interval: 10s
+            resource_attributes:
+              server.address:
+                enabled: true
+              server.port:
+                enabled: true
+            metrics:
+              redis.maxmemory:
+                enabled: true
+              redis.role:
+                enabled: true
+              redis.cmd.calls:
+                enabled: true
+              redis.cmd.latency:
+                enabled: true
+          io.opentelemetry.discovery.metrics/enabled: "true"
+          io.opentelemetry.discovery.metrics/scraper: redis
+          resource.opentelemetry.io/service.namespace: opentelemetry-demo
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/component: valkey-cart
+          app.kubernetes.io/name: valkey-cart
+          app.kubernetes.io/version: 3.2.0
+          opentelemetry.io/name: valkey-cart
+      spec:
+        containers:
+        - image: ghcr.io/valkey-io/valkey:9.2.1-alpine3.24
+          imagePullPolicy: IfNotPresent
+          name: valkey-cart
+          ports:
+          - containerPort: 6379
+            name: valkey-cart
+            protocol: TCP
+          resources:
+            limits:
+              memory: 20Mi
+          securityContext:
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 999
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: otel-demo
+        serviceAccountName: otel-demo
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-29T03:46:55Z"
+      lastUpdateTime: "2026-12-29T03:46:55Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-29T03:46:29Z"
+      lastUpdateTime: "2026-12-29T03:46:55Z"
+      message: ReplicaSet "valkey-cart-6cfcf8d9f9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""
