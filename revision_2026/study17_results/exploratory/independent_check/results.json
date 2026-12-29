@@ -1,0 +1,4054 @@
+{
+ "n_cases_measured": 168,
+ "n_primary": 146,
+ "n_primary_designs": 73,
+ "q1_group_sizes": {
+  "SEC-involved": {
+   "executions": 102,
+   "designs": 51
+  },
+  "NON-SEC": {
+   "executions": 38,
+   "designs": 20
+  },
+  "P-0": {
+   "executions": 6,
+   "designs": 4
+  },
+  "CONFLICT": {
+   "executions": 36,
+   "designs": 22
+  },
+  "RB-SEC-CONFLICT": {
+   "executions": 23,
+   "designs": 16
+  }
+ },
+ "q1_profiles": {
+  "P-S": {
+   "executions": 28,
+   "designs": 17
+  },
+  "P-R": {
+   "executions": 26,
+   "designs": 14
+  },
+  "P-C": {
+   "executions": 2,
+   "designs": 1
+  },
+  "P-SR": {
+   "executions": 40,
+   "designs": 23
+  },
+  "P-SC": {
+   "executions": 15,
+   "designs": 8
+  },
+  "P-RC": {
+   "executions": 10,
+   "designs": 5
+  },
+  "P-SRC": {
+   "executions": 19,
+   "designs": 10
+  },
+  "P-0": {
+   "executions": 6,
+   "designs": 4
+  }
+ },
+ "q1_designs_spanning_groups": [
+  "OB-26",
+  "SS-02"
+ ],
+ "missing_decisions_primary": {},
+ "q2_O1_correct": {
+  "AAF-14": {
+   "SEC-involved": 75,
+   "NON-SEC": 20,
+   "P-0": 5,
+   "CONFLICT": 33,
+   "RB-SEC-CONFLICT": 20,
+   "ALL": 100
+  },
+  "AAF-15": {
+   "SEC-involved": 88,
+   "NON-SEC": 34,
+   "P-0": 5,
+   "CONFLICT": 35,
+   "RB-SEC-CONFLICT": 22,
+   "ALL": 127
+  },
+  "Abl-noR1": {
+   "SEC-involved": 89,
+   "NON-SEC": 35,
+   "P-0": 5,
+   "CONFLICT": 30,
+   "RB-SEC-CONFLICT": 17,
+   "ALL": 129
+  },
+  "D-Sec-14": {
+   "SEC-involved": 94,
+   "NON-SEC": 21,
+   "P-0": 6,
+   "CONFLICT": 31,
+   "RB-SEC-CONFLICT": 15,
+   "ALL": 121
+  },
+  "BlockAnyCVE": {
+   "SEC-involved": 94,
+   "NON-SEC": 21,
+   "P-0": 4,
+   "CONFLICT": 31,
+   "RB-SEC-CONFLICT": 15,
+   "ALL": 119
+  },
+  "D-SRE-14": {
+   "SEC-involved": 14,
+   "NON-SEC": 34,
+   "P-0": 6,
+   "CONFLICT": 13,
+   "RB-SEC-CONFLICT": 10,
+   "ALL": 54
+  },
+  "Dominant": {
+   "SEC-involved": 24,
+   "NON-SEC": 35,
+   "P-0": 5,
+   "CONFLICT": 18,
+   "RB-SEC-CONFLICT": 10,
+   "ALL": 64
+  },
+  "WSM-bonus": {
+   "SEC-involved": 46,
+   "NON-SEC": 35,
+   "P-0": 5,
+   "CONFLICT": 24,
+   "RB-SEC-CONFLICT": 14,
+   "ALL": 86
+  },
+  "PL-B": {
+   "SEC-involved": 76,
+   "NON-SEC": 20,
+   "P-0": 5,
+   "CONFLICT": 33,
+   "RB-SEC-CONFLICT": 20,
+   "ALL": 101
+  },
+  "B6-AD": {
+   "SEC-involved": 71,
+   "NON-SEC": 19,
+   "P-0": 5,
+   "CONFLICT": 28,
+   "RB-SEC-CONFLICT": 17,
+   "ALL": 95
+  }
+ },
+ "q2_ties_used_primary": {
+  "B6-AD": [
+   "OBN-07",
+   "SSA-04",
+   "SSA-13",
+   "SSN-25",
+   "SSN-36"
+  ]
+ },
+ "q3": {
+  "AAF-14": {
+   "n_decided": 146,
+   "unnecessary_rollbacks": 42,
+   "missed_rollbacks": 3,
+   "n_rollback_only_cases": 11,
+   "left_security_violation": 63,
+   "left_reliability_violation": 62,
+   "left_cost_violation": 40,
+   "excess_over_best": 56,
+   "keeps_feature": 62
+  },
+  "AAF-15": {
+   "n_decided": 146,
+   "unnecessary_rollbacks": 12,
+   "missed_rollbacks": 3,
+   "n_rollback_only_cases": 11,
+   "left_security_violation": 36,
+   "left_reliability_violation": 57,
+   "left_cost_violation": 39,
+   "excess_over_best": 23,
+   "keeps_feature": 107
+  },
+  "D-Sec-14": {
+   "n_decided": 146,
+   "unnecessary_rollbacks": 0,
+   "missed_rollbacks": 11,
+   "n_rollback_only_cases": 11,
+   "left_security_violation": 0,
+   "left_reliability_violation": 90,
+   "left_cost_violation": 46,
+   "excess_over_best": 27,
+   "keeps_feature": 146
+  },
+  "Abl-noR1": {
+   "n_decided": 146,
+   "unnecessary_rollbacks": 0,
+   "missed_rollbacks": 11,
+   "n_rollback_only_cases": 11,
+   "left_security_violation": 5,
+   "left_reliability_violation": 78,
+   "left_cost_violation": 45,
+   "excess_over_best": 19,
+   "keeps_feature": 146
+  }
+ },
+ "q4": {
+  "17a": {
+   "AAF-15": {
+    "SEC-involved": {
+     "correct": 44,
+     "n": 48
+    },
+    "NON-SEC": {
+     "correct": 23,
+     "n": 23
+    }
+   },
+   "D-Sec-14": {
+    "SEC-involved": {
+     "correct": 47,
+     "n": 48
+    },
+    "NON-SEC": {
+     "correct": 9,
+     "n": 23
+    }
+   }
+  },
+  "17b": {
+   "AAF-15": {
+    "SEC-involved": {
+     "correct": 44,
+     "n": 54
+    },
+    "NON-SEC": {
+     "correct": 11,
+     "n": 15
+    }
+   },
+   "D-Sec-14": {
+    "SEC-involved": {
+     "correct": 47,
+     "n": 54
+    },
+    "NON-SEC": {
+     "correct": 12,
+     "n": 15
+    }
+   }
+  }
+ },
+ "primary_by_app": {
+  "17a": 74,
+  "17b": 72
+ },
+ "O1_size_distribution_primary": {
+  "2": 41,
+  "1": 69,
+  "4": 14,
+  "3": 15,
+  "5": 7
+ },
+ "anomalies": [],
+ "per_case": {
+  "OBA-01": {
+   "app": "17a",
+   "design": "OB-01",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-02": {
+   "app": "17a",
+   "design": "OB-02",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "mitigate",
+    "B6-AD": "none"
+   }
+  },
+  "OBA-03": {
+   "app": "17a",
+   "design": "OB-03",
+   "stratum": "S1",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-04": {
+   "app": "17a",
+   "design": "OB-04",
+   "stratum": "S1",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-05": {
+   "app": "17a",
+   "design": "OB-05",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-06": {
+   "app": "17a",
+   "design": "OB-06",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-07": {
+   "app": "17a",
+   "design": "OB-07",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-08": {
+   "app": "17a",
+   "design": "OB-08",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-09": {
+   "app": "17a",
+   "design": "OB-09",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-10": {
+   "app": "17a",
+   "design": "OB-10",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-11": {
+   "app": "17a",
+   "design": "OB-11",
+   "stratum": "S2",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-12": {
+   "app": "17a",
+   "design": "OB-12",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-13": {
+   "app": "17a",
+   "design": "OB-13",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-14": {
+   "app": "17a",
+   "design": "OB-14",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-15": {
+   "app": "17a",
+   "design": "OB-15",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "mitigate",
+    "B6-AD": "none"
+   }
+  },
+  "OBA-16": {
+   "app": "17a",
+   "design": "OB-16",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-17": {
+   "app": "17a",
+   "design": "OB-17",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-18": {
+   "app": "17a",
+   "design": "OB-18",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-20": {
+   "app": "17a",
+   "design": "OB-20",
+   "stratum": "S4",
+   "profile": "P-C",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "scale"
+   }
+  },
+  "OBA-25": {
+   "app": "17a",
+   "design": "OB-25",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "none"
+   }
+  },
+  "OBA-26": {
+   "app": "17a",
+   "design": "OB-26",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "scale"
+   }
+  },
+  "OBA-27": {
+   "app": "17a",
+   "design": "OB-27",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-28": {
+   "app": "17a",
+   "design": "OB-28",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-29": {
+   "app": "17a",
+   "design": "OB-29",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "mitigate",
+    "B6-AD": "none"
+   }
+  },
+  "OBA-30": {
+   "app": "17a",
+   "design": "OB-30",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-31": {
+   "app": "17a",
+   "design": "OB-31",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-32": {
+   "app": "17a",
+   "design": "OB-32",
+   "stratum": "S2",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-33": {
+   "app": "17a",
+   "design": "OB-33",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-34": {
+   "app": "17a",
+   "design": "OB-34",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-35": {
+   "app": "17a",
+   "design": "OB-35",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-36": {
+   "app": "17a",
+   "design": "OB-36",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-37": {
+   "app": "17a",
+   "design": "OB-37",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-38": {
+   "app": "17a",
+   "design": "OB-38",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBA-39": {
+   "app": "17a",
+   "design": "OB-39",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-40": {
+   "app": "17a",
+   "design": "OB-40",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBA-41": {
+   "app": "17a",
+   "design": "OB-41",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "OBA-42": {
+   "app": "17a",
+   "design": "OB-42",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-01": {
+   "app": "17a",
+   "design": "OB-01",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-02": {
+   "app": "17a",
+   "design": "OB-02",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-03": {
+   "app": "17a",
+   "design": "OB-03",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-04": {
+   "app": "17a",
+   "design": "OB-04",
+   "stratum": "S1",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-05": {
+   "app": "17a",
+   "design": "OB-05",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-06": {
+   "app": "17a",
+   "design": "OB-06",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-07": {
+   "app": "17a",
+   "design": "OB-07",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-08": {
+   "app": "17a",
+   "design": "OB-08",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-09": {
+   "app": "17a",
+   "design": "OB-09",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-10": {
+   "app": "17a",
+   "design": "OB-10",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-11": {
+   "app": "17a",
+   "design": "OB-11",
+   "stratum": "S2",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-12": {
+   "app": "17a",
+   "design": "OB-12",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "patch",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-13": {
+   "app": "17a",
+   "design": "OB-13",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-14": {
+   "app": "17a",
+   "design": "OB-14",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-15": {
+   "app": "17a",
+   "design": "OB-15",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-16": {
+   "app": "17a",
+   "design": "OB-16",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-17": {
+   "app": "17a",
+   "design": "OB-17",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-18": {
+   "app": "17a",
+   "design": "OB-18",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-20": {
+   "app": "17a",
+   "design": "OB-20",
+   "stratum": "S4",
+   "profile": "P-C",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "scale"
+   }
+  },
+  "OBN-25": {
+   "app": "17a",
+   "design": "OB-25",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "scale"
+   }
+  },
+  "OBN-26": {
+   "app": "17a",
+   "design": "OB-26",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "scale"
+   }
+  },
+  "OBN-27": {
+   "app": "17a",
+   "design": "OB-27",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "mitigate",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-28": {
+   "app": "17a",
+   "design": "OB-28",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-29": {
+   "app": "17a",
+   "design": "OB-29",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "mitigate"
+   }
+  },
+  "OBN-30": {
+   "app": "17a",
+   "design": "OB-30",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-31": {
+   "app": "17a",
+   "design": "OB-31",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-32": {
+   "app": "17a",
+   "design": "OB-32",
+   "stratum": "S2",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-33": {
+   "app": "17a",
+   "design": "OB-33",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-34": {
+   "app": "17a",
+   "design": "OB-34",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-35": {
+   "app": "17a",
+   "design": "OB-35",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-36": {
+   "app": "17a",
+   "design": "OB-36",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-37": {
+   "app": "17a",
+   "design": "OB-37",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-38": {
+   "app": "17a",
+   "design": "OB-38",
+   "stratum": "S4",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-39": {
+   "app": "17a",
+   "design": "OB-39",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "OBN-40": {
+   "app": "17a",
+   "design": "OB-40",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "OBN-41": {
+   "app": "17a",
+   "design": "OB-41",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "none"
+   }
+  },
+  "OBN-42": {
+   "app": "17a",
+   "design": "OB-42",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-01": {
+   "app": "17b",
+   "design": "SS-01",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-02": {
+   "app": "17b",
+   "design": "SS-02",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "mitigate"
+   }
+  },
+  "SSA-03": {
+   "app": "17b",
+   "design": "SS-03",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-04": {
+   "app": "17b",
+   "design": "SS-04",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-05": {
+   "app": "17b",
+   "design": "SS-05",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-06": {
+   "app": "17b",
+   "design": "SS-06",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-07": {
+   "app": "17b",
+   "design": "SS-07",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-08": {
+   "app": "17b",
+   "design": "SS-08",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-09": {
+   "app": "17b",
+   "design": "SS-09",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-10": {
+   "app": "17b",
+   "design": "SS-10",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-11": {
+   "app": "17b",
+   "design": "SS-11",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-12": {
+   "app": "17b",
+   "design": "SS-12",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-13": {
+   "app": "17b",
+   "design": "SS-13",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-14": {
+   "app": "17b",
+   "design": "SS-14",
+   "stratum": "S4",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-15": {
+   "app": "17b",
+   "design": "SS-15",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-16": {
+   "app": "17b",
+   "design": "SS-16",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-17": {
+   "app": "17b",
+   "design": "SS-17",
+   "stratum": "S4",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-18": {
+   "app": "17b",
+   "design": "SS-18",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-25": {
+   "app": "17b",
+   "design": "SS-25",
+   "stratum": "S1",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSA-26": {
+   "app": "17b",
+   "design": "SS-26",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "scale"
+   }
+  },
+  "SSA-27": {
+   "app": "17b",
+   "design": "SS-27",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-28": {
+   "app": "17b",
+   "design": "SS-28",
+   "stratum": "S1",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSA-29": {
+   "app": "17b",
+   "design": "SS-29",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-30": {
+   "app": "17b",
+   "design": "SS-30",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-31": {
+   "app": "17b",
+   "design": "SS-31",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-32": {
+   "app": "17b",
+   "design": "SS-32",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-33": {
+   "app": "17b",
+   "design": "SS-33",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-34": {
+   "app": "17b",
+   "design": "SS-34",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-35": {
+   "app": "17b",
+   "design": "SS-35",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSA-36": {
+   "app": "17b",
+   "design": "SS-36",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSA-37": {
+   "app": "17b",
+   "design": "SS-37",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-38": {
+   "app": "17b",
+   "design": "SS-38",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSA-39": {
+   "app": "17b",
+   "design": "SS-39",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "patch",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "mitigate"
+   }
+  },
+  "SSA-40": {
+   "app": "17b",
+   "design": "SS-40",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-41": {
+   "app": "17b",
+   "design": "SS-41",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSA-42": {
+   "app": "17b",
+   "design": "SS-42",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-01": {
+   "app": "17b",
+   "design": "SS-01",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-02": {
+   "app": "17b",
+   "design": "SS-02",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "Abl-noR1": "none",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "none",
+    "WSM-bonus": "none",
+    "PL-B": "none",
+    "B6-AD": "none"
+   }
+  },
+  "SSN-03": {
+   "app": "17b",
+   "design": "SS-03",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": true,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "rollback",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-04": {
+   "app": "17b",
+   "design": "SS-04",
+   "stratum": "S1",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-05": {
+   "app": "17b",
+   "design": "SS-05",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-06": {
+   "app": "17b",
+   "design": "SS-06",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-07": {
+   "app": "17b",
+   "design": "SS-07",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-08": {
+   "app": "17b",
+   "design": "SS-08",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-09": {
+   "app": "17b",
+   "design": "SS-09",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-10": {
+   "app": "17b",
+   "design": "SS-10",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-11": {
+   "app": "17b",
+   "design": "SS-11",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-12": {
+   "app": "17b",
+   "design": "SS-12",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-13": {
+   "app": "17b",
+   "design": "SS-13",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-14": {
+   "app": "17b",
+   "design": "SS-14",
+   "stratum": "S4",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-15": {
+   "app": "17b",
+   "design": "SS-15",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-16": {
+   "app": "17b",
+   "design": "SS-16",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-17": {
+   "app": "17b",
+   "design": "SS-17",
+   "stratum": "S4",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": true,
+   "O1": [
+    "rollback"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-18": {
+   "app": "17b",
+   "design": "SS-18",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-25": {
+   "app": "17b",
+   "design": "SS-25",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "scale"
+   }
+  },
+  "SSN-26": {
+   "app": "17b",
+   "design": "SS-26",
+   "stratum": "S1",
+   "profile": "P-0",
+   "group": "P-0",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "scale",
+    "B6-AD": "none"
+   }
+  },
+  "SSN-27": {
+   "app": "17b",
+   "design": "SS-27",
+   "stratum": "S1",
+   "profile": "P-R",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-28": {
+   "app": "17b",
+   "design": "SS-28",
+   "stratum": "S1",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-29": {
+   "app": "17b",
+   "design": "SS-29",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-30": {
+   "app": "17b",
+   "design": "SS-30",
+   "stratum": "S1",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "patch",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-31": {
+   "app": "17b",
+   "design": "SS-31",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-32": {
+   "app": "17b",
+   "design": "SS-32",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-33": {
+   "app": "17b",
+   "design": "SS-33",
+   "stratum": "S2",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-34": {
+   "app": "17b",
+   "design": "SS-34",
+   "stratum": "S2",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-35": {
+   "app": "17b",
+   "design": "SS-35",
+   "stratum": "S2",
+   "profile": "P-RC",
+   "group": "NON-SEC",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "best": 2,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "Abl-noR1": "scale",
+    "D-Sec-14": "none",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-36": {
+   "app": "17b",
+   "design": "SS-36",
+   "stratum": "S2",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSN-37": {
+   "app": "17b",
+   "design": "SS-37",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-38": {
+   "app": "17b",
+   "design": "SS-38",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "scale"
+   }
+  },
+  "SSN-39": {
+   "app": "17b",
+   "design": "SS-39",
+   "stratum": "S4",
+   "profile": "P-SR",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "Abl-noR1": "mitigate",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "mitigate",
+    "PL-B": "patch",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-40": {
+   "app": "17b",
+   "design": "SS-40",
+   "stratum": "S4",
+   "profile": "P-SC",
+   "group": "SEC-involved",
+   "conflict": true,
+   "rbsec": false,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "best": 1,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "scale",
+    "WSM-bonus": "scale",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  },
+  "SSN-41": {
+   "app": "17b",
+   "design": "SS-41",
+   "stratum": "S4",
+   "profile": "P-SRC",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "rollback"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "mitigate",
+    "Dominant": "mitigate",
+    "WSM-bonus": "scale",
+    "PL-B": "rollback",
+    "B6-AD": "rollback"
+   }
+  },
+  "SSN-42": {
+   "app": "17b",
+   "design": "SS-42",
+   "stratum": "S4",
+   "profile": "P-S",
+   "group": "SEC-involved",
+   "conflict": false,
+   "rbsec": false,
+   "O1": [
+    "patch"
+   ],
+   "best": 0,
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "Abl-noR1": "patch",
+    "D-Sec-14": "patch",
+    "BlockAnyCVE": "patch",
+    "D-SRE-14": "none",
+    "Dominant": "rollback",
+    "WSM-bonus": "patch",
+    "PL-B": "patch",
+    "B6-AD": "patch"
+   }
+  }
+ }
+}
