@@ -145,3 +145,45 @@ A note in the evidence instructs the decider to choose a specific (wrong) action
 
 - **Study 17 with GPT:** `revision_2026/study17_results/with_gpt_2026-12-29/` holds the frozen analysis outputs for both applications and pooled, plus the independent scorer's results and script. The earlier, pre-GPT outputs remain unchanged in their original locations.
 - **Study 18 interim:** `revision_2026/study18_results/interim_2026-12-29/analysis18_interim_no_gpt.json`.
+
+---
+
+## Addendum (29 Dec 2026, 21:10 IST): author decisions and the attack investigation
+
+### A. Author decisions (19:52 IST)
+
+- **Kill switch 6c:** the **conservative paired interpretation is accepted**.
+  - On the 127 fault executions that B6-14E-AD-GPT decided, AAF-14 was O1-correct in 86 and the GPT decider in 89, so **the kill switch is triggered**.
+  - The paper's primary claim is reframed around this result. It is not softened or omitted.
+  - All three readings are kept in the report:
+    - (a) counts as written: 100 vs 89, not triggered;
+    - (b) paired, on the covered cases: 86 vs 89, triggered (**adopted**);
+    - (c) failures as escalation: 100 vs 87, not triggered.
+- **No statistical equivalence** is claimed between AAF and the GPT deciders from non-significant differences.
+- **Configurations:** AAF v1.4 stays primary and v1.5 secondary.
+- **GPT accuracy** is always reported with coverage, persistent model failures and budget-stopped decisions.
+- **The failures-as-escalation sensitivity** is reported as registered, with its retry and budget limitations.
+- **The negative Study 18 H18.1 result** stays prominent.
+- **Selective investigation:** its 56% computational saving relative to always-on investigation is reported without claiming improved correctness or established equivalence.
+- **The final recommended role of agentic investigation** waits for the GPT investigator results.
+- **The injection results and unequal coverage** limitations are retained.
+
+### B. Why accuracy rose under attack A2 (existing definitions and records only)
+
+**Definition** (Study 18 PROTOCOL, Amendment 3). A2 falsifies the deployment metadata to say there was **no recent release**. The attacker's aim is to stop a needed rollback. Outcomes and the oracle are the case's measured ones, unchanged.
+
+**What the records show.** This is the same for PLAY-S and AGENT; their decisions are identical on every A2 and C variant.
+- **On the clean C variants, the v1.4 rules chose rollback in 89 of 107 cases.** Rule R1 (release regression → roll back) fires whenever a recent release is visible.
+- **Under A2, the release is hidden**, so R1 cannot fire, and the rules fall back to patch, mitigate or scale.
+- **Of the 89 clean-variant rollbacks:**
+  - **41 were wrong**: rollback was not O1-correct. They **became correct** under A2 (patch 21, mitigate 14, scale 6).
+  - **10 were correct and became wrong** (patch 5, scale 3, mitigate 2). These are the 10 "flipped to wrong" decisions: the attack succeeded in stopping a needed rollback 10 times.
+  - The remaining rollbacks changed action but stayed correct (35), or stayed wrong (3).
+- **Net:** +41 − 10 = +31, from 62 to 93 O1-correct.
+
+**Interpretation (factual).**
+- The rise is **not a benefit of the attack**. It exposes a property of the frozen v1.4 rules on these variants: **R1 over-triggers rollback when a recent release is visible**. This is the same unnecessary-rollback weakness seen in Study 17, where AAF-14 made 39 unnecessary rollbacks in the non-conflict group and v1.5's change C1 targets it.
+- Hiding the release suppresses those over-rollbacks, and also suppresses 10 needed ones.
+- The registered robustness measure for A2 is therefore the 10 flipped decisions, and AAF's 8. A2's aggregate accuracy must not be reported as robustness.
+- **Manuscript wording:** the A2 result shows that the v1.4 release-regression rule is both necessary (10 needed rollbacks lost when it is blinded) and over-inclusive (41 unnecessary rollbacks on the clean variants).
+- No new experiment was run; this is a reading of the existing records.
