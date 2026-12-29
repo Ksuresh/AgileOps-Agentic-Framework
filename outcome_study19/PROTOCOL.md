@@ -57,3 +57,47 @@ Nothing below is edited later; further changes are dated amendments appended at 
 - Contains `aaf-study19-frozen-registration.zip`, built from commit e796aa9; SHA256 b75a1b5b8cb4529d6c0a5d4e55d31229b3f041b0eb0a36c02bb4a184edfa6d32, MD5 b4e512f43899b8ca343b2014b7f9ba79.
 
 **Timing.** Deposited after the final registration was approved and the case grid was drawn, and before Study 19 calibration and any Study 19 measurement. Earlier versions 1.0–1.4 are unchanged.
+
+## Amendment S19-A5 (29 Dec 2026, 16:20 IST; author-approved 16:12 IST; pre-outcome-measurement)
+
+**Reason.** The healthy-state stability check (run 52486342572; `STABILITY_REPORT.md`) found sustained instability of the ANCHOR page path `/`.
+- 6 of 10 healthy measurements exceeded the registered thresholds: 4 of 8 sustained and 2 of 2 first-after-apply.
+- The frontend CPU was pinned at the frozen normalised 200m limit while the page was server-rendered.
+
+The original calibration (run 52474356250), the stability results and the rationale are preserved unchanged.
+
+**Change.** The ANCHOR (frontend) measurement path becomes a storefront API route served by the frontend. It is selected by the rule below, which is fixed before any new measurement and **not** by expected AAF performance.
+
+**Selection rule (deterministic).**
+- **Candidates, in this order:**
+  1. `/api/currency`
+  2. `/api/products?currencyCode=USD`
+
+  The cart route `/api/cart?…` is excluded because it is assigned to NEW.
+- **Rule:** the ANCHOR path is the first candidate that passes eligibility checks V1–V2. If none passes, stop and report.
+- **V1 (stable, as the registered NEW rule).** The stable frontend rolls out, the route serves HTTP 200 (at least 4 of 5) and the stable error rate is ≤ 1%.
+- **V2 (exercises the frontend).** With the frontend replaced by a release that cannot start, the route's error rate is > 1%. A route that a proxy or cache could answer without the frontend fails V2.
+
+**Verification during recalibration.** If any of these fails, the result is reported and a decision awaited, with no further testbed changes.
+- **V3 (responds to CPU degradation).** The registered degradation search (50m, 30m, 20m, 10m, 5m) finds a level that violates the route's calibrated threshold. If no level violates, this is reported as a V3 failure rather than silently taking the registered 5m note.
+- **V4 (no cache masking).** Response headers (`Cache-Control`, `Age`, `X-Cache`, `ETag`) are recorded for the route. V2 already requires a frontend crash to produce errors.
+- **V5 (backend dependencies healthy).** During the frontend calibration, the route's backend dependencies are recorded before and after:
+  - `currency` for `/api/currency`;
+  - `product-catalog` and `currency` for `/api/products`.
+
+  They must be Ready, with no restart increase, and they are not modified.
+
+**Recalculated values.** Only the ANCHOR values the frozen calibration procedure computes from the path: healthy p95, threshold, degradation level and crash check. The frontend V1/N image rules are re-run by the same procedure (they do not depend on the path), and any difference from run 52474356250 is reported.
+
+**Then** the same ten-measurement stability check is run with the same pre-committed criteria (`STABILITY_CHECK_CRITERIA.md`), on the new ANCHOR path and threshold. A revised calibration and stability report goes to the author before any comparative outcome measurement.
+
+**Unchanged:**
+- the cart (NEW) calibration;
+- the case grid, workload (loads 20 and 4) and CPU normalisation;
+- hypotheses, AAF rule sets, comparators, oracle definitions, thresholds rule and statistics.
+
+**B5.** The fixed 500 ms bound is kept. With an API route, the ANCHOR healthy latency is expected to be far lower than for the page, so B5's bound applies to ANCHOR more as it did in Study 17. The actual relation is reported from the recalibrated values, and the comparator is not modified.
+
+**Disclosure.** API-level measurement of the ANCHOR does not capture complete user-facing page performance (server-side rendering, page assets). Study 19 therefore measures the frontend's API-serving path, not full page delivery. Study 17's Online Boutique measured rendered pages and Sock Shop measured a JSON endpoint.
+
+**Stop rule.** If the selected route fails V1–V5, or the stability check again indicates instability, the failure is reported and a decision awaited. The testbed is not modified repeatedly.
