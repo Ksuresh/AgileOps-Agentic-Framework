@@ -1,0 +1,444 @@
+{
+  "run": "52510674498",
+  "applies": [
+    {
+      "block": 1,
+      "rollout_ok": true,
+      "warmup": {
+        "s": 0.2,
+        "ready": true
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   325m   8%    3861Mi   24%",
+        "frontend_top": "error: metrics not available yet",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      }
+    },
+    {
+      "block": 2,
+      "rollout_ok": true,
+      "warmup": {
+        "s": 0.2,
+        "ready": true
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   687m   17%   4147Mi   25%",
+        "frontend_top": "error: metrics not available yet",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "order": 1,
+      "block": 1,
+      "position": 1,
+      "first_after_apply": true,
+      "started_unix": 1798543857.9,
+      "p95_ms": 496.58848199999284,
+      "error_pct": 0.0,
+      "requests": 5538,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 181.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:30:57.867169+00:00",
+        "finished_utc": "2026-12-29T11:31:42.997072+00:00",
+        "requests": 5538,
+        "successes": 5538,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 104.630439999994,
+        "latency_p95_ms": 496.58848199999284,
+        "latency_p99_ms": 599.1663249999988,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   657m   16%   4095Mi   25%",
+        "frontend_top": "frontend-b88687578-chsl4   200m   144Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "position": 2,
+      "first_after_apply": false,
+      "started_unix": 1798543909.3,
+      "p95_ms": 572.6711689999888,
+      "error_pct": 0.0,
+      "requests": 5496,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 199.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:31:49.265373+00:00",
+        "finished_utc": "2026-12-29T11:32:34.400726+00:00",
+        "requests": 5496,
+        "successes": 5496,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 108.55814399997143,
+        "latency_p95_ms": 572.6711689999888,
+        "latency_p99_ms": 690.0991379999937,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   643m   16%   4117Mi   25%",
+        "frontend_top": "frontend-b88687578-chsl4   199m   150Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "position": 3,
+      "first_after_apply": false,
+      "started_unix": 1798543954.7,
+      "p95_ms": 502.03922500003273,
+      "error_pct": 0.0,
+      "requests": 5564,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 198.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:32:34.688376+00:00",
+        "finished_utc": "2026-12-29T11:33:19.979299+00:00",
+        "requests": 5564,
+        "successes": 5564,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 106.96185000000469,
+        "latency_p95_ms": 502.03922500003273,
+        "latency_p99_ms": 683.6605550000172,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   638m   15%   4137Mi   25%",
+        "frontend_top": "frontend-b88687578-chsl4   198m   151Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "position": 4,
+      "first_after_apply": false,
+      "started_unix": 1798544000.3,
+      "p95_ms": 520.9061339999721,
+      "error_pct": 0.017337031900138695,
+      "requests": 5768,
+      "failures": 1,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 196.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:33:20.318564+00:00",
+        "finished_utc": "2026-12-29T11:34:05.696967+00:00",
+        "requests": 5768,
+        "successes": 5767,
+        "failures": 1,
+        "error_rate_pct": 0.017337031900138695,
+        "availability_pct": 99.98266296809986,
+        "latency_p50_ms": 104.70376999995779,
+        "latency_p95_ms": 520.9061339999721,
+        "latency_p99_ms": 688.1822959999795,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   658m   16%   4155Mi   26%",
+        "frontend_top": "frontend-b88687578-chsl4   199m   156Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "position": 5,
+      "first_after_apply": false,
+      "started_unix": 1798544046.0,
+      "p95_ms": 592.0721420000064,
+      "error_pct": 0.0,
+      "requests": 5761,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 197.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:34:06.006025+00:00",
+        "finished_utc": "2026-12-29T11:34:51.097514+00:00",
+        "requests": 5761,
+        "successes": 5761,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 104.85771600002636,
+        "latency_p95_ms": 592.0721420000064,
+        "latency_p99_ms": 698.6353089999966,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   707m   17%   4131Mi   25%",
+        "frontend_top": "frontend-b88687578-chsl4   199m   155Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 6,
+      "block": 2,
+      "position": 1,
+      "first_after_apply": true,
+      "started_unix": 1798544102.1,
+      "p95_ms": 594.1951699999208,
+      "error_pct": 0.0,
+      "requests": 4831,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 182.33333333333334,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:35:02.131071+00:00",
+        "finished_utc": "2026-12-29T11:35:47.206923+00:00",
+        "requests": 4831,
+        "successes": 4831,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 142.06549400000767,
+        "latency_p95_ms": 594.1951699999208,
+        "latency_p99_ms": 701.5692510000235,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   657m   16%   4156Mi   26%",
+        "frontend_top": "frontend-695879b97-mn2pg   199m   141Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 7,
+      "block": 2,
+      "position": 2,
+      "first_after_apply": false,
+      "started_unix": 1798544147.5,
+      "p95_ms": 594.8441200000616,
+      "error_pct": 0.019387359441644048,
+      "requests": 5158,
+      "failures": 1,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 199.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:35:47.516535+00:00",
+        "finished_utc": "2026-12-29T11:36:32.710105+00:00",
+        "requests": 5158,
+        "successes": 5157,
+        "failures": 1,
+        "error_rate_pct": 0.019387359441644048,
+        "availability_pct": 99.98061264055836,
+        "latency_p50_ms": 140.23162900002717,
+        "latency_p95_ms": 594.8441200000616,
+        "latency_p99_ms": 698.5606099999586,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   680m   17%   4155Mi   25%",
+        "frontend_top": "frontend-695879b97-mn2pg   199m   148Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 8,
+      "block": 2,
+      "position": 3,
+      "first_after_apply": false,
+      "started_unix": 1798544193.0,
+      "p95_ms": 566.0262390000526,
+      "error_pct": 0.0,
+      "requests": 5404,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 198.33333333333334,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:36:33.019819+00:00",
+        "finished_utc": "2026-12-29T11:37:18.165005+00:00",
+        "requests": 5404,
+        "successes": 5404,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 141.04568200002632,
+        "latency_p95_ms": 566.0262390000526,
+        "latency_p99_ms": 699.462533999963,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   657m   16%   4176Mi   26%",
+        "frontend_top": "frontend-695879b97-mn2pg   199m   149Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 9,
+      "block": 2,
+      "position": 4,
+      "first_after_apply": false,
+      "started_unix": 1798544238.5,
+      "p95_ms": 603.7510219999831,
+      "error_pct": 0.020088388911209322,
+      "requests": 4978,
+      "failures": 1,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 197.66666666666666,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:37:18.455537+00:00",
+        "finished_utc": "2026-12-29T11:38:03.508842+00:00",
+        "requests": 4978,
+        "successes": 4977,
+        "failures": 1,
+        "error_rate_pct": 0.020088388911209322,
+        "availability_pct": 99.9799116110888,
+        "latency_p50_ms": 133.9323649999642,
+        "latency_p95_ms": 603.7510219999831,
+        "latency_p99_ms": 703.0360669999709,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   653m   16%   4206Mi   26%",
+        "frontend_top": "frontend-695879b97-mn2pg   199m   150Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 10,
+      "block": 2,
+      "position": 5,
+      "first_after_apply": false,
+      "started_unix": 1798544283.8,
+      "p95_ms": 600.029319999976,
+      "error_pct": 0.0,
+      "requests": 5588,
+      "failures": 0,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 196.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T11:38:03.817357+00:00",
+        "finished_utc": "2026-12-29T11:38:49.107554+00:00",
+        "requests": 5588,
+        "successes": 5588,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "availability_pct": 100.0,
+        "latency_p50_ms": 106.13722499999767,
+        "latency_p95_ms": 600.029319999976,
+        "latency_p99_ms": 696.6233319999446,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   681m   17%   4207Mi   26%",
+        "frontend_top": "frontend-695879b97-mn2pg   199m   155Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "No resources found in default namespace."
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "exceed_error": 0,
+    "exceed_p95": 0,
+    "exceed_any": 0,
+    "first_after_apply_exceed_any": 0,
+    "sustained_exceed_any": 0,
+    "median_p95_ms": 592.0721420000064,
+    "p95_threshold_ms": 1013.5703579999245,
+    "timeouts_total": 0,
+    "failures_total": 3,
+    "co_occurrence": 0
+  }
+}
