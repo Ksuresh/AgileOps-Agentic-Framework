@@ -1,0 +1,44 @@
+name: Study 17 GPT JSONDecodeError diagnostic (operational; decisions discarded)
+# Author-approved 29 Dec 2026 10:11 IST. Re-issues the frozen GPT arms' calls for a few previously failed decisions and
+# keeps the raw replies around the unchanged frozen parser. Nothing is written to gpt_rows.jsonl or scored.
+
+on:
+  push:
+    branches: [text-evidence-pilot]
+    paths: ["ops17/DIAG_RUN"]
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      OPENAI_MODEL: gpt-5.6-luna
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Config (explicit caps required)
+        run: |
+          get() { grep -E "^$1=" ops17/DIAG_RUN | cut -d= -f2- || true; }
+          for k in STUDY MAX_CALLS MAX_TOKENS N_DECISIONS DIAG_ARMS; do echo "$k=$(get $k)" >> "$GITHUB_ENV"; done
+          C=$(get MAX_CALLS); T=$(get MAX_TOKENS)
+          if ! [[ "$C" =~ ^[0-9]+$ && "$T" =~ ^[0-9]+$ ]]; then echo "::error::explicit numeric MAX_CALLS and MAX_TOKENS required"; exit 1; fi
+      - name: Diagnostic
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python ops17/diag_json17.py 2>&1 | tail -c 60000 | tee ops17/diag_log_${GITHUB_RUN_ID}.txt; exit ${PIPESTATUS[0]}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p ops17/diagnostics; mv ops17/diag_log_*.txt ops17/diagnostics/ 2>/dev/null || true
+          git add -f ops17/diagnostics
+          git commit -m "Study 17 GPT JSON diagnostic: run ${GITHUB_RUN_ID} [skip ci]" || echo "nothing"
+          for i in 1 2 3 4 5 6; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*9)); done
