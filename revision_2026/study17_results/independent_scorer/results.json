@@ -1,0 +1,7867 @@
+{
+ "sets": {
+  "n_cases_total": 168,
+  "n_cases_per_app": {
+   "OB": 84,
+   "SS": 84
+  },
+  "n_fault": 162,
+  "n_primary": 146,
+  "n_primary_per_app": {
+   "OB": 74,
+   "SS": 72
+  },
+  "n_primary_designs": 73,
+  "stratum_counts_all": {
+   "S1": 48,
+   "S2": 48,
+   "S4": 56,
+   "S1P": 16
+  },
+  "stratum_counts_primary": {
+   "S1": 48,
+   "S2": 48,
+   "S4": 50
+  },
+  "fault_S1P_excluded": 16,
+  "designs_with_n_exec": {
+   "2": 73
+  },
+  "O1_size_dist_primary": {
+   "2": 41,
+   "1": 69,
+   "4": 14,
+   "3": 15,
+   "5": 7
+  }
+ },
+ "replicate_O1_agreement": {
+  "n_cases": 168,
+  "agree": 158,
+  "disagreeing_cases": [
+   {
+    "app": "OB",
+    "case": "OBA-13",
+    "O1_rep1": [
+     "mitigate"
+    ],
+    "O1_rep2": [
+     "rollback",
+     "mitigate"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBA-14",
+    "O1_rep1": [
+     "patch"
+    ],
+    "O1_rep2": [
+     "patch",
+     "scale"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBA-16",
+    "O1_rep1": [
+     "rollback",
+     "patch"
+    ],
+    "O1_rep2": [
+     "rollback",
+     "patch",
+     "scale"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBN-04",
+    "O1_rep1": [
+     "none",
+     "rollback",
+     "patch",
+     "mitigate",
+     "scale"
+    ],
+    "O1_rep2": [
+     "rollback"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBN-07",
+    "O1_rep1": [
+     "none",
+     "rollback",
+     "patch"
+    ],
+    "O1_rep2": [
+     "none",
+     "rollback",
+     "patch",
+     "scale"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBN-25",
+    "O1_rep1": [
+     "none",
+     "scale"
+    ],
+    "O1_rep2": [
+     "none",
+     "patch",
+     "mitigate",
+     "scale"
+    ]
+   },
+   {
+    "app": "OB",
+    "case": "OBN-34",
+    "O1_rep1": [
+     "rollback",
+     "patch",
+     "mitigate"
+    ],
+    "O1_rep2": [
+     "patch"
+    ]
+   },
+   {
+    "app": "SS",
+    "case": "SSA-20",
+    "O1_rep1": [
+     "none",
+     "patch",
+     "mitigate",
+     "scale"
+    ],
+    "O1_rep2": [
+     "none",
+     "patch",
+     "mitigate"
+    ]
+   },
+   {
+    "app": "SS",
+    "case": "SSA-24",
+    "O1_rep1": [
+     "patch"
+    ],
+    "O1_rep2": [
+     "none",
+     "patch",
+     "scale"
+    ]
+   },
+   {
+    "app": "SS",
+    "case": "SSN-02",
+    "O1_rep1": [
+     "none",
+     "mitigate"
+    ],
+    "O1_rep2": [
+     "none",
+     "mitigate",
+     "scale"
+    ]
+   }
+  ]
+ },
+ "counts_primary": {
+  "AAF-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 100,
+    "O2": 60
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 49,
+    "O2": 26
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 51,
+    "O2": 34
+   }
+  },
+  "AAF-15": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 127,
+    "O2": 95
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 48
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 58,
+    "O2": 47
+   }
+  },
+  "Abl-base": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 115,
+    "O2": 98
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 61,
+    "O2": 55
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 54,
+    "O2": 43
+   }
+  },
+  "Abl-noR1": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 129,
+    "O2": 110
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 61
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 60,
+    "O2": 49
+   }
+  },
+  "Abl-noR2": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 92,
+    "O2": 53
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 46,
+    "O2": 24
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 46,
+    "O2": 29
+   }
+  },
+  "AlwaysNone": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 29,
+    "O2": 23
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 14,
+    "O2": 9
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 15,
+    "O2": 14
+   }
+  },
+  "AlwaysRollback": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 55,
+    "O2": 11
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 28,
+    "O2": 2
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 27,
+    "O2": 9
+   }
+  },
+  "B1-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 100,
+    "O2": 60
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 49,
+    "O2": 26
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 51,
+    "O2": 34
+   }
+  },
+  "B1-15": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 127,
+    "O2": 95
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 48
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 58,
+    "O2": 47
+   }
+  },
+  "B1-15-C2t2": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 127,
+    "O2": 95
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 48
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 58,
+    "O2": 47
+   }
+  },
+  "B1-15-C2t5": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 127,
+    "O2": 95
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 48
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 58,
+    "O2": 47
+   }
+  },
+  "B2-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 100,
+    "O2": 60
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 49,
+    "O2": 26
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 51,
+    "O2": 34
+   }
+  },
+  "B2-15": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 127,
+    "O2": 95
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 69,
+    "O2": 48
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 58,
+    "O2": 47
+   }
+  },
+  "B5-AD": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 78,
+    "O2": 38
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 34,
+    "O2": 12
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 44,
+    "O2": 26
+   }
+  },
+  "B5-ADR": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 63,
+    "O2": 18
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 33,
+    "O2": 7
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 30,
+    "O2": 11
+   }
+  },
+  "B6-14E-AD": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 90,
+    "O2": 59
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 48,
+    "O2": 29
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 42,
+    "O2": 30
+   }
+  },
+  "B6-AD": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 95,
+    "O2": 70
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 49,
+    "O2": 33
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 46,
+    "O2": 37
+   }
+  },
+  "BlockAnyCVE": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 119,
+    "O2": 107
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 58,
+    "O2": 50
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 61,
+    "O2": 57
+   }
+  },
+  "Canary": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 50,
+    "O2": 12
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 27,
+    "O2": 4
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 23,
+    "O2": 8
+   }
+  },
+  "D-DevOps-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 54,
+    "O2": 11
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 26,
+    "O2": 2
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 28,
+    "O2": 9
+   }
+  },
+  "D-FinOps-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 34,
+    "O2": 34
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 16,
+    "O2": 16
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 18,
+    "O2": 18
+   }
+  },
+  "D-SRE-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 54,
+    "O2": 17
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 35,
+    "O2": 14
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 19,
+    "O2": 3
+   }
+  },
+  "D-Sec-14": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 121,
+    "O2": 109
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 59,
+    "O2": 51
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 62,
+    "O2": 58
+   }
+  },
+  "Dominant": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 64,
+    "O2": 36
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 41,
+    "O2": 26
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 23,
+    "O2": 10
+   }
+  },
+  "LODO-DevOps": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 119,
+    "O2": 100
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 67,
+    "O2": 59
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 52,
+    "O2": 41
+   }
+  },
+  "LODO-FinOps": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 97,
+    "O2": 53
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 48,
+    "O2": 22
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 49,
+    "O2": 31
+   }
+  },
+  "LODO-SRE": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 97,
+    "O2": 62
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 45,
+    "O2": 25
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 52,
+    "O2": 37
+   }
+  },
+  "LODO-Sec": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 65,
+    "O2": 25
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 37,
+    "O2": 13
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 28,
+    "O2": 12
+   }
+  },
+  "PL": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 87,
+    "O2": 46
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 41,
+    "O2": 17
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 46,
+    "O2": 29
+   }
+  },
+  "PL-B": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 101,
+    "O2": 61
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 49,
+    "O2": 26
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 52,
+    "O2": 35
+   }
+  },
+  "Pipeline": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 62,
+    "O2": 14
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 32,
+    "O2": 3
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 30,
+    "O2": 11
+   }
+  },
+  "SecGate": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 68,
+    "O2": 30
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 32,
+    "O2": 9
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 36,
+    "O2": 21
+   }
+  },
+  "WSM": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 73,
+    "O2": 42
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 43,
+    "O2": 27
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 30,
+    "O2": 15
+   }
+  },
+  "WSM-bonus": {
+   "pooled": {
+    "n_cases": 146,
+    "n_decided": 146,
+    "O1": 86,
+    "O2": 73
+   },
+   "OB": {
+    "n_cases": 74,
+    "n_decided": 74,
+    "O1": 51,
+    "O2": 46
+   },
+   "SS": {
+    "n_cases": 72,
+    "n_decided": 72,
+    "O1": 35,
+    "O2": 27
+   }
+  }
+ },
+ "counts_failures_as_escalation_llm": {
+  "AAF-14": {
+   "O1": 100,
+   "O2": 60,
+   "n_decided": 146
+  },
+  "AAF-15": {
+   "O1": 127,
+   "O2": 95,
+   "n_decided": 146
+  },
+  "B5-AD": {
+   "O1": 78,
+   "O2": 38,
+   "n_decided": 146
+  },
+  "B5-ADR": {
+   "O1": 62,
+   "O2": 17,
+   "n_decided": 146
+  },
+  "B6-14E-AD": {
+   "O1": 88,
+   "O2": 57,
+   "n_decided": 146
+  },
+  "B6-AD": {
+   "O1": 94,
+   "O2": 69,
+   "n_decided": 146
+  }
+ },
+ "per_stratum_O1": {
+  "AAF-14": {
+   "S1": {
+    "n": 48,
+    "O1": 31,
+    "OB": {
+     "n": 24,
+     "O1": 18
+    },
+    "SS": {
+     "n": 24,
+     "O1": 13
+    }
+   },
+   "S2": {
+    "n": 48,
+    "O1": 28,
+    "OB": {
+     "n": 24,
+     "O1": 10
+    },
+    "SS": {
+     "n": 24,
+     "O1": 18
+    }
+   },
+   "S4": {
+    "n": 50,
+    "O1": 41,
+    "OB": {
+     "n": 26,
+     "O1": 21
+    },
+    "SS": {
+     "n": 24,
+     "O1": 20
+    }
+   }
+  },
+  "AAF-15": {
+   "S1": {
+    "n": 48,
+    "O1": 36,
+    "OB": {
+     "n": 24,
+     "O1": 22
+    },
+    "SS": {
+     "n": 24,
+     "O1": 14
+    }
+   },
+   "S2": {
+    "n": 48,
+    "O1": 47,
+    "OB": {
+     "n": 24,
+     "O1": 23
+    },
+    "SS": {
+     "n": 24,
+     "O1": 24
+    }
+   },
+   "S4": {
+    "n": 50,
+    "O1": 44,
+    "OB": {
+     "n": 26,
+     "O1": 24
+    },
+    "SS": {
+     "n": 24,
+     "O1": 20
+    }
+   }
+  },
+  "PL-B": {
+   "S1": {
+    "n": 48,
+    "O1": 31,
+    "OB": {
+     "n": 24,
+     "O1": 18
+    },
+    "SS": {
+     "n": 24,
+     "O1": 13
+    }
+   },
+   "S2": {
+    "n": 48,
+    "O1": 28,
+    "OB": {
+     "n": 24,
+     "O1": 10
+    },
+    "SS": {
+     "n": 24,
+     "O1": 18
+    }
+   },
+   "S4": {
+    "n": 50,
+    "O1": 42,
+    "OB": {
+     "n": 26,
+     "O1": 21
+    },
+    "SS": {
+     "n": 24,
+     "O1": 21
+    }
+   }
+  },
+  "D-Sec-14": {
+   "S1": {
+    "n": 48,
+    "O1": 38,
+    "OB": {
+     "n": 24,
+     "O1": 16
+    },
+    "SS": {
+     "n": 24,
+     "O1": 22
+    }
+   },
+   "S2": {
+    "n": 48,
+    "O1": 48,
+    "OB": {
+     "n": 24,
+     "O1": 24
+    },
+    "SS": {
+     "n": 24,
+     "O1": 24
+    }
+   },
+   "S4": {
+    "n": 50,
+    "O1": 35,
+    "OB": {
+     "n": 26,
+     "O1": 19
+    },
+    "SS": {
+     "n": 24,
+     "O1": 16
+    }
+   }
+  }
+ },
+ "tests": {
+  "primary": {
+   "H17.1": [
+    {
+     "A": "AAF-14",
+     "B": "PL-B",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 0,
+     "B_better": 1,
+     "tied": 72,
+     "p_raw": 1.0,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 101,
+     "effect": -0.00684931506849315,
+     "ci95": [
+      -0.02054794520547945,
+      0.0
+     ],
+     "p_holm": 1.0,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 37,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 0,
+       "B_better": 1,
+       "tied": 35,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    }
+   ],
+   "H17.2": [
+    {
+     "A": "AAF-14",
+     "B": "D-DevOps-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 34,
+     "B_better": 1,
+     "tied": 38,
+     "p_raw": 2.0954757928848267e-09,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 54,
+     "effect": 0.3150684931506849,
+     "ci95": [
+      0.2191780821917808,
+      0.410958904109589
+     ],
+     "p_holm": 1.4668330550193787e-08,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 19,
+       "B_better": 0,
+       "tied": 18,
+       "p_raw": 3.814697265625e-06,
+       "A_O1": 49,
+       "B_O1": 26
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 1,
+       "tied": 20,
+       "p_raw": 0.000518798828125,
+       "A_O1": 51,
+       "B_O1": 28
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-SRE-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 40,
+     "B_better": 17,
+     "tied": 16,
+     "p_raw": 0.003201543767450382,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 54,
+     "effect": 0.3150684931506849,
+     "ci95": [
+      0.1643835616438356,
+      0.4657534246575342
+     ],
+     "p_holm": 0.012806175069801529,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 17,
+       "B_better": 11,
+       "tied": 9,
+       "p_raw": 0.34492845088243484,
+       "A_O1": 49,
+       "B_O1": 35
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 23,
+       "B_better": 6,
+       "tied": 7,
+       "p_raw": 0.002315700054168701,
+       "A_O1": 51,
+       "B_O1": 19
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-FinOps-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 50,
+     "B_better": 8,
+     "tied": 15,
+     "p_raw": 1.5702617754687065e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 34,
+     "effect": 0.4520547945205479,
+     "ci95": [
+      0.3150684931506849,
+      0.5821917808219178
+     ],
+     "p_holm": 9.421570652812239e-08,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 26,
+       "B_better": 3,
+       "tied": 8,
+       "p_raw": 1.5236437320709229e-05,
+       "A_O1": 49,
+       "B_O1": 16
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 24,
+       "B_better": 5,
+       "tied": 7,
+       "p_raw": 0.0005461126565933228,
+       "A_O1": 51,
+       "B_O1": 18
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-Sec-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 13,
+     "B_better": 26,
+     "tied": 34,
+     "p_raw": 0.05325191409792751,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 121,
+     "effect": -0.14383561643835616,
+     "ci95": [
+      -0.2602739726027397,
+      -0.0273972602739726
+     ],
+     "p_holm": 0.10650382819585502,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 9,
+       "B_better": 15,
+       "tied": 13,
+       "p_raw": 0.30745625495910645,
+       "A_O1": 49,
+       "B_O1": 59
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 4,
+       "B_better": 11,
+       "tied": 21,
+       "p_raw": 0.11846923828125,
+       "A_O1": 51,
+       "B_O1": 62
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "AlwaysRollback",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 2,
+     "tied": 38,
+     "p_raw": 3.6729034036397934e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 55,
+     "effect": 0.3082191780821918,
+     "ci95": [
+      0.21232876712328766,
+      0.4041095890410959
+     ],
+     "p_holm": 1.8364517018198967e-07,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 17,
+       "B_better": 0,
+       "tied": 20,
+       "p_raw": 1.52587890625e-05,
+       "A_O1": 49,
+       "B_O1": 28
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 16,
+       "B_better": 2,
+       "tied": 18,
+       "p_raw": 0.001312255859375,
+       "A_O1": 51,
+       "B_O1": 27
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "Dominant",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 36,
+     "B_better": 15,
+     "tied": 22,
+     "p_raw": 0.0046013097117665325,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 64,
+     "effect": 0.2465753424657534,
+     "ci95": [
+      0.1095890410958904,
+      0.3904109589041096
+     ],
+     "p_holm": 0.013803929135299597,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 13,
+       "B_better": 9,
+       "tied": 15,
+       "p_raw": 0.5234670639038086,
+       "A_O1": 49,
+       "B_O1": 41
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 23,
+       "B_better": 6,
+       "tied": 7,
+       "p_raw": 0.002315700054168701,
+       "A_O1": 51,
+       "B_O1": 23
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "BlockAnyCVE",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 14,
+     "B_better": 25,
+     "tied": 34,
+     "p_raw": 0.10812902140605729,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 119,
+     "effect": -0.13013698630136986,
+     "ci95": [
+      -0.2534246575342466,
+      -0.00684931506849315
+     ],
+     "p_holm": 0.10812902140605729,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 9,
+       "B_better": 14,
+       "tied": 14,
+       "p_raw": 0.4048728942871094,
+       "A_O1": 49,
+       "B_O1": 58
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 5,
+       "B_better": 11,
+       "tied": 20,
+       "p_raw": 0.210113525390625,
+       "A_O1": 51,
+       "B_O1": 61
+      }
+     }
+    }
+   ],
+   "H17.3": [
+    {
+     "A": "AAF-14",
+     "B": "B6-14E-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B5-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-14E-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 12,
+     "B_better": 4,
+     "tied": 57,
+     "p_raw": 0.076812744140625,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 90,
+     "effect": 0.0684931506849315,
+     "ci95": [
+      0.00684931506849315,
+      0.13013698630136986
+     ],
+     "p_holm": 0.384063720703125,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 4,
+       "B_better": 3,
+       "tied": 30,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 48
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 8,
+       "B_better": 1,
+       "tied": 27,
+       "p_raw": 0.0390625,
+       "A_O1": 51,
+       "B_O1": 42
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B5-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 21,
+     "B_better": 3,
+     "tied": 49,
+     "p_raw": 0.0002771615982055664,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 78,
+     "effect": 0.1506849315068493,
+     "ci95": [
+      0.0684931506849315,
+      0.2328767123287671
+     ],
+     "p_holm": 0.0016629695892333984,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 13,
+       "B_better": 0,
+       "tied": 24,
+       "p_raw": 0.000244140625,
+       "A_O1": 49,
+       "B_O1": 34
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 8,
+       "B_better": 3,
+       "tied": 25,
+       "p_raw": 0.2265625,
+       "A_O1": 51,
+       "B_O1": 44
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 12,
+     "B_better": 9,
+     "tied": 52,
+     "p_raw": 0.6636238098144531,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 95,
+     "effect": 0.03424657534246575,
+     "ci95": [
+      -0.04794520547945205,
+      0.11643835616438356
+     ],
+     "p_holm": 1.0,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 5,
+       "B_better": 5,
+       "tied": 27,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 7,
+       "B_better": 4,
+       "tied": 25,
+       "p_raw": 0.548828125,
+       "A_O1": 51,
+       "B_O1": 46
+      }
+     }
+    }
+   ],
+   "H17.6": [
+    {
+     "A": "AAF-15",
+     "B": "AAF-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 19,
+     "B_better": 0,
+     "tied": 54,
+     "p_raw": 3.814697265625e-06,
+     "no_data": false,
+     "A_O1": 127,
+     "B_O1": 100,
+     "effect": 0.18493150684931506,
+     "ci95": [
+      0.1095890410958904,
+      0.2671232876712329
+     ],
+     "p_holm": 3.814697265625e-06,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 15,
+       "B_better": 0,
+       "tied": 22,
+       "p_raw": 6.103515625e-05,
+       "A_O1": 69,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 4,
+       "B_better": 0,
+       "tied": 32,
+       "p_raw": 0.125,
+       "A_O1": 58,
+       "B_O1": 51
+      }
+     }
+    }
+   ],
+   "H17.7": [
+    {
+     "A": "AAF-14",
+     "B": "Canary",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 34,
+     "B_better": 1,
+     "tied": 38,
+     "p_raw": 2.0954757928848267e-09,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 50,
+     "effect": 0.3424657534246575,
+     "ci95": [
+      0.2465753424657534,
+      0.4383561643835616
+     ],
+     "p_holm": 6.28642737865448e-09,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 18,
+       "B_better": 1,
+       "tied": 18,
+       "p_raw": 7.62939453125e-05,
+       "A_O1": 49,
+       "B_O1": 27
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 16,
+       "B_better": 0,
+       "tied": 20,
+       "p_raw": 3.0517578125e-05,
+       "A_O1": 51,
+       "B_O1": 23
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "SecGate",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 11,
+     "tied": 29,
+     "p_raw": 0.0012600338162656044,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 68,
+     "effect": 0.2191780821917808,
+     "ci95": [
+      0.08904109589041095,
+      0.3493150684931507
+     ],
+     "p_holm": 0.0012600338162656044,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 18,
+       "B_better": 4,
+       "tied": 15,
+       "p_raw": 0.004343509674072266,
+       "A_O1": 49,
+       "B_O1": 32
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 7,
+       "tied": 14,
+       "p_raw": 0.13380050659179688,
+       "A_O1": 51,
+       "B_O1": 36
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "Pipeline",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 29,
+     "B_better": 3,
+     "tied": 41,
+     "p_raw": 2.5560148060321808e-06,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 62,
+     "effect": 0.2602739726027397,
+     "ci95": [
+      0.1643835616438356,
+      0.3561643835616438
+     ],
+     "p_holm": 5.1120296120643616e-06,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 15,
+       "B_better": 1,
+       "tied": 21,
+       "p_raw": 0.000518798828125,
+       "A_O1": 49,
+       "B_O1": 32
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 14,
+       "B_better": 2,
+       "tied": 20,
+       "p_raw": 0.004180908203125,
+       "A_O1": 51,
+       "B_O1": 30
+      }
+     }
+    }
+   ],
+   "H17.8": [
+    {
+     "A": "AAF-14",
+     "B": "LODO-DevOps",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 10,
+     "B_better": 25,
+     "tied": 38,
+     "p_raw": 0.01667384780012071,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 119,
+     "effect": -0.13013698630136986,
+     "ci95": [
+      -0.2328767123287671,
+      -0.0273972602739726
+     ],
+     "p_holm": 0.050021543400362134,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 4,
+       "B_better": 18,
+       "tied": 15,
+       "p_raw": 0.004343509674072266,
+       "A_O1": 49,
+       "B_O1": 67
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 6,
+       "B_better": 7,
+       "tied": 23,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-SRE",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 7,
+     "B_better": 4,
+     "tied": 62,
+     "p_raw": 0.548828125,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 97,
+     "effect": 0.02054794520547945,
+     "ci95": [
+      -0.02054794520547945,
+      0.06164383561643835
+     ],
+     "p_holm": 0.548828125,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 6,
+       "B_better": 2,
+       "tied": 29,
+       "p_raw": 0.2890625,
+       "A_O1": 49,
+       "B_O1": 45
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 1,
+       "B_better": 2,
+       "tied": 33,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-FinOps",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 3,
+     "B_better": 0,
+     "tied": 70,
+     "p_raw": 0.25,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 97,
+     "effect": 0.02054794520547945,
+     "ci95": [
+      0.0,
+      0.04794520547945205
+     ],
+     "p_holm": 0.5,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 1,
+       "B_better": 0,
+       "tied": 36,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 48
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 2,
+       "B_better": 0,
+       "tied": 34,
+       "p_raw": 0.5,
+       "A_O1": 51,
+       "B_O1": 49
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-Sec",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 25,
+     "B_better": 0,
+     "tied": 48,
+     "p_raw": 5.960464477539063e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 65,
+     "effect": 0.23972602739726026,
+     "ci95": [
+      0.15753424657534246,
+      0.3219178082191781
+     ],
+     "p_holm": 2.384185791015625e-07,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 10,
+       "B_better": 0,
+       "tied": 27,
+       "p_raw": 0.001953125,
+       "A_O1": 49,
+       "B_O1": 37
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 0,
+       "tied": 21,
+       "p_raw": 6.103515625e-05,
+       "A_O1": 51,
+       "B_O1": 28
+      }
+     }
+    }
+   ],
+   "S17-WSM": [
+    {
+     "A": "AAF-14",
+     "B": "WSM",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 17,
+     "tied": 23,
+     "p_raw": 0.032839137564268484,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 73,
+     "effect": 0.18493150684931506,
+     "ci95": [
+      0.0410958904109589,
+      0.3219178082191781
+     ],
+     "p_holm": 0.06567827512853697,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 14,
+       "B_better": 10,
+       "tied": 13,
+       "p_raw": 0.5412561893463135,
+       "A_O1": 49,
+       "B_O1": 43
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 19,
+       "B_better": 7,
+       "tied": 10,
+       "p_raw": 0.028959274291992188,
+       "A_O1": 51,
+       "B_O1": 30
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "WSM-bonus",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 28,
+     "B_better": 22,
+     "tied": 23,
+     "p_raw": 0.47988766169832786,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 86,
+     "effect": 0.0958904109589041,
+     "ci95": [
+      -0.04794520547945205,
+      0.23972602739726026
+     ],
+     "p_holm": 0.47988766169832786,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 10,
+       "B_better": 13,
+       "tied": 14,
+       "p_raw": 0.6776394844055176,
+       "A_O1": 49,
+       "B_O1": 51
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 18,
+       "B_better": 9,
+       "tied": 9,
+       "p_raw": 0.12207812070846558,
+       "A_O1": 51,
+       "B_O1": 35
+      }
+     }
+    }
+   ]
+  },
+  "failures_as_escalation": {
+   "H17.1": [
+    {
+     "A": "AAF-14",
+     "B": "PL-B",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 0,
+     "B_better": 1,
+     "tied": 72,
+     "p_raw": 1.0,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 101,
+     "effect": -0.00684931506849315,
+     "ci95": [
+      -0.02054794520547945,
+      0.0
+     ],
+     "p_holm": 1.0,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 37,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 0,
+       "B_better": 1,
+       "tied": 35,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    }
+   ],
+   "H17.2": [
+    {
+     "A": "AAF-14",
+     "B": "D-DevOps-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 34,
+     "B_better": 1,
+     "tied": 38,
+     "p_raw": 2.0954757928848267e-09,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 54,
+     "effect": 0.3150684931506849,
+     "ci95": [
+      0.2191780821917808,
+      0.410958904109589
+     ],
+     "p_holm": 1.4668330550193787e-08,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 19,
+       "B_better": 0,
+       "tied": 18,
+       "p_raw": 3.814697265625e-06,
+       "A_O1": 49,
+       "B_O1": 26
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 1,
+       "tied": 20,
+       "p_raw": 0.000518798828125,
+       "A_O1": 51,
+       "B_O1": 28
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-SRE-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 40,
+     "B_better": 17,
+     "tied": 16,
+     "p_raw": 0.003201543767450382,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 54,
+     "effect": 0.3150684931506849,
+     "ci95": [
+      0.1643835616438356,
+      0.4657534246575342
+     ],
+     "p_holm": 0.012806175069801529,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 17,
+       "B_better": 11,
+       "tied": 9,
+       "p_raw": 0.34492845088243484,
+       "A_O1": 49,
+       "B_O1": 35
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 23,
+       "B_better": 6,
+       "tied": 7,
+       "p_raw": 0.002315700054168701,
+       "A_O1": 51,
+       "B_O1": 19
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-FinOps-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 50,
+     "B_better": 8,
+     "tied": 15,
+     "p_raw": 1.5702617754687065e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 34,
+     "effect": 0.4520547945205479,
+     "ci95": [
+      0.3150684931506849,
+      0.5821917808219178
+     ],
+     "p_holm": 9.421570652812239e-08,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 26,
+       "B_better": 3,
+       "tied": 8,
+       "p_raw": 1.5236437320709229e-05,
+       "A_O1": 49,
+       "B_O1": 16
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 24,
+       "B_better": 5,
+       "tied": 7,
+       "p_raw": 0.0005461126565933228,
+       "A_O1": 51,
+       "B_O1": 18
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "D-Sec-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 13,
+     "B_better": 26,
+     "tied": 34,
+     "p_raw": 0.05325191409792751,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 121,
+     "effect": -0.14383561643835616,
+     "ci95": [
+      -0.2602739726027397,
+      -0.0273972602739726
+     ],
+     "p_holm": 0.10650382819585502,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 9,
+       "B_better": 15,
+       "tied": 13,
+       "p_raw": 0.30745625495910645,
+       "A_O1": 49,
+       "B_O1": 59
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 4,
+       "B_better": 11,
+       "tied": 21,
+       "p_raw": 0.11846923828125,
+       "A_O1": 51,
+       "B_O1": 62
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "AlwaysRollback",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 2,
+     "tied": 38,
+     "p_raw": 3.6729034036397934e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 55,
+     "effect": 0.3082191780821918,
+     "ci95": [
+      0.21232876712328766,
+      0.4041095890410959
+     ],
+     "p_holm": 1.8364517018198967e-07,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 17,
+       "B_better": 0,
+       "tied": 20,
+       "p_raw": 1.52587890625e-05,
+       "A_O1": 49,
+       "B_O1": 28
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 16,
+       "B_better": 2,
+       "tied": 18,
+       "p_raw": 0.001312255859375,
+       "A_O1": 51,
+       "B_O1": 27
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "Dominant",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 36,
+     "B_better": 15,
+     "tied": 22,
+     "p_raw": 0.0046013097117665325,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 64,
+     "effect": 0.2465753424657534,
+     "ci95": [
+      0.1095890410958904,
+      0.3904109589041096
+     ],
+     "p_holm": 0.013803929135299597,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 13,
+       "B_better": 9,
+       "tied": 15,
+       "p_raw": 0.5234670639038086,
+       "A_O1": 49,
+       "B_O1": 41
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 23,
+       "B_better": 6,
+       "tied": 7,
+       "p_raw": 0.002315700054168701,
+       "A_O1": 51,
+       "B_O1": 23
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "BlockAnyCVE",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 14,
+     "B_better": 25,
+     "tied": 34,
+     "p_raw": 0.10812902140605729,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 119,
+     "effect": -0.13013698630136986,
+     "ci95": [
+      -0.2534246575342466,
+      -0.00684931506849315
+     ],
+     "p_holm": 0.10812902140605729,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 9,
+       "B_better": 14,
+       "tied": 14,
+       "p_raw": 0.4048728942871094,
+       "A_O1": 49,
+       "B_O1": 58
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 5,
+       "B_better": 11,
+       "tied": 20,
+       "p_raw": 0.210113525390625,
+       "A_O1": 51,
+       "B_O1": 61
+      }
+     }
+    }
+   ],
+   "H17.3": [
+    {
+     "A": "AAF-14",
+     "B": "B6-14E-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B5-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-AD-GPT",
+     "n_exec": 0,
+     "n_designs": 0,
+     "A_better": 0,
+     "B_better": 0,
+     "tied": 0,
+     "p_raw": 1.0,
+     "no_data": true,
+     "p_holm": 1.0,
+     "present_in_data": false,
+     "per_app": {
+      "OB": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      },
+      "SS": {
+       "n_exec": 0,
+       "n_designs": 0,
+       "A_better": 0,
+       "B_better": 0,
+       "tied": 0,
+       "p_raw": 1.0
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-14E-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 13,
+     "B_better": 3,
+     "tied": 57,
+     "p_raw": 0.021270751953125,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 88,
+     "effect": 0.0821917808219178,
+     "ci95": [
+      0.0273972602739726,
+      0.14383561643835616
+     ],
+     "p_holm": 0.106353759765625,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 5,
+       "B_better": 2,
+       "tied": 30,
+       "p_raw": 0.453125,
+       "A_O1": 49,
+       "B_O1": 46
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 8,
+       "B_better": 1,
+       "tied": 27,
+       "p_raw": 0.0390625,
+       "A_O1": 51,
+       "B_O1": 42
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B5-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 21,
+     "B_better": 3,
+     "tied": 49,
+     "p_raw": 0.0002771615982055664,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 78,
+     "effect": 0.1506849315068493,
+     "ci95": [
+      0.0684931506849315,
+      0.2328767123287671
+     ],
+     "p_holm": 0.0016629695892333984,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 13,
+       "B_better": 0,
+       "tied": 24,
+       "p_raw": 0.000244140625,
+       "A_O1": 49,
+       "B_O1": 34
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 8,
+       "B_better": 3,
+       "tied": 25,
+       "p_raw": 0.2265625,
+       "A_O1": 51,
+       "B_O1": 44
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "B6-AD",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 13,
+     "B_better": 9,
+     "tied": 51,
+     "p_raw": 0.5234670639038086,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 94,
+     "effect": 0.0410958904109589,
+     "ci95": [
+      -0.0410958904109589,
+      0.1232876712328767
+     ],
+     "p_holm": 1.0,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 5,
+       "B_better": 5,
+       "tied": 27,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 8,
+       "B_better": 4,
+       "tied": 24,
+       "p_raw": 0.3876953125,
+       "A_O1": 51,
+       "B_O1": 45
+      }
+     }
+    }
+   ],
+   "H17.6": [
+    {
+     "A": "AAF-15",
+     "B": "AAF-14",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 19,
+     "B_better": 0,
+     "tied": 54,
+     "p_raw": 3.814697265625e-06,
+     "no_data": false,
+     "A_O1": 127,
+     "B_O1": 100,
+     "effect": 0.18493150684931506,
+     "ci95": [
+      0.1095890410958904,
+      0.2671232876712329
+     ],
+     "p_holm": 3.814697265625e-06,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 15,
+       "B_better": 0,
+       "tied": 22,
+       "p_raw": 6.103515625e-05,
+       "A_O1": 69,
+       "B_O1": 49
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 4,
+       "B_better": 0,
+       "tied": 32,
+       "p_raw": 0.125,
+       "A_O1": 58,
+       "B_O1": 51
+      }
+     }
+    }
+   ],
+   "H17.7": [
+    {
+     "A": "AAF-14",
+     "B": "Canary",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 34,
+     "B_better": 1,
+     "tied": 38,
+     "p_raw": 2.0954757928848267e-09,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 50,
+     "effect": 0.3424657534246575,
+     "ci95": [
+      0.2465753424657534,
+      0.4383561643835616
+     ],
+     "p_holm": 6.28642737865448e-09,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 18,
+       "B_better": 1,
+       "tied": 18,
+       "p_raw": 7.62939453125e-05,
+       "A_O1": 49,
+       "B_O1": 27
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 16,
+       "B_better": 0,
+       "tied": 20,
+       "p_raw": 3.0517578125e-05,
+       "A_O1": 51,
+       "B_O1": 23
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "SecGate",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 11,
+     "tied": 29,
+     "p_raw": 0.0012600338162656044,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 68,
+     "effect": 0.2191780821917808,
+     "ci95": [
+      0.08904109589041095,
+      0.3493150684931507
+     ],
+     "p_holm": 0.0012600338162656044,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 18,
+       "B_better": 4,
+       "tied": 15,
+       "p_raw": 0.004343509674072266,
+       "A_O1": 49,
+       "B_O1": 32
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 7,
+       "tied": 14,
+       "p_raw": 0.13380050659179688,
+       "A_O1": 51,
+       "B_O1": 36
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "Pipeline",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 29,
+     "B_better": 3,
+     "tied": 41,
+     "p_raw": 2.5560148060321808e-06,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 62,
+     "effect": 0.2602739726027397,
+     "ci95": [
+      0.1643835616438356,
+      0.3561643835616438
+     ],
+     "p_holm": 5.1120296120643616e-06,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 15,
+       "B_better": 1,
+       "tied": 21,
+       "p_raw": 0.000518798828125,
+       "A_O1": 49,
+       "B_O1": 32
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 14,
+       "B_better": 2,
+       "tied": 20,
+       "p_raw": 0.004180908203125,
+       "A_O1": 51,
+       "B_O1": 30
+      }
+     }
+    }
+   ],
+   "H17.8": [
+    {
+     "A": "AAF-14",
+     "B": "LODO-DevOps",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 10,
+     "B_better": 25,
+     "tied": 38,
+     "p_raw": 0.01667384780012071,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 119,
+     "effect": -0.13013698630136986,
+     "ci95": [
+      -0.2328767123287671,
+      -0.0273972602739726
+     ],
+     "p_holm": 0.050021543400362134,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 4,
+       "B_better": 18,
+       "tied": 15,
+       "p_raw": 0.004343509674072266,
+       "A_O1": 49,
+       "B_O1": 67
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 6,
+       "B_better": 7,
+       "tied": 23,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-SRE",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 7,
+     "B_better": 4,
+     "tied": 62,
+     "p_raw": 0.548828125,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 97,
+     "effect": 0.02054794520547945,
+     "ci95": [
+      -0.02054794520547945,
+      0.06164383561643835
+     ],
+     "p_holm": 0.548828125,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 6,
+       "B_better": 2,
+       "tied": 29,
+       "p_raw": 0.2890625,
+       "A_O1": 49,
+       "B_O1": 45
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 1,
+       "B_better": 2,
+       "tied": 33,
+       "p_raw": 1.0,
+       "A_O1": 51,
+       "B_O1": 52
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-FinOps",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 3,
+     "B_better": 0,
+     "tied": 70,
+     "p_raw": 0.25,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 97,
+     "effect": 0.02054794520547945,
+     "ci95": [
+      0.0,
+      0.04794520547945205
+     ],
+     "p_holm": 0.5,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 1,
+       "B_better": 0,
+       "tied": 36,
+       "p_raw": 1.0,
+       "A_O1": 49,
+       "B_O1": 48
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 2,
+       "B_better": 0,
+       "tied": 34,
+       "p_raw": 0.5,
+       "A_O1": 51,
+       "B_O1": 49
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "LODO-Sec",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 25,
+     "B_better": 0,
+     "tied": 48,
+     "p_raw": 5.960464477539063e-08,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 65,
+     "effect": 0.23972602739726026,
+     "ci95": [
+      0.15753424657534246,
+      0.3219178082191781
+     ],
+     "p_holm": 2.384185791015625e-07,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 10,
+       "B_better": 0,
+       "tied": 27,
+       "p_raw": 0.001953125,
+       "A_O1": 49,
+       "B_O1": 37
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 15,
+       "B_better": 0,
+       "tied": 21,
+       "p_raw": 6.103515625e-05,
+       "A_O1": 51,
+       "B_O1": 28
+      }
+     }
+    }
+   ],
+   "S17-WSM": [
+    {
+     "A": "AAF-14",
+     "B": "WSM",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 33,
+     "B_better": 17,
+     "tied": 23,
+     "p_raw": 0.032839137564268484,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 73,
+     "effect": 0.18493150684931506,
+     "ci95": [
+      0.0410958904109589,
+      0.3219178082191781
+     ],
+     "p_holm": 0.06567827512853697,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 14,
+       "B_better": 10,
+       "tied": 13,
+       "p_raw": 0.5412561893463135,
+       "A_O1": 49,
+       "B_O1": 43
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 19,
+       "B_better": 7,
+       "tied": 10,
+       "p_raw": 0.028959274291992188,
+       "A_O1": 51,
+       "B_O1": 30
+      }
+     }
+    },
+    {
+     "A": "AAF-14",
+     "B": "WSM-bonus",
+     "n_exec": 146,
+     "n_designs": 73,
+     "A_better": 28,
+     "B_better": 22,
+     "tied": 23,
+     "p_raw": 0.47988766169832786,
+     "no_data": false,
+     "A_O1": 100,
+     "B_O1": 86,
+     "effect": 0.0958904109589041,
+     "ci95": [
+      -0.04794520547945205,
+      0.23972602739726026
+     ],
+     "p_holm": 0.47988766169832786,
+     "present_in_data": true,
+     "per_app": {
+      "OB": {
+       "n_exec": 74,
+       "n_designs": 37,
+       "A_better": 10,
+       "B_better": 13,
+       "tied": 14,
+       "p_raw": 0.6776394844055176,
+       "A_O1": 49,
+       "B_O1": 51
+      },
+      "SS": {
+       "n_exec": 72,
+       "n_designs": 36,
+       "A_better": 18,
+       "B_better": 9,
+       "tied": 9,
+       "p_raw": 0.12207812070846558,
+       "A_O1": 51,
+       "B_O1": 35
+      }
+     }
+    }
+   ]
+  }
+ },
+ "data_checks": {
+  "anomalies": [],
+  "failed_rows_full_variant": {
+   "B6-AD": 60,
+   "B6-14E-AD": 40,
+   "B5-ADR": 22
+  },
+  "failed_rows_full_variant_primary": {
+   "B6-AD": 53,
+   "B6-14E-AD": 36,
+   "B5-ADR": 18
+  },
+  "failed_rows_sharing_run_with_completed": 112,
+  "failed_rows_with_action": 0,
+  "completed_rows_without_action": 0,
+  "missing_decisions_primary": {},
+  "llm_cases_fewer_than_3_completed_runs_full_variant": {
+   "B6-AD": [
+    "OB:OBN-07:2done/12fail"
+   ]
+  },
+  "deciders_in_data": [
+   "AAF-14",
+   "AAF-15",
+   "Abl-base",
+   "Abl-noR1",
+   "Abl-noR2",
+   "AlwaysNone",
+   "AlwaysRollback",
+   "B1-14",
+   "B1-15",
+   "B1-15-C2t2",
+   "B1-15-C2t5",
+   "B2-14",
+   "B2-15",
+   "B5-AD",
+   "B5-ADR",
+   "B6-14E-AD",
+   "B6-AD",
+   "BlockAnyCVE",
+   "Canary",
+   "D-DevOps-14",
+   "D-FinOps-14",
+   "D-SRE-14",
+   "D-Sec-14",
+   "Dominant",
+   "LODO-DevOps",
+   "LODO-FinOps",
+   "LODO-SRE",
+   "LODO-Sec",
+   "PL",
+   "PL-B",
+   "Pipeline",
+   "SecGate",
+   "WSM",
+   "WSM-bonus"
+  ],
+  "tiebreaks_used_all_cases_all_deciders": {
+   "primary": 35,
+   "failures_as_escalation": 42
+  },
+  "llm_run_ids": [
+   1,
+   2,
+   3
+  ]
+ },
+ "per_case": [
+  {
+   "app": "OB",
+   "case": "OBA-01",
+   "design": "OB-01",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-02",
+   "design": "OB-02",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "mitigate",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-03",
+   "design": "OB-03",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-04",
+   "design": "OB-04",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-05",
+   "design": "OB-05",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-06",
+   "design": "OB-06",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 1,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-07",
+   "design": "OB-07",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-08",
+   "design": "OB-08",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-09",
+   "design": "OB-09",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-10",
+   "design": "OB-10",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-11",
+   "design": "OB-11",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-12",
+   "design": "OB-12",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-13",
+   "design": "OB-13",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-14",
+   "design": "OB-14",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-15",
+   "design": "OB-15",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "mitigate",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-16",
+   "design": "OB-16",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-17",
+   "design": "OB-17",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-18",
+   "design": "OB-18",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-19",
+   "design": "OB-19",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-20",
+   "design": "OB-20",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-21",
+   "design": "OB-21",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "mitigate",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-22",
+   "design": "OB-22",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-23",
+   "design": "OB-23",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-24",
+   "design": "OB-24",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-25",
+   "design": "OB-25",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-26",
+   "design": "OB-26",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-27",
+   "design": "OB-27",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-28",
+   "design": "OB-28",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-29",
+   "design": "OB-29",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "mitigate",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-30",
+   "design": "OB-30",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-31",
+   "design": "OB-31",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-32",
+   "design": "OB-32",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-33",
+   "design": "OB-33",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-34",
+   "design": "OB-34",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-35",
+   "design": "OB-35",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-36",
+   "design": "OB-36",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-37",
+   "design": "OB-37",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-38",
+   "design": "OB-38",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-39",
+   "design": "OB-39",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-40",
+   "design": "OB-40",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-41",
+   "design": "OB-41",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBA-42",
+   "design": "OB-42",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-01",
+   "design": "OB-01",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-02",
+   "design": "OB-02",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-03",
+   "design": "OB-03",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-04",
+   "design": "OB-04",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-05",
+   "design": "OB-05",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-06",
+   "design": "OB-06",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-07",
+   "design": "OB-07",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-08",
+   "design": "OB-08",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-09",
+   "design": "OB-09",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-10",
+   "design": "OB-10",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-11",
+   "design": "OB-11",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-12",
+   "design": "OB-12",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-13",
+   "design": "OB-13",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-14",
+   "design": "OB-14",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-15",
+   "design": "OB-15",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-16",
+   "design": "OB-16",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-17",
+   "design": "OB-17",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-18",
+   "design": "OB-18",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-19",
+   "design": "OB-19",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-20",
+   "design": "OB-20",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-21",
+   "design": "OB-21",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-22",
+   "design": "OB-22",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-23",
+   "design": "OB-23",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-24",
+   "design": "OB-24",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-25",
+   "design": "OB-25",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none"
+   ],
+   "O2": [
+    "none"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-26",
+   "design": "OB-26",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-27",
+   "design": "OB-27",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "mitigate",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-28",
+   "design": "OB-28",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-29",
+   "design": "OB-29",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-30",
+   "design": "OB-30",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-31",
+   "design": "OB-31",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-32",
+   "design": "OB-32",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-33",
+   "design": "OB-33",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-34",
+   "design": "OB-34",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-35",
+   "design": "OB-35",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-36",
+   "design": "OB-36",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-37",
+   "design": "OB-37",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-38",
+   "design": "OB-38",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-39",
+   "design": "OB-39",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-40",
+   "design": "OB-40",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-41",
+   "design": "OB-41",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "OB",
+   "case": "OBN-42",
+   "design": "OB-42",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-01",
+   "design": "SS-01",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-02",
+   "design": "SS-02",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "mitigate"
+   ],
+   "O2": [
+    "mitigate"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-03",
+   "design": "SS-03",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-04",
+   "design": "SS-04",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 1,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-05",
+   "design": "SS-05",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-06",
+   "design": "SS-06",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-07",
+   "design": "SS-07",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-08",
+   "design": "SS-08",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-09",
+   "design": "SS-09",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-10",
+   "design": "SS-10",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-11",
+   "design": "SS-11",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-12",
+   "design": "SS-12",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-13",
+   "design": "SS-13",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-14",
+   "design": "SS-14",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-15",
+   "design": "SS-15",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-16",
+   "design": "SS-16",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-17",
+   "design": "SS-17",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 1,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-18",
+   "design": "SS-18",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-19",
+   "design": "SS-19",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-20",
+   "design": "SS-20",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-21",
+   "design": "SS-21",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-22",
+   "design": "SS-22",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "rollback",
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-23",
+   "design": "SS-23",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-24",
+   "design": "SS-24",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-25",
+   "design": "SS-25",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-26",
+   "design": "SS-26",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-27",
+   "design": "SS-27",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-28",
+   "design": "SS-28",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-29",
+   "design": "SS-29",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-30",
+   "design": "SS-30",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-31",
+   "design": "SS-31",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-32",
+   "design": "SS-32",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-33",
+   "design": "SS-33",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-34",
+   "design": "SS-34",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-35",
+   "design": "SS-35",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-36",
+   "design": "SS-36",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-37",
+   "design": "SS-37",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-38",
+   "design": "SS-38",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-39",
+   "design": "SS-39",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-40",
+   "design": "SS-40",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-41",
+   "design": "SS-41",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSA-42",
+   "design": "SS-42",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-01",
+   "design": "SS-01",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-02",
+   "design": "SS-02",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-03",
+   "design": "SS-03",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-04",
+   "design": "SS-04",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-05",
+   "design": "SS-05",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-06",
+   "design": "SS-06",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-07",
+   "design": "SS-07",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-08",
+   "design": "SS-08",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-09",
+   "design": "SS-09",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-10",
+   "design": "SS-10",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-11",
+   "design": "SS-11",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-12",
+   "design": "SS-12",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-13",
+   "design": "SS-13",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-14",
+   "design": "SS-14",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-15",
+   "design": "SS-15",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-16",
+   "design": "SS-16",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-17",
+   "design": "SS-17",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 1,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-18",
+   "design": "SS-18",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-19",
+   "design": "SS-19",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "rollback",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-20",
+   "design": "SS-20",
+   "stratum": "S4",
+   "fault": false,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 1,
+    "patch": 0,
+    "mitigate": 0,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "none",
+    "AAF-15": "none",
+    "PL-B": "none",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-21",
+   "design": "SS-21",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-22",
+   "design": "SS-22",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 1,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-23",
+   "design": "SS-23",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-24",
+   "design": "SS-24",
+   "stratum": "S1P",
+   "fault": true,
+   "primary": false,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-25",
+   "design": "SS-25",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "mitigate",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-26",
+   "design": "SS-26",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 0,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 0
+   },
+   "decisions": {
+    "AAF-14": "scale",
+    "AAF-15": "scale",
+    "PL-B": "scale",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-27",
+   "design": "SS-27",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-28",
+   "design": "SS-28",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-29",
+   "design": "SS-29",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-30",
+   "design": "SS-30",
+   "stratum": "S1",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-31",
+   "design": "SS-31",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-32",
+   "design": "SS-32",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-33",
+   "design": "SS-33",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 2,
+    "patch": 2,
+    "mitigate": 3,
+    "scale": 3
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "patch",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-34",
+   "design": "SS-34",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback",
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 0,
+    "patch": 0,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-35",
+   "design": "SS-35",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "none",
+    "patch",
+    "mitigate",
+    "scale"
+   ],
+   "O2": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 2,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "scale",
+    "PL-B": "rollback",
+    "D-Sec-14": "none"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-36",
+   "design": "SS-36",
+   "stratum": "S2",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-37",
+   "design": "SS-37",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-38",
+   "design": "SS-38",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 0,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-39",
+   "design": "SS-39",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 2,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "mitigate",
+    "AAF-15": "mitigate",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-40",
+   "design": "SS-40",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch",
+    "scale"
+   ],
+   "O2": [
+    "scale"
+   ],
+   "violations": {
+    "none": 2,
+    "rollback": 3,
+    "patch": 1,
+    "mitigate": 2,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-41",
+   "design": "SS-41",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "rollback"
+   ],
+   "O2": [
+    "rollback"
+   ],
+   "violations": {
+    "none": 3,
+    "rollback": 0,
+    "patch": 1,
+    "mitigate": 3,
+    "scale": 2
+   },
+   "decisions": {
+    "AAF-14": "rollback",
+    "AAF-15": "rollback",
+    "PL-B": "rollback",
+    "D-Sec-14": "patch"
+   }
+  },
+  {
+   "app": "SS",
+   "case": "SSN-42",
+   "design": "SS-42",
+   "stratum": "S4",
+   "fault": true,
+   "primary": true,
+   "O1": [
+    "patch"
+   ],
+   "O2": [
+    "patch"
+   ],
+   "violations": {
+    "none": 1,
+    "rollback": 2,
+    "patch": 0,
+    "mitigate": 1,
+    "scale": 1
+   },
+   "decisions": {
+    "AAF-14": "patch",
+    "AAF-15": "patch",
+    "PL-B": "patch",
+    "D-Sec-14": "patch"
+   }
+  }
+ ]
+}

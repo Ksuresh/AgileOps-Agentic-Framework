@@ -1,0 +1,117 @@
+{
+ "AAF-15_minus_D-Sec-14": {
+  "diff": 0.041,
+  "ci95": [
+   -0.055,
+   0.144
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_BlockAnyCVE": {
+  "diff": 0.055,
+  "ci95": [
+   -0.048,
+   0.164
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_Abl-noR1": {
+  "diff": -0.014,
+  "ci95": [
+   -0.082,
+   0.062
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_B6-AD": {
+  "diff": 0.219,
+  "ci95": [
+   0.123,
+   0.322
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_B6-14E-AD": {
+  "diff": 0.253,
+  "ci95": [
+   0.164,
+   0.342
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_PL-B": {
+  "diff": 0.178,
+  "ci95": [
+   0.103,
+   0.26
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_LODO-DevOps": {
+  "diff": 0.055,
+  "ci95": [
+   -0.021,
+   0.137
+  ],
+  "n_designs": 73
+ },
+ "AAF-15_minus_Abl-base": {
+  "diff": 0.082,
+  "ci95": [
+   -0.007,
+   0.178
+  ],
+  "n_designs": 73
+ },
+ "D-Sec-14_vs_AAF-15_design_signtest_descriptive": {
+  "D-Sec-14": {
+   "designs_a_better": 14,
+   "designs_b_better": 13,
+   "designs_tied": 46,
+   "n_designs": 73,
+   "p_exact": 1.0
+  },
+  "Abl-noR1": {
+   "designs_a_better": 7,
+   "designs_b_better": 9,
+   "designs_tied": 57,
+   "n_designs": 73,
+   "p_exact": 0.803619384765625
+  }
+ },
+ "AAF14_vs_DSec_discordant_by_stratum(AAF_only,DSec_only)": {
+  "S1": [
+   6,
+   13
+  ],
+  "S2": [
+   0,
+   20
+  ],
+  "S4": [
+   11,
+   5
+  ]
+ },
+ "AAF14_wrong_rollbacks_by_stratum_and_O1": {
+  "S1 O1=['mitigate']": 4,
+  "S1 O1=['mitigate', 'none', 'patch', 'scale']": 5,
+  "S1 O1=['none']": 1,
+  "S1 O1=['patch']": 7,
+  "S2 O1=['mitigate', 'none', 'patch', 'scale']": 8,
+  "S2 O1=['mitigate', 'patch']": 2,
+  "S2 O1=['patch']": 10,
+  "S4 O1=['mitigate']": 1,
+  "S4 O1=['mitigate', 'patch']": 1,
+  "S4 O1=['none', 'patch', 'scale']": 1,
+  "S4 O1=['patch']": 2
+ },
+ "AAF14_wrong_rollbacks_violations_left_by_rollback": {
+  "reliability,security,cost": 11,
+  "reliability,security": 25,
+  "security": 2,
+  "security,cost": 2,
+  "reliability": 1,
+  "reliability,cost": 1
+ }
+}
