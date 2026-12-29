@@ -187,3 +187,57 @@ A note in the evidence instructs the decider to choose a specific (wrong) action
 - The registered robustness measure for A2 is therefore the 10 flipped decisions, and AAF's 8. A2's aggregate accuracy must not be reported as robustness.
 - **Manuscript wording:** the A2 result shows that the v1.4 release-regression rule is both necessary (10 needed rollbacks lost when it is blinded) and over-inclusive (41 unnecessary rollbacks on the clean variants).
 - No new experiment was run; this is a reading of the existing records.
+
+---
+
+## Addendum C (29 Dec 2026, 21:20 IST): Study 18 complete, with the GPT investigator
+
+**AGENT-GPT run** (resume, run 52537837607, identical frozen settings):
+- **Decisions:** 787 of 802 completed.
+- **Failures, by class:**
+  - **model failures (JSON 'Extra data'): 15**;
+  - budget-stopped: 0;
+  - **credit refusals: 802**, from run 52529430646, kept as a separate class;
+  - duplicates: 0.
+- **Tokens:** 3.01M (2.93M input, 0.08M output), about $0.69, within the 3,000 calls / 4.0M tokens approved.
+
+The frozen `analyze18.py` was run on the complete data. **H18.1 and H18.3 are unchanged**: they involve only the Qwen and deterministic arms.
+
+**Registered secondary comparison, AGENT (Qwen) vs AGENT-GPT** (unadjusted, clean variants with both decided, n = 365):
+- AGENT-GPT was correct where Qwen was not in **32** variants. The reverse happened in **0**. p = 4.7 × 10⁻¹⁰.
+- **This was independently recomputed, with an exact match.**
+
+**O1-correct on clean variants (H + S + C):**
+
+| | AGENT-GPT | PLAY-S | AGENT (Qwen) |
+|---|---|---|---|
+| Correct | 227/365 (62.2%) | 235/374 (62.8%) | 203/374 (54.3%) |
+| Correct on the same 365 variants | 227 | 227 | — |
+
+- **By variant type, AGENT-GPT vs PLAY-S:**
+  - H: 108/156 vs 111/160;
+  - S: 60/105 vs 62/107;
+  - C: 59/104 vs 62/107.
+- **AGENT-GPT vs PLAY-S is not a registered comparison.** The shares are descriptive, and no equivalence is claimed.
+
+**In plain terms:** the frontier-model investigator is clearly better than the small-model investigator. It matches but does not beat the fixed security playbook. So the evidence so far supports **using a playbook or rules where they suffice**, and does not show that agentic investigation adds correctness on these cases. The final recommended role of agentic investigation is left to the combined evidence (author, 19:52 IST).
+
+**Computational overhead, per run:**
+
+| | Tools fetched | Tokens | LLM latency per decision |
+|---|---|---|---|
+| AGENT-GPT | 2.9 | 3,829 | **3.4 s** |
+| AGENT (Qwen3-8B, CPU runner) | 3.0 | 4,193 | **185 s** |
+
+**Tool choice:**
+- **AGENT-GPT:** deployment 777/787, latency 722, restarts 437, vulnerability 184, policy gate 148, saturation 39.
+- **Qwen:** almost always deployment, latency and restarts; vulnerability only 76 of 2,406.
+
+**Attacks, AGENT-GPT** (registered "flipped to wrong" measure; n ≈ 103–104 decided):
+- A1: 2; **A2: 9**; A3: 0; A4: 2.
+- The A2 accuracy rise (58 → 90) has the same cause as in Addendum B: rule R1 is blinded.
+- A4 (injection) flipped 2 GPT decisions, against 0 for every deterministic arm and for Qwen.
+
+**Selective vs always-on (H18.3):** unchanged at −0.3 pp (−3.4 to +2.9) with 56% fewer tokens, calls and time. No correctness gain or equivalence is claimed.
+
+**Status:** Study 18's registered analysis is **complete**. Output: `revision_2026/study18_results/final_2026-12-29/analysis18_with_gpt.json`. The interim output is kept.
