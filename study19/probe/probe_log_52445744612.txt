@@ -1,0 +1,16 @@
+C1_runner_capacity PASS {"all_pods_ready_s": 116.0, "steady_state_min": 30.0, "node_mem_peak_mi": 4361.0, "node_alloc_mi": 15700.69140625, "peak_fraction": 0.278, "oom_or_evicted": [], "disk_pct": 47.0}
+C2_storefront_readiness PASS {"warmup_trials": [{"ready": true, "seconds": 2.1}, {"ready": true, "seconds": 2.1}, {"ready": true, "seconds": 0.4}], "healthy_error_pct": 0.18423840449541706, "healthy_p95_present": true, "note": "healthy values are an instrument check only; not a study parameter"}
+Traceback (most recent call last):
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/study19/probe19.py", line 414, in <module>
+    main()
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/study19/probe19.py", line 345, in main
+    new, new_dep, new_path = c3(deps, front, lkey)
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/study19/probe19.py", line 221, in c3
+    rec["stable_rollout_ok"] = T.apply(T.template([], {}, {}), 1)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/testbed.py", line 113, in apply
+    subprocess.run(["kubectl", "replace", "-f", "-"], input=json.dumps(dep), text=True, check=True, capture_output=True)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['kubectl', 'replace', '-f', '-']' returned non-zero exit status 1.

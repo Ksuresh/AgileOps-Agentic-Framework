@@ -7,7 +7,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: accounting
@@ -19,8 +19,8 @@ items:
       opentelemetry.io/name: accounting
     name: accounting
     namespace: default
-    resourceVersion: "1400"
-    uid: 17b9ccc5-532a-494d-b60a-383149d70af3
+    resourceVersion: "1294"
+    uid: a4b15f44-a30c-4536-8829-82ee8e4190ed
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -98,14 +98,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:44Z"
-      lastUpdateTime: "2026-12-29T03:48:44Z"
+    - lastTransitionTime: "2026-12-29T04:06:47Z"
+      lastUpdateTime: "2026-12-29T04:06:47Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:48:44Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:06:47Z"
       message: ReplicaSet "accounting-78fdc4fdc6" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -121,7 +121,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: ad
@@ -133,8 +133,8 @@ items:
       opentelemetry.io/name: ad
     name: ad
     namespace: default
-    resourceVersion: "1097"
-    uid: 75296240-3cdb-4f1e-a1ee-a35c8dbeca0c
+    resourceVersion: "1150"
+    uid: 3b590a1f-354e-4b34-93ea-daee287d406e
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -219,14 +219,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:17Z"
-      lastUpdateTime: "2026-12-29T03:47:17Z"
+    - lastTransitionTime: "2026-12-29T04:06:09Z"
+      lastUpdateTime: "2026-12-29T04:06:09Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:47:17Z"
+    - lastTransitionTime: "2026-12-29T04:05:16Z"
+      lastUpdateTime: "2026-12-29T04:06:09Z"
       message: ReplicaSet "ad-56656d6f67" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -242,7 +242,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: agent
@@ -254,8 +254,8 @@ items:
       opentelemetry.io/name: agent
     name: agent
     namespace: default
-    resourceVersion: "1306"
-    uid: 1bdbb525-5884-468f-8001-7af407c4bc37
+    resourceVersion: "991"
+    uid: 92e2e3f6-680d-4912-8df2-092ea2555fd9
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -365,14 +365,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:21Z"
-      lastUpdateTime: "2026-12-29T03:48:21Z"
+    - lastTransitionTime: "2026-12-29T04:05:34Z"
+      lastUpdateTime: "2026-12-29T04:05:34Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:31Z"
-      lastUpdateTime: "2026-12-29T03:48:21Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:34Z"
       message: ReplicaSet "agent-7cc688dcf9" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -388,7 +388,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: astronomy-db
@@ -400,8 +400,8 @@ items:
       opentelemetry.io/name: astronomy-db
     name: astronomy-db
     namespace: default
-    resourceVersion: "1280"
-    uid: 4ad334fc-6061-4db2-b429-f3aa90225b11
+    resourceVersion: "1135"
+    uid: e95b2cd9-4e52-4768-98ce-da247a6aae79
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -488,14 +488,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:11Z"
-      lastUpdateTime: "2026-12-29T03:48:11Z"
+    - lastTransitionTime: "2026-12-29T04:06:05Z"
+      lastUpdateTime: "2026-12-29T04:06:05Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:31Z"
-      lastUpdateTime: "2026-12-29T03:48:11Z"
+    - lastTransitionTime: "2026-12-29T04:05:16Z"
+      lastUpdateTime: "2026-12-29T04:06:05Z"
       message: ReplicaSet "astronomy-db-799747d88c" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -508,11 +508,9 @@ items:
   kind: Deployment
   metadata:
     annotations:
-      deployment.kubernetes.io/revision: "1"
-      meta.helm.sh/release-name: otel-demo
-      meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
-    generation: 1
+      deployment.kubernetes.io/revision: "4"
+    creationTimestamp: "2026-12-29T04:05:15Z"
+    generation: 4
     labels:
       app.kubernetes.io/component: cart
       app.kubernetes.io/managed-by: Helm
@@ -523,8 +521,8 @@ items:
       opentelemetry.io/name: cart
     name: cart
     namespace: default
-    resourceVersion: "1346"
-    uid: 6e876fb8-3402-43f2-a909-cd665a0bf7a6
+    resourceVersion: "5918"
+    uid: cad61844-fdcb-45f6-8b55-f57f8283f31b
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -533,13 +531,12 @@ items:
       matchLabels:
         opentelemetry.io/name: cart
     strategy:
-      rollingUpdate:
-        maxSurge: 25%
-        maxUnavailable: 25%
-      type: RollingUpdate
+      type: Recreate
     template:
       metadata:
         annotations:
+          aaf/applied: "1798519557.062343"
+          aaf/release: stable
           resource.opentelemetry.io/service.namespace: opentelemetry-demo
         creationTimestamp: null
         labels:
@@ -590,7 +587,11 @@ items:
             protocol: TCP
           resources:
             limits:
+              cpu: 200m
               memory: 160Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
         dnsPolicy: ClusterFirst
@@ -615,19 +616,19 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:27Z"
-      lastUpdateTime: "2026-12-29T03:48:27Z"
+    - lastTransitionTime: "2026-12-29T04:46:00Z"
+      lastUpdateTime: "2026-12-29T04:46:00Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:30Z"
-      lastUpdateTime: "2026-12-29T03:48:27Z"
-      message: ReplicaSet "cart-7b76d98b97" has successfully progressed.
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:46:00Z"
+      message: ReplicaSet "cart-7648ccd6" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
       type: Progressing
-    observedGeneration: 1
+    observedGeneration: 4
     readyReplicas: 1
     replicas: 1
     updatedReplicas: 1
@@ -638,7 +639,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: chatbot
@@ -650,8 +651,8 @@ items:
       opentelemetry.io/name: chatbot
     name: chatbot
     namespace: default
-    resourceVersion: "1213"
-    uid: 857cbff6-5f52-4419-b331-068901d20db0
+    resourceVersion: "1193"
+    uid: 713ce892-4a74-41d7-8f95-2f8d0985a1f1
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -730,14 +731,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:47Z"
-      lastUpdateTime: "2026-12-29T03:47:47Z"
+    - lastTransitionTime: "2026-12-29T04:06:21Z"
+      lastUpdateTime: "2026-12-29T04:06:21Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:31Z"
-      lastUpdateTime: "2026-12-29T03:47:47Z"
+    - lastTransitionTime: "2026-12-29T04:05:16Z"
+      lastUpdateTime: "2026-12-29T04:06:21Z"
       message: ReplicaSet "chatbot-86cd6d4f56" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -753,7 +754,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: checkout
@@ -765,8 +766,8 @@ items:
       opentelemetry.io/name: checkout
     name: checkout
     namespace: default
-    resourceVersion: "1412"
-    uid: 98154686-b407-4543-9106-05f3a57d99ae
+    resourceVersion: "1319"
+    uid: e3f70b58-9de6-49d4-b109-b0392f205e4e
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -880,14 +881,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:46Z"
-      lastUpdateTime: "2026-12-29T03:48:46Z"
+    - lastTransitionTime: "2026-12-29T04:06:52Z"
+      lastUpdateTime: "2026-12-29T04:06:52Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:48:46Z"
+    - lastTransitionTime: "2026-12-29T04:05:16Z"
+      lastUpdateTime: "2026-12-29T04:06:52Z"
       message: ReplicaSet "checkout-6678cd59dd" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -903,7 +904,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: currency
@@ -915,8 +916,8 @@ items:
       opentelemetry.io/name: currency
     name: currency
     namespace: default
-    resourceVersion: "1126"
-    uid: d3dfcf6c-63c2-4499-955f-291e4e6b12e2
+    resourceVersion: "1052"
+    uid: cfc8250a-1570-4d7e-a665-b0f14fdf43ce
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -985,14 +986,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:24Z"
-      lastUpdateTime: "2026-12-29T03:47:24Z"
+    - lastTransitionTime: "2026-12-29T04:05:51Z"
+      lastUpdateTime: "2026-12-29T04:05:51Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:47:24Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:51Z"
       message: ReplicaSet "currency-6dc9fd7789" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1008,7 +1009,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: email
@@ -1020,8 +1021,8 @@ items:
       opentelemetry.io/name: email
     name: email
     namespace: default
-    resourceVersion: "995"
-    uid: 89f88329-ae4e-4bdb-bc57-a7f9053f0b50
+    resourceVersion: "1105"
+    uid: 6e8fdc87-fe1c-4a15-ab4b-494fe0c71705
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1096,14 +1097,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:46:48Z"
-      lastUpdateTime: "2026-12-29T03:46:48Z"
+    - lastTransitionTime: "2026-12-29T04:06:00Z"
+      lastUpdateTime: "2026-12-29T04:06:00Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:46:48Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:06:00Z"
       message: ReplicaSet "email-5b5965bf7d" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1119,7 +1120,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: flagd
@@ -1131,8 +1132,8 @@ items:
       opentelemetry.io/name: flagd
     name: flagd
     namespace: default
-    resourceVersion: "1438"
-    uid: 67cdd7ca-41ec-4061-82b6-e2b5c4b02202
+    resourceVersion: "1374"
+    uid: 34eeefd2-52ac-4d96-a20f-cfa4094c6829
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1274,14 +1275,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:51Z"
-      lastUpdateTime: "2026-12-29T03:48:51Z"
+    - lastTransitionTime: "2026-12-29T04:07:04Z"
+      lastUpdateTime: "2026-12-29T04:07:04Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:32Z"
-      lastUpdateTime: "2026-12-29T03:48:51Z"
+    - lastTransitionTime: "2026-12-29T04:05:18Z"
+      lastUpdateTime: "2026-12-29T04:07:04Z"
       message: ReplicaSet "flagd-589886d76" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1297,7 +1298,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: fraud-detection
@@ -1309,8 +1310,8 @@ items:
       opentelemetry.io/name: fraud-detection
     name: fraud-detection
     namespace: default
-    resourceVersion: "1374"
-    uid: fe81f230-02c1-4fa8-850d-7a9778466235
+    resourceVersion: "1347"
+    uid: 2c1be8a1-8c07-43ea-9896-745e954311b8
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1394,14 +1395,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:37Z"
-      lastUpdateTime: "2026-12-29T03:48:37Z"
+    - lastTransitionTime: "2026-12-29T04:06:59Z"
+      lastUpdateTime: "2026-12-29T04:06:59Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:48:37Z"
+    - lastTransitionTime: "2026-12-29T04:05:17Z"
+      lastUpdateTime: "2026-12-29T04:06:59Z"
       message: ReplicaSet "fraud-detection-5859c557fb" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1414,11 +1415,11 @@ items:
   kind: Deployment
   metadata:
     annotations:
-      deployment.kubernetes.io/revision: "1"
+      deployment.kubernetes.io/revision: "7"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
-    generation: 1
+    creationTimestamp: "2026-12-29T04:05:15Z"
+    generation: 7
     labels:
       app.kubernetes.io/component: frontend
       app.kubernetes.io/managed-by: Helm
@@ -1429,8 +1430,8 @@ items:
       opentelemetry.io/name: frontend
     name: frontend
     namespace: default
-    resourceVersion: "970"
-    uid: 3ed59344-6d71-4c52-a45d-68cc38cf0c72
+    resourceVersion: "5966"
+    uid: b1110c29-31be-47d8-a686-8995972551d1
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1446,6 +1447,7 @@ items:
     template:
       metadata:
         annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-29T04:46:08Z"
           resource.opentelemetry.io/service.namespace: opentelemetry-demo
         creationTimestamp: null
         labels:
@@ -1531,19 +1533,19 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:46:41Z"
-      lastUpdateTime: "2026-12-29T03:46:41Z"
+    - lastTransitionTime: "2026-12-29T04:06:39Z"
+      lastUpdateTime: "2026-12-29T04:06:39Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:46:41Z"
-      message: ReplicaSet "frontend-5b544cb55f" has successfully progressed.
+    - lastTransitionTime: "2026-12-29T04:05:17Z"
+      lastUpdateTime: "2026-12-29T04:46:09Z"
+      message: ReplicaSet "frontend-5f9b6dcf6c" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
       type: Progressing
-    observedGeneration: 1
+    observedGeneration: 7
     readyReplicas: 1
     replicas: 1
     updatedReplicas: 1
@@ -1554,7 +1556,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: frontend-proxy
@@ -1566,8 +1568,8 @@ items:
       opentelemetry.io/name: frontend-proxy
     name: frontend-proxy
     namespace: default
-    resourceVersion: "1171"
-    uid: c9ef7fd7-dc96-438d-a2b1-5c56ae42d3e9
+    resourceVersion: "1007"
+    uid: 877d93e2-0e83-4d7f-b09c-0d0d1cafef0a
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1693,14 +1695,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:33Z"
-      lastUpdateTime: "2026-12-29T03:47:33Z"
+    - lastTransitionTime: "2026-12-29T04:05:37Z"
+      lastUpdateTime: "2026-12-29T04:05:37Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:30Z"
-      lastUpdateTime: "2026-12-29T03:47:33Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:37Z"
       message: ReplicaSet "frontend-proxy-d7fb5448" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1716,7 +1718,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: image-provider
@@ -1728,8 +1730,8 @@ items:
       opentelemetry.io/name: image-provider
     name: image-provider
     namespace: default
-    resourceVersion: "1015"
-    uid: 7ab0092b-5b6f-43bc-80ee-dc64c52209dd
+    resourceVersion: "1064"
+    uid: 60778768-38a2-41f0-94c8-9b15855f6e80
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1802,14 +1804,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:46:53Z"
-      lastUpdateTime: "2026-12-29T03:46:53Z"
+    - lastTransitionTime: "2026-12-29T04:05:53Z"
+      lastUpdateTime: "2026-12-29T04:05:53Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:46:53Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:53Z"
       message: ReplicaSet "image-provider-757f56864c" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1825,7 +1827,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: kafka
@@ -1837,8 +1839,8 @@ items:
       opentelemetry.io/name: kafka
     name: kafka
     namespace: default
-    resourceVersion: "1233"
-    uid: 6d8d0421-9e8a-4f6d-8ec1-406c5d9bdf87
+    resourceVersion: "972"
+    uid: 2b69b82e-2f4b-4b38-b62d-358d2e8110c6
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -1920,14 +1922,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:55Z"
-      lastUpdateTime: "2026-12-29T03:47:55Z"
+    - lastTransitionTime: "2026-12-29T04:05:25Z"
+      lastUpdateTime: "2026-12-29T04:05:25Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:31Z"
-      lastUpdateTime: "2026-12-29T03:47:55Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:25Z"
       message: ReplicaSet "kafka-7fb44464b6" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -1943,7 +1945,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: mcp
@@ -1955,8 +1957,8 @@ items:
       opentelemetry.io/name: mcp
     name: mcp
     namespace: default
-    resourceVersion: "1045"
-    uid: 2a5c84ce-140a-456b-befa-561ba2d461cf
+    resourceVersion: "1041"
+    uid: 7f78d54b-dfd9-42d0-a480-e6ea72c8e4e7
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2029,14 +2031,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:05Z"
-      lastUpdateTime: "2026-12-29T03:47:05Z"
+    - lastTransitionTime: "2026-12-29T04:05:48Z"
+      lastUpdateTime: "2026-12-29T04:05:48Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:47:05Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:48Z"
       message: ReplicaSet "mcp-74bc454c66" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2052,7 +2054,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: opamp-server
@@ -2064,8 +2066,8 @@ items:
       opentelemetry.io/name: opamp-server
     name: opamp-server
     namespace: default
-    resourceVersion: "1058"
-    uid: 6eb99bf3-60dc-4735-b06c-9931c72342e5
+    resourceVersion: "1121"
+    uid: d892713f-a06e-4fcf-8e65-8788bfd4be4c
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2118,14 +2120,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:07Z"
-      lastUpdateTime: "2026-12-29T03:47:07Z"
+    - lastTransitionTime: "2026-12-29T04:06:01Z"
+      lastUpdateTime: "2026-12-29T04:06:01Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:47:07Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:06:01Z"
       message: ReplicaSet "opamp-server-8568c44cf" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2141,7 +2143,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: payment
@@ -2153,8 +2155,8 @@ items:
       opentelemetry.io/name: payment
     name: payment
     namespace: default
-    resourceVersion: "1255"
-    uid: 7010c5a1-054b-4293-830f-ccdac13f560d
+    resourceVersion: "1239"
+    uid: 7fc0ba39-b35b-400e-b7f4-c450673fe005
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2242,14 +2244,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:02Z"
-      lastUpdateTime: "2026-12-29T03:48:02Z"
+    - lastTransitionTime: "2026-12-29T04:06:32Z"
+      lastUpdateTime: "2026-12-29T04:06:32Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:31Z"
-      lastUpdateTime: "2026-12-29T03:48:02Z"
+    - lastTransitionTime: "2026-12-29T04:05:17Z"
+      lastUpdateTime: "2026-12-29T04:06:32Z"
       message: ReplicaSet "payment-6d46466bdf" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2265,7 +2267,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: product-catalog
@@ -2277,8 +2279,8 @@ items:
       opentelemetry.io/name: product-catalog
     name: product-catalog
     namespace: default
-    resourceVersion: "1424"
-    uid: 4ebaef67-db9b-41f3-97e7-8a771ff95d5c
+    resourceVersion: "1328"
+    uid: 8e00bee1-2f1a-45b1-a010-25b868e8af2c
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2379,14 +2381,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:48:48Z"
-      lastUpdateTime: "2026-12-29T03:48:48Z"
+    - lastTransitionTime: "2026-12-29T04:06:53Z"
+      lastUpdateTime: "2026-12-29T04:06:53Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:30Z"
-      lastUpdateTime: "2026-12-29T03:48:48Z"
+    - lastTransitionTime: "2026-12-29T04:05:16Z"
+      lastUpdateTime: "2026-12-29T04:06:53Z"
       message: ReplicaSet "product-catalog-bc5686479" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2402,7 +2404,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: quote
@@ -2414,8 +2416,8 @@ items:
       opentelemetry.io/name: quote
     name: quote
     namespace: default
-    resourceVersion: "980"
-    uid: b1328740-e310-4153-bd6c-daec32717d00
+    resourceVersion: "1018"
+    uid: 9b2172a2-e986-4de2-ab6d-6433f6729412
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2490,14 +2492,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:46:44Z"
-      lastUpdateTime: "2026-12-29T03:46:44Z"
+    - lastTransitionTime: "2026-12-29T04:05:40Z"
+      lastUpdateTime: "2026-12-29T04:05:40Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:46:44Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:40Z"
       message: ReplicaSet "quote-595c764bf8" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2513,7 +2515,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: recommendation
@@ -2525,8 +2527,8 @@ items:
       opentelemetry.io/name: recommendation
     name: recommendation
     namespace: default
-    resourceVersion: "1143"
-    uid: 414417dc-782a-43ec-9ea8-1390345fe104
+    resourceVersion: "1207"
+    uid: d9913324-f043-4d11-823d-ca27464ed921
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2599,14 +2601,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:27Z"
-      lastUpdateTime: "2026-12-29T03:47:27Z"
+    - lastTransitionTime: "2026-12-29T04:06:24Z"
+      lastUpdateTime: "2026-12-29T04:06:24Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:30Z"
-      lastUpdateTime: "2026-12-29T03:47:27Z"
+    - lastTransitionTime: "2026-12-29T04:05:17Z"
+      lastUpdateTime: "2026-12-29T04:06:24Z"
       message: ReplicaSet "recommendation-55c5965b66" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2622,7 +2624,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: shipping
@@ -2634,8 +2636,8 @@ items:
       opentelemetry.io/name: shipping
     name: shipping
     namespace: default
-    resourceVersion: "1464"
-    uid: 58fc1d14-0a75-433a-83cc-63bb389642b2
+    resourceVersion: "1396"
+    uid: c4e14aee-a304-4544-ab04-f491ff03ae6e
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2729,14 +2731,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:49:01Z"
-      lastUpdateTime: "2026-12-29T03:49:01Z"
+    - lastTransitionTime: "2026-12-29T04:07:10Z"
+      lastUpdateTime: "2026-12-29T04:07:10Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:30Z"
-      lastUpdateTime: "2026-12-29T03:49:01Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:07:10Z"
       message: ReplicaSet "shipping-7d65c6774c" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2752,7 +2754,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: telemetry-docs
@@ -2764,8 +2766,8 @@ items:
       opentelemetry.io/name: telemetry-docs
     name: telemetry-docs
     namespace: default
-    resourceVersion: "1112"
-    uid: 24da9139-ddf9-4808-bbdf-988478417f07
+    resourceVersion: "1225"
+    uid: a71fdf6e-fc33-4cba-8c86-5e2486c4ad03
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2836,14 +2838,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:47:21Z"
-      lastUpdateTime: "2026-12-29T03:47:21Z"
+    - lastTransitionTime: "2026-12-29T04:06:27Z"
+      lastUpdateTime: "2026-12-29T04:06:27Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:47:21Z"
+    - lastTransitionTime: "2026-12-29T04:05:17Z"
+      lastUpdateTime: "2026-12-29T04:06:27Z"
       message: ReplicaSet "telemetry-docs-6b6696b689" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"
@@ -2859,7 +2861,7 @@ items:
       deployment.kubernetes.io/revision: "1"
       meta.helm.sh/release-name: otel-demo
       meta.helm.sh/release-namespace: default
-    creationTimestamp: "2026-12-29T03:46:29Z"
+    creationTimestamp: "2026-12-29T04:05:15Z"
     generation: 1
     labels:
       app.kubernetes.io/component: valkey-cart
@@ -2871,8 +2873,8 @@ items:
       opentelemetry.io/name: valkey-cart
     name: valkey-cart
     namespace: default
-    resourceVersion: "1025"
-    uid: fc301a41-784f-4c52-adf0-b8fca25be1ad
+    resourceVersion: "1089"
+    uid: 9ec2d902-f3f5-422d-836a-a8b7d2e2decc
   spec:
     progressDeadlineSeconds: 600
     replicas: 1
@@ -2942,14 +2944,14 @@ items:
   status:
     availableReplicas: 1
     conditions:
-    - lastTransitionTime: "2026-12-29T03:46:55Z"
-      lastUpdateTime: "2026-12-29T03:46:55Z"
+    - lastTransitionTime: "2026-12-29T04:05:56Z"
+      lastUpdateTime: "2026-12-29T04:05:56Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    - lastTransitionTime: "2026-12-29T03:46:29Z"
-      lastUpdateTime: "2026-12-29T03:46:55Z"
+    - lastTransitionTime: "2026-12-29T04:05:15Z"
+      lastUpdateTime: "2026-12-29T04:05:56Z"
       message: ReplicaSet "valkey-cart-6cfcf8d9f9" has successfully progressed.
       reason: NewReplicaSetAvailable
       status: "True"

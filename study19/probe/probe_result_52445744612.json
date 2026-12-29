@@ -1,0 +1,67 @@
+{
+ "run": "52445744612",
+ "mock": false,
+ "criteria": {
+  "C1_runner_capacity": {
+   "pass": true,
+   "all_pods_ready_s": 116.0,
+   "steady_state_min": 30.0,
+   "node_mem_peak_mi": 4361.0,
+   "node_alloc_mi": 15700.69140625,
+   "peak_fraction": 0.278,
+   "oom_or_evicted": [],
+   "disk_pct": 47.0
+  },
+  "C2_storefront_readiness": {
+   "pass": true,
+   "warmup_trials": [
+    {
+     "ready": true,
+     "seconds": 2.1
+    },
+    {
+     "ready": true,
+     "seconds": 2.1
+    },
+    {
+     "ready": true,
+     "seconds": 0.4
+    }
+   ],
+   "healthy_error_pct": 0.18423840449541706,
+   "healthy_p95_present": true,
+   "note": "healthy values are an instrument check only; not a study parameter"
+  }
+ },
+ "notes": [],
+ "chart_version": "0.43.1",
+ "components_disabled": "load-generator,opensearch,grafana,jaeger,prometheus",
+ "deployments": [
+  "accounting",
+  "ad",
+  "agent",
+  "astronomy-db",
+  "cart",
+  "chatbot",
+  "checkout",
+  "currency",
+  "email",
+  "flagd",
+  "fraud-detection",
+  "frontend",
+  "frontend-proxy",
+  "image-provider",
+  "kafka",
+  "mcp",
+  "opamp-server",
+  "payment",
+  "product-catalog",
+  "quote",
+  "recommendation",
+  "shipping",
+  "telemetry-docs",
+  "valkey-cart"
+ ],
+ "label_key": "opentelemetry.io/name",
+ "anchor_deployment": "frontend"
+}
