@@ -1,0 +1,32 @@
+Study 19 calibration config: {"dir": "outcome_study19", "app": "OpenTelemetry Demo", "base_url": "http://127.0.0.1:8080", "anchor": ["frontend", "/"], "candidates": [["cart", "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD"], ["product-catalog", "/api/products/0PUK6V6EV0?currencyCode=USD"], ["currency", "/api/currency"]], "fallback": null, "registries": ["OTEL"], "tags": {"frontend": ["3.1.0", "3.0.0", "2.2.0", "2.1.3", "2.1.2", "2.1.1", "2.1.0", "2.0.2", "2.0.1", "2.0.0", "1.12.0", "1.11.1"], "cart": ["3.1.0", "3.0.0", "2.2.0", "2.1.3", "2.1.2", "2.1.1", "2.1.0", "2.0.2", "2.0.1", "2.0.0", "1.12.0", "1.11.1"], "product-catalog": ["3.1.0", "3.0.0", "2.2.0", "2.1.3", "2.1.2", "2.1.1", "2.1.0", "2.0.2", "2.0.1", "2.0.0", "1.12.0", "1.11.1"], "currency": ["3.1.0", "3.0.0", "2.2.0", "2.1.3", "2.1.2", "2.1.1", "2.1.0", "2.0.2", "2.0.1", "2.0.0", "1.12.0", "1.11.1"]}}
+candidate {"service": "cart", "url": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD", "stable_rollout_ok": true, "stable_serves": true, "stable_warmup": {"s": 0.7, "ready": true}, "stable_error_pct": 0.0, "crash_rollout_ok": false, "crash_error_pct": 100.0, "qualifies": true}
+candidate {"service": "product-catalog", "url": "/api/products/0PUK6V6EV0?currencyCode=USD", "stable_rollout_ok": true, "stable_serves": true, "stable_warmup": {"s": 0.1, "ready": true}, "stable_error_pct": 0.0, "crash_rollout_ok": false, "crash_error_pct": 100.0, "qualifies": true}
+candidate {"service": "currency", "url": "/api/currency", "stable_rollout_ok": true, "stable_serves": true, "stable_warmup": {"s": 0.1, "ready": true}, "stable_error_pct": 0.03751641343087601, "crash_rollout_ok": false, "crash_error_pct": 100.0, "qualifies": true}
+cart perf {'cpu': '50m', 'p95_ms': 802.864326999952, 'error_rate_pct': 0.04975124378109453, 'violates': True}
+cart {"V1": "ghcr.io/open-telemetry/demo:2.2.0-cart", "N": "ghcr.io/open-telemetry/demo:3.1.0-cart"} 50m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 6}
+frontend perf {'cpu': '50m', 'p95_ms': 2002.5456820003456, 'error_rate_pct': 78.61060329067642, 'violates': True}
+frontend {"V1": "ghcr.io/open-telemetry/demo:3.1.0-frontend", "N": null} 50m {'rollout_ok': False, 'storefront_error_rate_pct': 100.0, 'restarts': 6}
+{
+  "services": {
+    "NEW": "cart",
+    "ANCHOR": "frontend"
+  },
+  "urls": {
+    "cart": "http://127.0.0.1:8080/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+    "frontend": "http://127.0.0.1:8080/"
+  },
+  "p95_threshold_ms": {
+    "cart": 212.27572200041323,
+    "frontend": 1807.2854620004364
+  },
+  "perf_cpu": {
+    "cart": "50m",
+    "frontend": "50m"
+  },
+  "vuln_images": {
+    "V1@cart": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+    "N@cart": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+    "V1@frontend": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+    "N@frontend": null
+  }
+}

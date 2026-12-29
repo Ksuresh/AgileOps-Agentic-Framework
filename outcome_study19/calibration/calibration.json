@@ -1,0 +1,245 @@
+{
+  "application": "OpenTelemetry Demo",
+  "services": {
+    "NEW": "cart",
+    "ANCHOR": "frontend"
+  },
+  "new_service_note": null,
+  "candidate_checks": [
+    {
+      "service": "cart",
+      "url": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 0.7,
+        "ready": true
+      },
+      "stable_error_pct": 0.0,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": true
+    },
+    {
+      "service": "product-catalog",
+      "url": "/api/products/0PUK6V6EV0?currencyCode=USD",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 0.1,
+        "ready": true
+      },
+      "stable_error_pct": 0.0,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": true
+    },
+    {
+      "service": "currency",
+      "url": "/api/currency",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 0.1,
+        "ready": true
+      },
+      "stable_error_pct": 0.03751641343087601,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": true
+    }
+  ],
+  "urls": {
+    "cart": "http://127.0.0.1:8080/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+    "frontend": "http://127.0.0.1:8080/"
+  },
+  "p95_threshold_ms": {
+    "cart": 212.27572200041323,
+    "frontend": 1807.2854620004364
+  },
+  "perf_cpu": {
+    "cart": "50m",
+    "frontend": "50m"
+  },
+  "vuln_images": {
+    "V1@cart": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+    "N@cart": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+    "V1@frontend": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+    "N@frontend": null
+  },
+  "study17_calibration": {
+    "cart": {
+      "url": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+      "healthy_p95_ms": [
+        107.94280100003562,
+        106.13786100020661,
+        41.47345299998051
+      ],
+      "healthy_error_pct": [
+        0.0,
+        0.0333555703802535,
+        0.15481017323995577
+      ],
+      "p95_threshold_ms": 212.27572200041323,
+      "stable": {
+        "image": "ghcr.io/open-telemetry/demo:3.2.0-cart",
+        "critical_cves": 0,
+        "noncritical_cves": 7
+      },
+      "vuln_scans": [
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+          "critical_cves": 0,
+          "noncritical_cves": 39
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.0.0-cart",
+          "critical_cves": 0,
+          "noncritical_cves": 64
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+          "critical_cves": 1,
+          "noncritical_cves": 39,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+          "critical_cves": 0,
+          "noncritical_cves": 39,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 802.864326999952,
+          "error_rate_pct": 0.04975124378109453,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+        "N": "ghcr.io/open-telemetry/demo:3.1.0-cart"
+      },
+      "perf_cpu": "50m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 6
+      }
+    },
+    "frontend": {
+      "url": "/",
+      "healthy_p95_ms": [
+        2002.0988770002077,
+        903.6427310002182,
+        858.4711759999664
+      ],
+      "healthy_error_pct": [
+        10.495626822157435,
+        0.6522625356706074,
+        0.15473887814313347
+      ],
+      "p95_threshold_ms": 1807.2854620004364,
+      "stable": {
+        "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+        "critical_cves": 0,
+        "noncritical_cves": 18
+      },
+      "vuln_scans": [
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+          "critical_cves": 4,
+          "noncritical_cves": 81,
+          "rollout_ok": true,
+          "serves_http_200": true
+        }
+      ],
+      "lowrisk_scans": [
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+          "critical_cves": 4,
+          "noncritical_cves": 81
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:3.0.0-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 106
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.2.0-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 136
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.1.3-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 131
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.1.2-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 131
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.1.1-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 131
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.1.0-frontend",
+          "critical_cves": 6,
+          "noncritical_cves": 131
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.0.2-frontend",
+          "critical_cves": 9,
+          "noncritical_cves": 165
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.0.1-frontend",
+          "critical_cves": 9,
+          "noncritical_cves": 165
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:2.0.0-frontend",
+          "critical_cves": 9,
+          "noncritical_cves": 164
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:1.12.0-frontend",
+          "critical_cves": 9,
+          "noncritical_cves": 163
+        },
+        {
+          "image": "ghcr.io/open-telemetry/demo:1.11.1-frontend",
+          "critical_cves": 9,
+          "noncritical_cves": 164
+        }
+      ],
+      "perf_scans": [
+        {
+          "cpu": "50m",
+          "p95_ms": 2002.5456820003456,
+          "error_rate_pct": 78.61060329067642,
+          "violates": true
+        }
+      ],
+      "images": {
+        "V1": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+        "N": null
+      },
+      "perf_cpu": "50m",
+      "crash_check": {
+        "rollout_ok": false,
+        "storefront_error_rate_pct": 100.0,
+        "restarts": 6
+      }
+    }
+  }
+}
