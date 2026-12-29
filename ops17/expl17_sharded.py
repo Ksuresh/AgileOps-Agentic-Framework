@@ -42,8 +42,10 @@ from external_validation.explanations import run_explanations as R  # noqa: E402
 from external_validation.explanations import run_explanations_v2 as V  # noqa: E402
 from external_validation.explanations import run_explanations_v3 as V3  # noqa: E402
 
-USED = {"tokens": 0, "calls": 0, "cap_hits": 0}
+USED = {"tokens": 0, "calls": 0, "cap_hits": 0, "credit_stop": 0}
 CAP_ERR = "token cap"
+CREDIT_MARKERS = ("no credits remaining", "insufficient_quota", "exceeded your current quota", "billing")
+ACCOUNT_ERR = "account credit exhausted"  # budget-related, not a model failure
 import threading  # noqa: E402
 _TL = threading.local()
 _LOCK = threading.Lock()
@@ -107,10 +109,15 @@ def setup() -> None:
 
     def capped(self, instructions, payload, effort):
         _TL.cat = _category(instructions, payload)
+        if USED["credit_stop"]:  # account out of credit: stop calling at once (no slow retry loops); job stays pending
+            return {"obj": {}, "raw": "", "error": f"{CAP_ERR}: {ACCOUNT_ERR}", "tokens": 0}
         if USED["tokens"] >= cap:
             USED["cap_hits"] += 1
             return {"obj": {}, "raw": "", "error": f"token cap {cap} reached", "tokens": 0}
         out = real_call(self, instructions, payload, effort)
+        if out.get("error") and any(m in str(out["error"]).lower() for m in CREDIT_MARKERS):
+            USED["credit_stop"] = 1
+            return {"obj": {}, "raw": "", "error": f"{CAP_ERR}: {ACCOUNT_ERR} ({str(out['error'])[:80]})", "tokens": 0}
         USED["tokens"] += out.get("tokens", 0)
         USED["calls"] += 1
         return out
