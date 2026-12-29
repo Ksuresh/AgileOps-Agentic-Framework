@@ -1,0 +1,337 @@
+{
+ "run": "52464621840",
+ "mock": false,
+ "criteria": {
+  "C1_runner_capacity": {
+   "pass": true,
+   "all_pods_ready_s": 135.0,
+   "steady_state_min": 10.0,
+   "node_mem_peak_mi": 4430.0,
+   "node_alloc_mi": 15983.01171875,
+   "peak_fraction": 0.277,
+   "oom_or_evicted": [],
+   "disk_pct": 50.0
+  },
+  "C2_storefront_readiness": {
+   "pass": true,
+   "warmup_trials": [
+    {
+     "ready": true,
+     "seconds": 0.1
+    },
+    {
+     "ready": true,
+     "seconds": 0.1
+    },
+    {
+     "ready": true,
+     "seconds": 2.1
+    }
+   ],
+   "healthy_error_pct": 0.2183803457688808,
+   "healthy_p95_present": true,
+   "note": "healthy values are an instrument check only; not a study parameter"
+  },
+  "C3_new_service": {
+   "pass": true,
+   "candidates": [
+    {
+     "service": "cart",
+     "path": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+     "deployment": "cart",
+     "stable_rollout_ok": true,
+     "stable_apply_error": null,
+     "stable_serves": true,
+     "stable_error_pct": 0.02255130421709389,
+     "diag_api_path": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+     "diag_api_stable_error_pct": 0.013802622498274672,
+     "crash_rollout_ok": false,
+     "crash_apply_error": null,
+     "crash_error_pct": 100.0,
+     "diag_api_crash_error_pct": 100.0,
+     "qualifies": true
+    }
+   ],
+   "new_service": "cart",
+   "new_path": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD"
+  },
+  "C4_release_tags_cart": {
+   "pass": true,
+   "working_older_tags": 12,
+   "versions_considered": [
+    "3.1.0",
+    "3.0.0",
+    "2.2.0",
+    "2.1.3",
+    "2.1.2",
+    "2.1.1",
+    "2.1.0",
+    "2.0.2",
+    "2.0.1",
+    "2.0.0",
+    "1.12.0",
+    "1.11.1"
+   ]
+  },
+  "C5_cve_variation_cart": {
+   "pass": true,
+   "trivy_scan_ok": true,
+   "V1_candidate": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+   "N_candidate": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+   "fallback_needed": {
+    "vuln->secret": false,
+    "lowrisk->stable": false
+   },
+   "detail": {
+    "service": "cart",
+    "stable_image": "ghcr.io/open-telemetry/demo:3.2.0-cart",
+    "tags": [
+     {
+      "version": "3.1.0",
+      "critical": 0,
+      "highmed": 39,
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "3.0.0",
+      "critical": 0,
+      "highmed": 64,
+      "image": "ghcr.io/open-telemetry/demo:3.0.0-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.2.0",
+      "critical": 1,
+      "highmed": 39,
+      "image": "ghcr.io/open-telemetry/demo:2.2.0-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.3",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.1.3-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.2",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.1.2-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.1",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.1.1-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.0",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.1.0-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.2",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.0.2-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.1",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.0.1-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.0",
+      "critical": 1,
+      "highmed": 16,
+      "image": "ghcr.io/open-telemetry/demo:2.0.0-cart",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "1.12.0",
+      "scan_errors": [
+       "ghcr.io/open-telemetry/demo:1.12.0-cart: Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITIC"
+      ],
+      "critical": 1,
+      "highmed": 18,
+      "image": "ghcr.io/open-telemetry/demo:1.12.0-cartservice",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "1.11.1",
+      "scan_errors": [
+       "ghcr.io/open-telemetry/demo:1.11.1-cart: Command '['trivy', 'image', '--quiet', '--skip-db-update', '--severity', 'CRITIC"
+      ],
+      "critical": 1,
+      "highmed": 19,
+      "image": "ghcr.io/open-telemetry/demo:1.11.1-cartservice",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     }
+    ],
+    "stable_critical": 0,
+    "stable_highmed": 7
+   }
+  },
+  "C6_measurement_fields_cart": {
+   "pass": true,
+   "complete": true,
+   "missing": [],
+   "p95_field_present": true,
+   "feature_marker_detected": true
+  },
+  "C7_five_actions_cart": {
+   "pass": true,
+   "states": {
+    "snapshot": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 6.0,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "none": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 6.9,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "rollback": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 0.6,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "patch": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 7.8,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "mitigate": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 0.2,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "scale": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 7.0,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    }
+   },
+   "note": "completeness only; no action outcome values recorded or compared"
+  },
+  "C8_case_time_cart": {
+   "pass": true,
+   "minutes": 7.6,
+   "within_target_25": true
+  },
+  "C9_telemetry": {
+   "pass": null,
+   "collector_deployment": null,
+   "collector_ready": false,
+   "note": "recorded only; not a pass/fail criterion"
+  }
+ },
+ "notes": [],
+ "chart_version": "0.43.1",
+ "components_disabled": "load-generator,opensearch,grafana,jaeger,prometheus",
+ "deployments": [
+  "accounting",
+  "ad",
+  "agent",
+  "astronomy-db",
+  "cart",
+  "chatbot",
+  "checkout",
+  "currency",
+  "email",
+  "flagd",
+  "fraud-detection",
+  "frontend",
+  "frontend-proxy",
+  "image-provider",
+  "kafka",
+  "mcp",
+  "opamp-server",
+  "payment",
+  "product-catalog",
+  "quote",
+  "recommendation",
+  "shipping",
+  "telemetry-docs",
+  "valkey-cart"
+ ],
+ "label_key": "opentelemetry.io/name",
+ "anchor_deployment": "frontend",
+ "adaptations": {
+  "A1_memory_request_from_limit": true,
+  "A2_path_mode": "api",
+  "anchor_c4_c8_from_run": "52451787500"
+ },
+ "overall": "PASS",
+ "overall_rule": "PASS = C1, C2, C3, C4, C6, C7 pass, C8 <= 100 min per case, and trivy scans succeed (C5); C5 CVE variation and C9 recorded only"
+}
