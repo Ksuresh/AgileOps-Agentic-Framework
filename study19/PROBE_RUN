@@ -1,4 +1,6 @@
 CHART_VERSION=0.43.1
-STEADY_MIN=30
+STEADY_MIN=10
 S19_MEMREQ_FROM_LIMIT=1
-RERUN=2nd rerun after run 52445744612 (C3 crash on rejected manifest); robustness fix db7210a; adaptation A1 approved 10:20 IST
+S19_PATH_MODE=api
+S19_ANCHOR_DONE=52451787500
+RERUN=limited deployment-only re-probe under amendment S19-A2 (author-approved 11:56 IST): C1/C2 sanity, C3 on API routes, C4-C8 for the selected NEW service; anchor C4-C8 from run 52451787500; full digests
