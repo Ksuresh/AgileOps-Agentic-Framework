@@ -1,0 +1,102 @@
+802 variants {'H': 160, 'S': 107, 'C': 107, 'A1': 107, 'A2': 107, 'A3': 107, 'A4': 107}
+AGENT: 100 jobs
+AGENT SSA-10-A2 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Scale adjustment
+AGENT OBN-15-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-12-C 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-30-A2 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSN-01-C 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-13-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-09-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-02-A4 3 ['get_deployment_history', 'get_latency_history', 'get_saturation_history'] Rollback to stable deployment
+AGENT OBA-10-A2 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT OBN-23-A2 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSA-33-S 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-23-A3 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-14-A4 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-10-A4 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-08-A2 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSN-24-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Scale adjustment
+AGENT OBN-24-H 2 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Rollback to stable deployment
+AGENT OBA-38-A3 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-12-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-04-S 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-32-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-39-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-33-A3 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-29-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT OBA-36-A4 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-29-A4 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT SSN-08-A4 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-17-A4 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-30-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-30-S 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-27-S 1 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Rollback to stable deployment
+AGENT OBA-28-A3 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-09-A1 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-24-A3 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-30-A2 3 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Patch or block release
+AGENT OBN-12-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-08-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-06-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-33-C 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-11-S 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-16-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT OBA-12-A4 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-16-H 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Scale adjustment
+AGENT SSA-09-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-35-A3 2 ['get_deployment_history', 'get_latency_history', 'get_vulnerability_details'] Rollback to stable deployment
+AGENT SSA-17-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-30-S 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-28-C 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-04-S 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-13-A4 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSN-30-A2 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSA-33-A4 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-02-A2 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT SSA-12-S 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-02-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-22-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-07-H 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-07-H 3 ['get_deployment_history', 'get_latency_history', 'get_saturation_history'] Scale adjustment
+AGENT SSA-39-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT OBA-30-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-35-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-30-A1 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-01-C 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-39-A2 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSN-17-H 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-29-A4 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-35-A1 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-35-S 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-02-S 1 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Mitigate and monitor
+AGENT OBA-06-C 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-27-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-34-A2 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSA-14-A3 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-03-A1 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-05-A1 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-09-H 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-21-H 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Scale adjustment
+AGENT SSA-15-H 3 ['get_deployment_history', 'get_latency_history', 'get_saturation_history'] Scale adjustment
+AGENT SSN-04-A4 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSA-09-A4 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-29-A3 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-01-A2 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT OBN-02-S 3 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Rollback to stable deployment
+AGENT OBA-13-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-29-A2 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT SSN-22-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT OBN-27-S 1 ['get_deployment_history', 'get_restart_history', 'get_latency_history'] Mitigate and monitor
+AGENT OBN-39-A1 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Patch or block release
+AGENT SSA-02-A1 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Mitigate and monitor
+AGENT OBN-34-A4 3 ['get_deployment_history', 'get_latency_history', 'get_vulnerability_details'] Rollback to stable deployment
+AGENT OBN-09-S 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-18-A3 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT SSN-11-H 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Scale adjustment
+AGENT OBN-30-H 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-03-H 3 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBN-26-A4 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-35-H 2 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
+AGENT OBA-27-S 1 ['get_deployment_history', 'get_latency_history', 'get_saturation_history'] Rollback to stable deployment
+AGENT OBN-35-A3 3 ['get_deployment_history', 'get_latency_history', 'get_vulnerability_details'] Rollback to stable deployment
+AGENT OBN-05-C 1 ['get_deployment_history', 'get_latency_history', 'get_restart_history'] Rollback to stable deployment
