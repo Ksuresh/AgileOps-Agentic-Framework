@@ -1,0 +1,444 @@
+{
+  "run": "52486342572",
+  "applies": [
+    {
+      "block": 1,
+      "rollout_ok": true,
+      "warmup": {
+        "s": 0.6,
+        "ready": true
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   2284m   57%   3968Mi   24%",
+        "frontend_top": "error: metrics not available yet",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "96s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      }
+    },
+    {
+      "block": 2,
+      "rollout_ok": true,
+      "warmup": {
+        "s": 1.0,
+        "ready": true
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   617m   15%   4149Mi   25%",
+        "frontend_top": "error: metrics not available yet",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "5m50s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "order": 1,
+      "block": 1,
+      "position": 1,
+      "first_after_apply": true,
+      "started_unix": 1798534931.9,
+      "p95_ms": 2002.3065610000117,
+      "error_pct": 16.551724137931036,
+      "requests": 1740,
+      "failures": 288,
+      "timeouts": 288,
+      "frontend_cpu_used_per_pod_m": 199.33333333333334,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:02:11.941621+00:00",
+        "finished_utc": "2026-12-29T09:02:58.731191+00:00",
+        "requests": 1740,
+        "successes": 1452,
+        "failures": 288,
+        "error_rate_pct": 16.551724137931036,
+        "availability_pct": 83.44827586206897,
+        "latency_p50_ms": 198.9807489999862,
+        "latency_p95_ms": 2002.3065610000117,
+        "latency_p99_ms": 2002.8681370000072,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   601m   15%   4097Mi   25%",
+        "frontend_top": "frontend-786d47f75d-kgrgj   199m   144Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "2m32s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "position": 2,
+      "first_after_apply": false,
+      "started_unix": 1798534988.0,
+      "p95_ms": 2002.2242890000257,
+      "error_pct": 14.271255060728745,
+      "requests": 1976,
+      "failures": 282,
+      "timeouts": 282,
+      "frontend_cpu_used_per_pod_m": 200.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:03:07.950992+00:00",
+        "finished_utc": "2026-12-29T09:03:54.217325+00:00",
+        "requests": 1976,
+        "successes": 1694,
+        "failures": 282,
+        "error_rate_pct": 14.271255060728745,
+        "availability_pct": 85.72874493927125,
+        "latency_p50_ms": 194.31852700000718,
+        "latency_p95_ms": 2002.2242890000257,
+        "latency_p99_ms": 2002.7041820000022,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   598m   14%   4126Mi   25%",
+        "frontend_top": "frontend-786d47f75d-kgrgj   200m   153Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "3m19s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "position": 3,
+      "first_after_apply": false,
+      "started_unix": 1798535034.6,
+      "p95_ms": 2002.0682329999886,
+      "error_pct": 9.043659043659044,
+      "requests": 1924,
+      "failures": 174,
+      "timeouts": 174,
+      "frontend_cpu_used_per_pod_m": 194.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:03:54.633995+00:00",
+        "finished_utc": "2026-12-29T09:04:40.722322+00:00",
+        "requests": 1924,
+        "successes": 1750,
+        "failures": 174,
+        "error_rate_pct": 9.043659043659044,
+        "availability_pct": 90.95634095634095,
+        "latency_p50_ms": 293.4756810000181,
+        "latency_p95_ms": 2002.0682329999886,
+        "latency_p99_ms": 2002.5464360000456,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   604m   15%   4125Mi   25%",
+        "frontend_top": "frontend-786d47f75d-kgrgj   200m   157Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "4m6s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "position": 4,
+      "first_after_apply": false,
+      "started_unix": 1798535081.2,
+      "p95_ms": 2002.3227539999198,
+      "error_pct": 9.958258795468097,
+      "requests": 1677,
+      "failures": 167,
+      "timeouts": 166,
+      "frontend_cpu_used_per_pod_m": 199.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:04:41.219759+00:00",
+        "finished_utc": "2026-12-29T09:05:27.626268+00:00",
+        "requests": 1677,
+        "successes": 1510,
+        "failures": 167,
+        "error_rate_pct": 9.958258795468097,
+        "availability_pct": 90.0417412045319,
+        "latency_p50_ms": 308.1121669999902,
+        "latency_p95_ms": 2002.3227539999198,
+        "latency_p99_ms": 2002.7447009999833,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   648m   16%   4145Mi   25%",
+        "frontend_top": "frontend-786d47f75d-kgrgj   199m   155Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "4m52s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "position": 5,
+      "first_after_apply": false,
+      "started_unix": 1798535128.1,
+      "p95_ms": 2001.9769509999605,
+      "error_pct": 7.388888888888889,
+      "requests": 1800,
+      "failures": 133,
+      "timeouts": 132,
+      "frontend_cpu_used_per_pod_m": 199.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:05:28.104647+00:00",
+        "finished_utc": "2026-12-29T09:06:14.217281+00:00",
+        "requests": 1800,
+        "successes": 1667,
+        "failures": 133,
+        "error_rate_pct": 7.388888888888889,
+        "availability_pct": 92.61111111111111,
+        "latency_p50_ms": 307.7058680000846,
+        "latency_p95_ms": 2001.9769509999605,
+        "latency_p99_ms": 2002.5852080000277,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   617m   15%   4149Mi   25%",
+        "frontend_top": "frontend-786d47f75d-kgrgj   199m   154Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "5m39s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 6,
+      "block": 2,
+      "position": 1,
+      "first_after_apply": true,
+      "started_unix": 1798535185.7,
+      "p95_ms": 2002.518268000017,
+      "error_pct": 22.893165228931654,
+      "requests": 1507,
+      "failures": 345,
+      "timeouts": 345,
+      "frontend_cpu_used_per_pod_m": 198.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:06:25.716280+00:00",
+        "finished_utc": "2026-12-29T09:07:11.188699+00:00",
+        "requests": 1507,
+        "successes": 1162,
+        "failures": 345,
+        "error_rate_pct": 22.893165228931654,
+        "availability_pct": 77.10683477106835,
+        "latency_p50_ms": 169.9163910000152,
+        "latency_p95_ms": 2002.518268000017,
+        "latency_p99_ms": 2003.0605639999521,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   609m   15%   4134Mi   25%",
+        "frontend_top": "frontend-59dbf7c6f9-b8cvh   201m   128Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "6m36s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": true,
+      "exceeds_p95": true
+    },
+    {
+      "order": 7,
+      "block": 2,
+      "position": 2,
+      "first_after_apply": false,
+      "started_unix": 1798535231.6,
+      "p95_ms": 1093.3702109999786,
+      "error_pct": 0.5141388174807198,
+      "requests": 1945,
+      "failures": 10,
+      "timeouts": 9,
+      "frontend_cpu_used_per_pod_m": 200.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:07:11.613182+00:00",
+        "finished_utc": "2026-12-29T09:07:56.962326+00:00",
+        "requests": 1945,
+        "successes": 1935,
+        "failures": 10,
+        "error_rate_pct": 0.5141388174807198,
+        "availability_pct": 99.48586118251929,
+        "latency_p50_ms": 387.90527000003294,
+        "latency_p95_ms": 1093.3702109999786,
+        "latency_p99_ms": 1653.0312749999894,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   585m   14%   4140Mi   25%",
+        "frontend_top": "frontend-59dbf7c6f9-b8cvh   200m   132Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "7m22s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 8,
+      "block": 2,
+      "position": 3,
+      "first_after_apply": false,
+      "started_unix": 1798535277.4,
+      "p95_ms": 988.9929619999975,
+      "error_pct": 0.09358914365933552,
+      "requests": 2137,
+      "failures": 2,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 196.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:07:57.424529+00:00",
+        "finished_utc": "2026-12-29T09:08:42.785200+00:00",
+        "requests": 2137,
+        "successes": 2135,
+        "failures": 2,
+        "error_rate_pct": 0.09358914365933552,
+        "availability_pct": 99.90641085634067,
+        "latency_p50_ms": 307.1816970000327,
+        "latency_p95_ms": 988.9929619999975,
+        "latency_p99_ms": 1197.7651350000542,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   578m   14%   4184Mi   26%",
+        "frontend_top": "frontend-59dbf7c6f9-b8cvh   200m   135Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "8m8s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 9,
+      "block": 2,
+      "position": 4,
+      "first_after_apply": false,
+      "started_unix": 1798535323.2,
+      "p95_ms": 904.113499999994,
+      "error_pct": 0.04275331338178709,
+      "requests": 2339,
+      "failures": 1,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 197.33333333333334,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:08:43.189547+00:00",
+        "finished_utc": "2026-12-29T09:09:28.490932+00:00",
+        "requests": 2339,
+        "successes": 2338,
+        "failures": 1,
+        "error_rate_pct": 0.04275331338178709,
+        "availability_pct": 99.95724668661822,
+        "latency_p50_ms": 300.9706440000173,
+        "latency_p95_ms": 904.113499999994,
+        "latency_p99_ms": 1060.3701329999922,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   574m   14%   4180Mi   26%",
+        "frontend_top": "frontend-59dbf7c6f9-b8cvh   200m   136Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "8m53s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    },
+    {
+      "order": 10,
+      "block": 2,
+      "position": 5,
+      "first_after_apply": false,
+      "started_unix": 1798535369.0,
+      "p95_ms": 931.4231500000005,
+      "error_pct": 0.08680555555555555,
+      "requests": 2304,
+      "failures": 2,
+      "timeouts": 0,
+      "frontend_cpu_used_per_pod_m": 199.0,
+      "cpu_request_m": 100.0,
+      "restarts": 0,
+      "http": {
+        "started_utc": "2026-12-29T09:09:28.951270+00:00",
+        "finished_utc": "2026-12-29T09:10:14.659589+00:00",
+        "requests": 2304,
+        "successes": 2302,
+        "failures": 2,
+        "error_rate_pct": 0.08680555555555555,
+        "availability_pct": 99.91319444444444,
+        "latency_p50_ms": 302.770209000073,
+        "latency_p95_ms": 931.4231500000005,
+        "latency_p99_ms": 1094.3248049999283,
+        "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+      },
+      "infra": {
+        "node_top": "aaf-s19-control-plane   551m   13%   4175Mi   26%",
+        "frontend_top": "frontend-59dbf7c6f9-b8cvh   199m   136Mi",
+        "pods_not_running": [],
+        "warning_events_tail": [
+          "9m39s   Warning   Unhealthy   pod/otel-collector-agent-4zxch   Readiness probe failed: HTTP probe failed with statuscode: 503"
+        ],
+        "oom_or_evicted": []
+      },
+      "exceeds_error": false,
+      "exceeds_p95": false
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "exceed_error": 6,
+    "exceed_p95": 6,
+    "exceed_any": 6,
+    "first_after_apply_exceed_any": 2,
+    "sustained_exceed_any": 4,
+    "median_p95_ms": 2002.0682329999886,
+    "p95_threshold_ms": 1807.2854620004364,
+    "timeouts_total": 1396,
+    "failures_total": 1404,
+    "co_occurrence": 6
+  }
+}
