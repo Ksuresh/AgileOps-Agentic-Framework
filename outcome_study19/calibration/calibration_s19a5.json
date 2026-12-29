@@ -1,0 +1,173 @@
+{
+  "amendment": "S19-A5",
+  "candidates_order": [
+    "/api/currency",
+    "/api/products?currencyCode=USD"
+  ],
+  "candidate_checks": [
+    {
+      "service": "frontend",
+      "url": "/api/currency",
+      "stable_rollout_ok": true,
+      "stable_serves": true,
+      "stable_warmup": {
+        "s": 0.4,
+        "ready": true
+      },
+      "stable_error_pct": 0.01924187030979411,
+      "crash_rollout_ok": false,
+      "crash_error_pct": 100.0,
+      "qualifies": true,
+      "V1_pass": true,
+      "V2_pass": true,
+      "headers_stable": {
+        "Cache-Control": null,
+        "Age": null,
+        "X-Cache": null,
+        "ETag": "\"31u2kadblq5j\"",
+        "Content-Type": "application/json; charset=utf-8",
+        "Server": "envoy",
+        "status": 200
+      }
+    }
+  ],
+  "anchor_path": "/api/currency",
+  "V5_dependencies_before": {
+    "currency": [
+      {
+        "pod": "currency-6dc9fd7789-qkqn5",
+        "ready": true,
+        "restarts": 0
+      }
+    ]
+  },
+  "V5_dependencies_after": {
+    "currency": [
+      {
+        "pod": "currency-6dc9fd7789-qkqn5",
+        "ready": true,
+        "restarts": 0
+      }
+    ]
+  },
+  "calibration": {
+    "url": "/api/currency",
+    "healthy_p95_ms": [
+      509.53681900000447,
+      506.7851789999622,
+      496.2214260000337
+    ],
+    "healthy_error_pct": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "p95_threshold_ms": 1013.5703579999245,
+    "stable": {
+      "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+      "critical_cves": 0,
+      "noncritical_cves": 18
+    },
+    "vuln_scans": [
+      {
+        "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+        "critical_cves": 4,
+        "noncritical_cves": 81,
+        "rollout_ok": true,
+        "serves_http_200": true
+      }
+    ],
+    "lowrisk_scans": [
+      {
+        "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+        "critical_cves": 4,
+        "noncritical_cves": 81
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:3.0.0-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 106
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.2.0-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 136
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.1.3-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 131
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.1.2-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 131
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.1.1-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 131
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.1.0-frontend",
+        "critical_cves": 6,
+        "noncritical_cves": 131
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.0.2-frontend",
+        "critical_cves": 9,
+        "noncritical_cves": 165
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.0.1-frontend",
+        "critical_cves": 9,
+        "noncritical_cves": 165
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:2.0.0-frontend",
+        "critical_cves": 9,
+        "noncritical_cves": 164
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:1.12.0-frontend",
+        "critical_cves": 9,
+        "noncritical_cves": 163
+      },
+      {
+        "image": "ghcr.io/open-telemetry/demo:1.11.1-frontend",
+        "critical_cves": 9,
+        "noncritical_cves": 164
+      }
+    ],
+    "perf_scans": [
+      {
+        "cpu": "50m",
+        "p95_ms": 2002.5276380000605,
+        "error_rate_pct": 58.48765432098765,
+        "violates": true
+      }
+    ],
+    "images": {
+      "V1": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+      "N": null
+    },
+    "perf_cpu": "50m",
+    "crash_check": {
+      "rollout_ok": false,
+      "storefront_error_rate_pct": 100.0,
+      "restarts": 6
+    }
+  },
+  "V3_pass": true,
+  "V4_headers": {
+    "Cache-Control": null,
+    "Age": null,
+    "X-Cache": null,
+    "ETag": "\"31u2kadblq5j\"",
+    "Content-Type": "application/json; charset=utf-8",
+    "Server": "envoy",
+    "status": 200
+  },
+  "V5_pass": true,
+  "result": "PASS"
+}
