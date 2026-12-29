@@ -47,3 +47,13 @@ Nothing below is edited later; further changes are dated amendments appended at 
 - The same archive is deposited on Zenodo as a new version of the Study 19 record.
 - Every later Study 19 run restores this DB from the release asset and verifies its SHA256 before any scan. The cache is a convenience only.
 - If a later run finds a different DB, it stops.
+
+## Amendment S19-A4 (29 Dec 2026, 13:07 IST; registry record, no change to the protocol)
+
+**Zenodo deposit.**
+- Version 1.5, DOI **10.5281/zenodo.25744560**, a new version of the concept DOI 10.5281/zenodo.25586339.
+- Title: "AgileOps Agentic Framework (AAF): Prospectively Frozen Experimental Protocols for Studies 17–19".
+- Published 29 Dec 2026 by the author.
+- Contains `aaf-study19-frozen-registration.zip`, built from commit e796aa9; SHA256 b75a1b5b8cb4529d6c0a5d4e55d31229b3f041b0eb0a36c02bb4a184edfa6d32, MD5 b4e512f43899b8ca343b2014b7f9ba79.
+
+**Timing.** Deposited after the final registration was approved and the case grid was drawn, and before Study 19 calibration and any Study 19 measurement. Earlier versions 1.0–1.4 are unchanged.
