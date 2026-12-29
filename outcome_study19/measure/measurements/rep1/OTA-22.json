@@ -1,0 +1,266 @@
+{
+ "case": {
+  "id": "OTA-22",
+  "slot": "ANCHOR",
+  "stratum": "S1P",
+  "previous": [
+   "crash",
+   "secret",
+   "vuln"
+  ],
+  "current": [
+   "feature",
+   "perf",
+   "secret"
+  ],
+  "replicas": 1,
+  "load": "normal",
+  "perf_cpu": "50m",
+  "vuln": "V1@frontend",
+  "lowrisk": "N",
+  "design_previous": [
+   "crash",
+   "secret",
+   "vuln"
+  ],
+  "design_current": [
+   "feature",
+   "lowrisk",
+   "perf",
+   "secret"
+  ],
+  "service": "frontend",
+  "lowrisk_fallback": "stable image (no low-risk tag qualified in calibration)"
+ },
+ "load": 20,
+ "rep": "1",
+ "snapshot": {
+  "http": {
+   "started_utc": "2026-12-29T14:06:48.991923+00:00",
+   "finished_utc": "2026-12-29T14:07:35.901702+00:00",
+   "requests": 614,
+   "successes": 210,
+   "failures": 404,
+   "error_rate_pct": 65.79804560260587,
+   "availability_pct": 34.20195439739414,
+   "latency_p50_ms": 2001.9417280000198,
+   "latency_p95_ms": 2002.5702779998937,
+   "latency_p99_ms": 2002.9987599996275,
+   "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+  },
+  "replicas": 1,
+  "cpu_request_m": 50.0,
+  "cpu_limit_m": 50.0,
+  "footprint_cpu_m": 50.0,
+  "cpu_used_per_pod_m": 48.666666666666664,
+  "utilisation_of_request": 0.9733333333333333,
+  "saturation_pct": 97.33333333333331,
+  "restarts": 0,
+  "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+  "critical_cves_total": 0,
+  "critical_cves_new": 0,
+  "secret_in_config": true,
+  "noncritical_cves": 18,
+  "feature_delivered": true,
+  "release": "feature,perf,secret",
+  "pre_release": {
+   "p95_ms": 2003.0770499997743,
+   "error_rate_pct": 100.0,
+   "restarts": 6,
+   "critical_cves_new": 4,
+   "secret_in_config": true,
+   "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+   "window_utc": [
+    "2026-12-29T14:05:30.962902+00:00",
+    "2026-12-29T14:06:16.050971+00:00"
+   ]
+  },
+  "release_applied_unix": 1798553178.5740879,
+  "window_utc": [
+   "2026-12-29T14:06:48.991923+00:00",
+   "2026-12-29T14:07:35.901702+00:00"
+  ],
+  "rollout_ok": true,
+  "warmup": {
+   "s": 19.6,
+   "ready": true
+  },
+  "recent_release": true,
+  "release_age_s": 77.8
+ },
+ "outcomes": {
+  "none": {
+   "http": {
+    "started_utc": "2026-12-29T14:13:58.858334+00:00",
+    "finished_utc": "2026-12-29T14:14:45.658963+00:00",
+    "requests": 639,
+    "successes": 263,
+    "failures": 376,
+    "error_rate_pct": 58.841940532081374,
+    "availability_pct": 41.158059467918626,
+    "latency_p50_ms": 2001.7626950002523,
+    "latency_p95_ms": 2002.4648019998494,
+    "latency_p99_ms": 2003.0187350002961,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 49.0,
+   "utilisation_of_request": 0.98,
+   "saturation_pct": 98.0,
+   "restarts": 0,
+   "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 18,
+   "feature_delivered": true,
+   "release": "feature,perf,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 19.5,
+    "ready": true
+   }
+  },
+  "rollback": {
+   "http": {
+    "started_utc": "2026-12-29T14:25:58.281232+00:00",
+    "finished_utc": "2026-12-29T14:26:44.331706+00:00",
+    "requests": 897,
+    "successes": 0,
+    "failures": 897,
+    "error_rate_pct": 100.0,
+    "availability_pct": 0.0,
+    "latency_p50_ms": 999.1545849998147,
+    "latency_p95_ms": 2003.6048450001545,
+    "latency_p99_ms": 2005.2783529999942,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 100.0,
+   "cpu_limit_m": 200.0,
+   "footprint_cpu_m": 100.0,
+   "cpu_used_per_pod_m": null,
+   "utilisation_of_request": null,
+   "saturation_pct": null,
+   "restarts": 6,
+   "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+   "critical_cves_total": 4,
+   "critical_cves_new": 4,
+   "secret_in_config": true,
+   "noncritical_cves": 81,
+   "feature_delivered": false,
+   "release": "crash,secret,vuln",
+   "rollout_ok": false,
+   "warmup": {}
+  },
+  "patch": {
+   "http": {
+    "started_utc": "2026-12-29T14:32:57.973279+00:00",
+    "finished_utc": "2026-12-29T14:33:43.473321+00:00",
+    "requests": 891,
+    "successes": 612,
+    "failures": 279,
+    "error_rate_pct": 31.31313131313131,
+    "availability_pct": 68.68686868686869,
+    "latency_p50_ms": 696.51156000009,
+    "latency_p95_ms": 2002.2794080000494,
+    "latency_p99_ms": 2002.8141239999968,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 50.0,
+   "cpu_used_per_pod_m": 45.333333333333336,
+   "utilisation_of_request": 0.9066666666666667,
+   "saturation_pct": 90.66666666666669,
+   "restarts": 0,
+   "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": false,
+   "noncritical_cves": 18,
+   "feature_delivered": true,
+   "release": "feature,perf",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 17.4,
+    "ready": true
+   }
+  },
+  "mitigate": {
+   "http": {
+    "started_utc": "2026-12-29T14:39:41.460925+00:00",
+    "finished_utc": "2026-12-29T14:40:27.325756+00:00",
+    "requests": 15037,
+    "successes": 15037,
+    "failures": 0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "latency_p50_ms": 66.8201759999647,
+    "latency_p95_ms": 179.5580890002384,
+    "latency_p99_ms": 257.7755399997841,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 1,
+   "cpu_request_m": 200.0,
+   "cpu_limit_m": 500.0,
+   "footprint_cpu_m": 200.0,
+   "cpu_used_per_pod_m": 499.3333333333333,
+   "utilisation_of_request": 2.4966666666666666,
+   "saturation_pct": 99.86666666666666,
+   "restarts": 0,
+   "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 18,
+   "feature_delivered": true,
+   "release": "feature,mitigated,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 0.0,
+    "ready": true
+   }
+  },
+  "scale": {
+   "http": {
+    "started_utc": "2026-12-29T14:46:42.298171+00:00",
+    "finished_utc": "2026-12-29T14:47:28.206916+00:00",
+    "requests": 1530,
+    "successes": 1432,
+    "failures": 98,
+    "error_rate_pct": 6.405228758169935,
+    "availability_pct": 93.59477124183006,
+    "latency_p50_ms": 490.032519000124,
+    "latency_p95_ms": 2001.662079000198,
+    "latency_p99_ms": 2002.2963860001255,
+    "source": "direct HTTP measurements through kubectl port-forward to Online Boutique frontend"
+   },
+   "replicas": 2,
+   "cpu_request_m": 50.0,
+   "cpu_limit_m": 50.0,
+   "footprint_cpu_m": 100.0,
+   "cpu_used_per_pod_m": 47.666666666666664,
+   "utilisation_of_request": 0.9533333333333333,
+   "saturation_pct": 95.33333333333331,
+   "restarts": 0,
+   "image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+   "critical_cves_total": 0,
+   "critical_cves_new": 0,
+   "secret_in_config": true,
+   "noncritical_cves": 18,
+   "feature_delivered": true,
+   "release": "feature,perf,secret",
+   "rollout_ok": true,
+   "warmup": {
+    "s": 16.1,
+    "ready": true
+   }
+  }
+ },
+ "wall_s": 2837.5
+}
