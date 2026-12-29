@@ -38,3 +38,12 @@ Nothing below is edited later; further changes are dated amendments appended at 
    - **Anchor page:** the anchor page does not depend on backend health.
    - **Image naming:** the OpenTelemetry Demo publishes every service in one repository, with tags of the form `<version>-<service>`.
 7. **Order of work:** archive (Zenodo), calibration, calibration and validity report, author approval, then outcome measurement. Comparative outcome measurement does not begin before the calibration and validity report is approved.
+
+## Amendment S19-A3 (29 Dec 2026, 13:05 IST; author request; before archiving and calibration)
+
+**Exact vulnerability database, archived and pinned (not only cached).**
+- The calibration workflow archives the exact trivy DB recorded by the probe (schema v2, UpdatedAt 2026-12-29 01:15:59 UTC) as the permanent GitHub release asset `trivy-db-study19-20261229/trivy-db-study19.tar.gz`, after verifying its UpdatedAt.
+- The SHA256 of `trivy.db`, `metadata.json` and the archive are committed under `outcome_study19/ci_logs/`.
+- The same archive is deposited on Zenodo as a new version of the Study 19 record.
+- Every later Study 19 run restores this DB from the release asset and verifies its SHA256 before any scan. The cache is a convenience only.
+- If a later run finds a different DB, it stops.

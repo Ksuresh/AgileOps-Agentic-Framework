@@ -107,6 +107,26 @@ jobs:
       - name: Verify the pinned trivy DB
         run: |
           grep -q "UpdatedAt: $TRIVY_DB_UPDATED_AT" outcome_study19/ci_logs/trivy_db.txt || { echo "::error::trivy DB differs from the one pinned by the probe"; cat outcome_study19/ci_logs/trivy_db.txt; exit 1; }
+      - name: Archive the exact trivy DB (permanent release asset + SHA256; not only the cache)
+        run: |
+          # The DB used by the probe (UpdatedAt 2026-12-29 01:15:59 UTC) is archived as a GitHub release asset, so it does
+          # not depend on the cache, and its SHA256 is committed. The same file is also deposited on Zenodo.
+          tar -C ~/.cache/trivy -czf /tmp/trivy-db-study19.tar.gz db/trivy.db db/metadata.json
+          ( cd ~/.cache/trivy/db && sha256sum trivy.db metadata.json ) | tee outcome_study19/ci_logs/trivy_db_files.sha256
+          sha256sum /tmp/trivy-db-study19.tar.gz | tee outcome_study19/ci_logs/trivy_db_archive.sha256
+          cat ~/.cache/trivy/db/metadata.json | tee outcome_study19/ci_logs/trivy_db_metadata.json
+          TAG=trivy-db-study19-20261229
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release download "$TAG" -p trivy-db-study19.tar.gz -D /tmp/existing --clobber
+            tar -xzf /tmp/existing/trivy-db-study19.tar.gz -C /tmp/existing db/trivy.db
+            ( cd /tmp/existing/db && sha256sum trivy.db ) | cmp -s - <(grep ' trivy.db$' outcome_study19/ci_logs/trivy_db_files.sha256) \
+              || { echo "::error::archived trivy DB differs from this run's DB"; exit 1; }
+            echo "release $TAG already holds this DB (trivy.db SHA256 matches)"
+          else
+            gh release create "$TAG" /tmp/trivy-db-study19.tar.gz --target "$GITHUB_SHA" --prerelease \
+              --title "Study 19 trivy vulnerability DB (UpdatedAt 2026-12-29 01:15:59 UTC)" \
+              --notes "Exact trivy DB (schema v2) used by the Study 19 feasibility probe and calibration; SHA256 in outcome_study19/ci_logs/trivy_db_files.sha256."
+          fi
       - name: Calibrate (frozen calibrate17 via calibrate19)
         run: python outcome_study/calibrate19.py 2>&1 | tee outcome_study19/ci_logs/calibrate.txt; exit ${PIPESTATUS[0]}
       - name: Commit
