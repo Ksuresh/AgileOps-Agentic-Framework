@@ -1,0 +1,216 @@
+name: Study 19 - outcome measurement (OpenTelemetry Demo; registered protocol with A1, S19-A2, S19-A3, S19-A5)
+# Frozen runner outcome_study/run_outcomes.py through outcome_study/run_outcomes19.py (adaptation A1 only). Cluster set-up
+# identical to calibration (chart 0.43.1, component profile, kind v0.24.0, trivy 0.56.2, Helm v3.22.2), archived trivy DB
+# restored and SHA256-verified, image digests checked against calibration. Operational safeguards (as Study 18 graceful-stop
+# workflow): balanced shard plan (ops19/plan19.py), graceful stop before the job cap, validation before saving, staggered,
+# bounded and verified saves, artifact backup of every shard's files. Resume = rerun with identical settings: the plan job
+# schedules only the cases of this replicate that have no committed measurement file.
+
+on:
+  push:
+    branches: [text-evidence-pilot]
+    paths: ["outcome_study19/RUN19"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.cfg.outputs.matrix }}
+      rep: ${{ steps.cfg.outputs.rep }}
+      maxpar: ${{ steps.cfg.outputs.maxpar }}
+      n: ${{ steps.cfg.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - id: cfg
+        run: |
+          get() { grep -E "^$1=" outcome_study19/RUN19 | cut -d= -f2- || true; }
+          [ "$(get MODE)" = "outcomes" ] || { echo "::error::RUN19 must say MODE=outcomes"; exit 1; }
+          [ "$(get CHART_VERSION)" = "0.43.1" ] || { echo "::error::chart must be the pinned 0.43.1"; exit 1; }
+          REP=$(get REP); case "$REP" in 1|2) ;; *) echo "::error::REP must be 1 or 2"; exit 1;; esac
+          if [ "$REP" = 2 ]; then
+            n1=$(ls outcome_study19/measure/measurements/rep1/*.json 2>/dev/null | wc -l)
+            [ "$n1" -ge 84 ] || [ "$(get REP2_AFTER_INCOMPLETE_REP1)" = "author-approved" ] || { echo "::error::replicate 2 starts only after replicate 1 is complete ($n1/84)"; exit 1; }
+          fi
+          N=$(get NSHARDS); MP=$(get MAXPAR); [ "$MP" -ge 1 ] && [ "$MP" -le 40 ] || { echo "::error::MAXPAR 1..40"; exit 1; }
+          # integrity: measurement inputs identical to the archived registration files
+          cmp outcome_study19/measure/cases.yaml outcome_study19/cases.yaml || { echo "::error::cases.yaml differs from the archived grid"; exit 1; }
+          cmp outcome_study19/measure/calibration/calibration.json outcome_study19/calibration/calibration_effective.json || { echo "::error::calibration differs from calibration_effective.json"; exit 1; }
+          sha256sum -c outcome_study19/measure/MANIFEST.sha256
+          MISSING=$(python3 -c "import yaml,pathlib;r='$REP';print(' '.join(c['id'] for c in yaml.safe_load(open('outcome_study19/measure/cases.yaml'))['cases'] if not pathlib.Path(f'outcome_study19/measure/measurements/rep{r}/{c[\"id\"]}.json').exists()))")
+          [ -n "$MISSING" ] || { echo "::error::replicate $REP already complete"; exit 1; }
+          M=$(python3 ops19/plan19.py "$N" --only "$MISSING")
+          echo "matrix={\"include\":$M}" >> $GITHUB_OUTPUT
+          echo "rep=$REP" >> $GITHUB_OUTPUT; echo "maxpar=$MP" >> $GITHUB_OUTPUT
+          echo "n=$(echo "$M" | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))')" >> $GITHUB_OUTPUT
+          echo "missing cases: $(echo $MISSING | wc -w)"; python3 ops19/plan19.py "$N" --only "$MISSING" --summary
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJson(needs.plan.outputs.maxpar) }}
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      GH_TOKEN: ${{ github.token }}
+      OUTCOME_DIR: outcome_study19/measure
+      MEASURE_NONCRITICAL: "1"
+      MEASURE_PRE_RELEASE: "1"
+      ROLLOUT_TIMEOUT: "300"
+      WARMUP_S: "120"
+      TRIVY_SKIP_UPDATE: "1"
+      RESTART_FRONTEND: "1"
+      CRASH_MODE: command
+      KEEP_MEMORY: "1"
+      FRONT_DEPLOY: frontend
+      LABEL_KEY: opentelemetry.io/name
+      SHARD: "0"
+      NSHARDS: "1"
+      CASES: ${{ matrix.cases }}
+      PLAN_SHARD: ${{ matrix.shard }}
+      REP: ${{ needs.plan.outputs.rep }}
+      LOGP: rep${{ needs.plan.outputs.rep }}_s${{ matrix.shard }}_
+      CHART_VERSION_REQ: "0.43.1"
+      STOP_AFTER_MIN: "338"
+      SAVE_DEADLINE_MIN: "352"
+    steps:
+      - name: Record job start
+        run: echo "JOB_START=$(date +%s)" >> $GITHUB_ENV
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Config
+        run: |
+          mkdir -p outcome_study19/measure/ci_logs
+          echo "shard ${PLAN_SHARD}: cases ${CASES} (expected ${{ matrix.expected_min }} min)" | tee outcome_study19/measure/ci_logs/${LOGP}plan.txt
+      - name: Restore the archived trivy DB (Amendment S19-A3) and verify its SHA256
+        run: |
+          mkdir -p ~/.cache/trivy /tmp/dbx
+          gh release download trivy-db-study19-20261229 -p trivy-db-study19.tar.gz -D /tmp/dbx --clobber
+          tar -xzf /tmp/dbx/trivy-db-study19.tar.gz -C ~/.cache/trivy
+          ( cd ~/.cache/trivy/db && sha256sum trivy.db metadata.json ) | diff - outcome_study19/ci_logs/trivy_db_files.sha256 \
+            || { echo "::error::restored trivy DB does not match the archived SHA256"; exit 1; }
+      - name: Tools (kind, trivy, helm)
+        run: |
+          curl -Lo /tmp/kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64 && chmod +x /tmp/kind && sudo mv /tmp/kind /usr/local/bin/kind
+          # trivy installed exactly as in the Study 17 workflows (deb, else the aquasec/trivy:0.56.2 container wrapper,
+          # which is what every Study 17 run actually used)
+          { curl -fsSL -o /tmp/trivy.deb https://github.com/aquasecurity/trivy/releases/download/v0.56.2/trivy_0.56.2_Linux-64bit.deb && sudo dpkg -i /tmp/trivy.deb; } \
+            || { echo '#!/bin/sh' | sudo tee /usr/local/bin/trivy >/dev/null; echo 'exec docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/.cache/trivy:/root/.cache/trivy aquasec/trivy:0.56.2 "$@"' | sudo tee -a /usr/local/bin/trivy >/dev/null; sudo chmod +x /usr/local/bin/trivy; }
+          curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | DESIRED_VERSION=v3.22.2 bash  # pinned: the version recorded at probe and calibration
+          trivy --version  # fails the step loudly if trivy is unavailable (scanning is mandatory)
+          { trivy --version; helm version; kind version; } 2>&1 | tee outcome_study19/measure/ci_logs/${LOGP}tool_versions.txt
+      - name: Cluster and OpenTelemetry Demo (component profile recorded)
+        run: |
+          exec > >(tee outcome_study19/measure/ci_logs/${LOGP}setup.txt) 2>&1
+          cat > /tmp/kind.yaml <<'K'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          nodes:
+            - role: control-plane
+              extraPortMappings:
+                - {containerPort: 30080, hostPort: 8080}
+          K
+          kind create cluster --name aaf-s19 --config /tmp/kind.yaml --wait 120s
+          helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts && helm repo update
+          V="$CHART_VERSION_REQ"; [ -z "$V" ] && V=$(helm search repo open-telemetry/opentelemetry-demo -o json | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['version'])")
+          echo "CHART_VERSION=$V" >> "$GITHUB_ENV"; echo "chart version: $V"
+          # Component profile: the demo's own load generator is disabled (one load source); optional UI/storage
+          # components not on the storefront request path are disabled to fit the runner (listed in the result).
+          cat > outcome_study19/measure/ci_logs/${LOGP}values.yaml <<'Y'
+          components:
+            load-generator:
+              enabled: false
+          opensearch:
+            enabled: false
+          grafana:
+            enabled: false
+          jaeger:
+            enabled: false
+          prometheus:
+            enabled: false
+          Y
+          echo "DISABLED_COMPONENTS=load-generator,opensearch,grafana,jaeger,prometheus" >> "$GITHUB_ENV"
+          T0=$(date +%s)
+          helm install otel-demo open-telemetry/opentelemetry-demo --version "$V" -f outcome_study19/measure/ci_logs/${LOGP}values.yaml --timeout 20m
+          LG=$(kubectl get deployments -o name | grep -E 'load-?generator' || true); [ -n "$LG" ] && kubectl delete $LG
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+          FP=$(kubectl get svc -o name | grep -E 'frontend-proxy$' | head -1 | cut -d/ -f2); echo "frontend-proxy service: $FP"
+          kubectl expose service "$FP" --name=fp-np --type=NodePort --port=8080 --target-port=8080 --overrides='{"apiVersion":"v1","spec":{"ports":[{"port":8080,"targetPort":8080,"nodePort":30080}]}}'
+          kubectl wait --for=condition=available deployment --all --timeout=900s && echo "ALL_READY_S=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV" || echo "ALL_READY_S=99999" >> "$GITHUB_ENV"
+          kubectl -n kube-system wait --for=condition=available deployment/metrics-server --timeout=300s || true
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 3; done
+          [ -f ~/.cache/trivy/db/trivy.db ] || { echo "::error::archived trivy DB missing"; exit 1; }
+          trivy version 2>&1 | tee outcome_study19/measure/ci_logs/${LOGP}trivy_db.txt
+          helm list -o yaml > outcome_study19/measure/ci_logs/${LOGP}helm_release.yaml
+      - name: Chart version and image digests identical to calibration
+        run: |
+          grep -q "chart: opentelemetry-demo-0.43.1" outcome_study19/measure/ci_logs/${LOGP}helm_release.yaml || { echo "::error::chart is not 0.43.1"; cat outcome_study19/measure/ci_logs/${LOGP}helm_release.yaml; exit 1; }
+          kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .status.containerStatuses[*]}{.image}{"\t"}{.imageID}{"\n"}{end}{end}' > outcome_study19/measure/ci_logs/${LOGP}pod_image_ids_start.txt
+          python ops19/check_digests19.py outcome_study19/measure/ci_logs/${LOGP}pod_image_ids_start.txt
+      - name: Outcomes (graceful stop before the job cap)
+        run: |
+          LEFT=$(( JOB_START + STOP_AFTER_MIN*60 - $(date +%s) )); [ $LEFT -lt 60 ] && LEFT=60
+          echo "graceful stop in ${LEFT}s"
+          set +e
+          timeout --foreground -s INT -k 120 ${LEFT} python outcome_study/run_outcomes19.py 2>&1 | tee outcome_study19/measure/ci_logs/${LOGP}outcomes.txt
+          rc=${PIPESTATUS[0]}
+          if [ $rc -eq 124 ]; then echo "graceful stop at budget (exit 124): remaining cases to be resumed"; exit 0; fi
+          exit $rc
+      - name: Validate before saving
+        if: always()
+        run: python ops19/validate_shard19.py
+      - name: Backup artifact (every file this shard wrote)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study19-rep${{ needs.plan.outputs.rep }}-shard${{ matrix.shard }}-run${{ github.run_id }}-attempt${{ github.run_attempt }}
+          path: |
+            outcome_study19/measure/measurements
+            outcome_study19/measure/ci_logs
+          retention-days: 90
+      - name: Commit (staggered, bounded, verified)
+        if: always()
+        run: |
+          set -euo pipefail
+          kubectl get pods -o wide > outcome_study19/measure/ci_logs/${LOGP}pods_final.txt 2>&1 || true
+          kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .status.containerStatuses[*]}{.image}{"\t"}{.imageID}{"\n"}{end}{end}' > outcome_study19/measure/ci_logs/${LOGP}pod_image_ids_end.txt 2>&1 || true
+          for n in $(kind get nodes --name aaf-s19 2>/dev/null); do docker exec "$n" crictl images -o json; done > outcome_study19/measure/ci_logs/${LOGP}image_digests.json 2>&1 || true
+          { echo "runner_name=$RUNNER_NAME"; echo "image_version=$ImageVersion"; echo "run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"; echo "commit=$GITHUB_SHA"; nproc; free -m; df -h /; date -u; } > outcome_study19/measure/ci_logs/${LOGP}runner.txt 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DEADLINE=$(( JOB_START + SAVE_DEADLINE_MIN*60 )); left() { echo $(( DEADLINE - $(date +%s) )); }
+          V_FAIL=0
+          if [ -f "$RUNNER_TEMP/validate_ok" ]; then git add -f outcome_study19/measure/measurements outcome_study19/measure/ci_logs
+          else V_FAIL=1; echo "::error::shard ${PLAN_SHARD}: validation failed - measurement files NOT committed (logs only; artifact kept)"; git add -f outcome_study19/measure/ci_logs; fi
+          if [ -n "$(git diff --cached --name-only --diff-filter=DRM -- outcome_study19/measure/measurements)" ]; then
+            echo "::error::staged changes would delete, rename or modify committed measurement files - nothing saved"; exit 1; fi
+          if git diff --cached --quiet; then echo "nothing to save"; exit $V_FAIL; fi
+          git commit -q -m "Study 19 rep ${REP} shard ${PLAN_SHARD}: run ${GITHUB_RUN_ID} [skip ci]"
+          W=$(( (PLAN_SHARD % 40) * 9 )); MAXW=$(( $(left) - 300 )); [ $MAXW -lt 0 ] && MAXW=0; [ $W -gt $MAXW ] && W=$MAXW
+          sleep $W
+          try=0; pushed=0
+          while [ $(left) -gt 150 ]; do
+            try=$((try+1))
+            if timeout 45 git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && timeout 45 git push -q origin HEAD:${GITHUB_REF_NAME}; then pushed=1; break; fi
+            git rebase --abort >/dev/null 2>&1 || true
+            sleep $(( 4 + RANDOM % 9 ))
+          done
+          [ $pushed -eq 1 ] || { echo "::error::SAVE FAILED: shard ${PLAN_SHARD} after ${try} tries (artifact kept)"; exit 1; }
+          VT=$(( $(left) - 5 )); [ $VT -gt 45 ] && VT=45
+          if [ $VT -ge 5 ] && timeout $VT git fetch -q origin ${GITHUB_REF_NAME} && git merge-base --is-ancestor HEAD FETCH_HEAD; then
+            echo "shard ${PLAN_SHARD}: SAVE VERIFIED on try ${try}; $(left)s to spare"
+          else echo "::error::SAVE NOT VERIFIED: shard ${PLAN_SHARD} (artifact kept)"; exit 1; fi
+          exit $V_FAIL
