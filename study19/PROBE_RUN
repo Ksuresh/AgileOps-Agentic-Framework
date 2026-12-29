@@ -1,3 +1,4 @@
 CHART_VERSION=0.43.1
 STEADY_MIN=30
-RERUN=after run 52443330874 failed at setup (trivy install defect, fixed in 2096278)
+S19_MEMREQ_FROM_LIMIT=1
+RERUN=2nd rerun after run 52445744612 (C3 crash on rejected manifest); robustness fix db7210a; adaptation A1 approved 10:20 IST
