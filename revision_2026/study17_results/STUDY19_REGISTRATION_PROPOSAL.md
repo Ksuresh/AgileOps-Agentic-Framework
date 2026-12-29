@@ -129,6 +129,7 @@ Calibration is accepted before measurement.
 | 8 | No automatic further application after Study 19 | Author decision; avoids an open-ended chain |
 | 9 | Boundary-condition analysis registered as a replication | Author decision |
 | 10 | Execution operations: graceful-stop workflows, stopping criterion, cumulative GPT caps | Operational lessons from Study 17; experimental content unchanged |
+| 11 | **Adaptation A1** (approved 29 Dec 2026, 10:20 IST): where the application's chart sets a container memory limit but no memory request, the testbed uses the limit as the request (Kubernetes' own defaulting rule), instead of the frozen testbed's 64Mi fallback. Applied through a Study 19 wrapper; frozen `testbed.py` unchanged | Application-specific infrastructure adaptation. The OpenTelemetry Demo sets memory limits below 64Mi (e.g. 20Mi, 32Mi), so the fallback made Deployments invalid (probe run 52445744612). No change to AAF's decision logic, hypotheses, comparators, oracles or scoring |
 
 Anything else that turns out to need adapting before data exist is added as a dated amendment, with its reason, **before** calibration or measurement.
 
