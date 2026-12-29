@@ -1,0 +1,373 @@
+{
+ "run": "52451787500",
+ "mock": false,
+ "criteria": {
+  "C1_runner_capacity": {
+   "pass": true,
+   "all_pods_ready_s": 129.0,
+   "steady_state_min": 30.0,
+   "node_mem_peak_mi": 4527.0,
+   "node_alloc_mi": 15983.01171875,
+   "peak_fraction": 0.283,
+   "oom_or_evicted": [],
+   "disk_pct": 50.0
+  },
+  "C2_storefront_readiness": {
+   "pass": true,
+   "warmup_trials": [
+    {
+     "ready": true,
+     "seconds": 2.1
+    },
+    {
+     "ready": true,
+     "seconds": 2.1
+    },
+    {
+     "ready": true,
+     "seconds": 0.1
+    }
+   ],
+   "healthy_error_pct": 0.10549490872397028,
+   "healthy_p95_present": true,
+   "note": "healthy values are an instrument check only; not a study parameter"
+  },
+  "C3_new_service": {
+   "pass": false,
+   "candidates": [
+    {
+     "service": "cart",
+     "path": "/cart",
+     "deployment": "cart",
+     "stable_rollout_ok": true,
+     "stable_apply_error": null,
+     "stable_serves": true,
+     "stable_error_pct": 0.026949335249730505,
+     "diag_api_path": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+     "diag_api_stable_error_pct": 0.12656091798852515,
+     "crash_rollout_ok": false,
+     "crash_apply_error": null,
+     "crash_error_pct": 0.01305880816610804,
+     "diag_api_crash_error_pct": 100.0,
+     "qualifies": false
+    },
+    {
+     "service": "product-catalog",
+     "product_ids_seen": [
+      "0PUK6V6EV0",
+      "1YMWWN1N4O",
+      "2ZYFJ3GM2N",
+      "66VCHSJNUP",
+      "6E92ZMYYFZ",
+      "9SIQT8TOJO",
+      "HQTGWGPNH4",
+      "L9ECAV7KIM",
+      "LS4PSXUNUM",
+      "OLJCESPC7Z"
+     ],
+     "path": "/product/0PUK6V6EV0",
+     "deployment": "product-catalog",
+     "stable_rollout_ok": true,
+     "stable_apply_error": null,
+     "stable_serves": true,
+     "stable_error_pct": 0.014146272457207525,
+     "diag_api_path": "/api/products?currencyCode=USD",
+     "diag_api_stable_error_pct": 0.02209456473707468,
+     "crash_rollout_ok": false,
+     "crash_apply_error": null,
+     "crash_error_pct": 0.013559934912312421,
+     "diag_api_crash_error_pct": 100.0,
+     "qualifies": false
+    },
+    {
+     "service": "currency",
+     "path": "/",
+     "deployment": "currency",
+     "stable_rollout_ok": true,
+     "stable_apply_error": null,
+     "stable_serves": true,
+     "stable_error_pct": 0.009449116507606539,
+     "diag_api_path": "/api/currency",
+     "diag_api_stable_error_pct": 0.1976624269508422,
+     "crash_rollout_ok": false,
+     "crash_apply_error": null,
+     "crash_error_pct": 0.0315173345339937,
+     "diag_api_crash_error_pct": 100.0,
+     "qualifies": false
+    }
+   ],
+   "new_service": null,
+   "new_path": null
+  },
+  "C4_release_tags_frontend": {
+   "pass": true,
+   "working_older_tags": 12,
+   "versions_considered": [
+    "3.1.0",
+    "3.0.0",
+    "2.2.0",
+    "2.1.3",
+    "2.1.2",
+    "2.1.1",
+    "2.1.0",
+    "2.0.2",
+    "2.0.1",
+    "2.0.0",
+    "1.12.0",
+    "1.11.1"
+   ]
+  },
+  "C5_cve_variation_frontend": {
+   "pass": true,
+   "trivy_scan_ok": true,
+   "V1_candidate": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+   "N_candidate": null,
+   "fallback_needed": {
+    "vuln->secret": false,
+    "lowrisk->stable": true
+   },
+   "detail": {
+    "service": "frontend",
+    "stable_image": "ghcr.io/open-telemetry/demo:3.2.0-frontend",
+    "tags": [
+     {
+      "version": "3.1.0",
+      "critical": 4,
+      "highmed": 81,
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "3.0.0",
+      "critical": 6,
+      "highmed": 106,
+      "image": "ghcr.io/open-telemetry/demo:3.0.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.2.0",
+      "critical": 6,
+      "highmed": 136,
+      "image": "ghcr.io/open-telemetry/demo:2.2.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.3",
+      "critical": 6,
+      "highmed": 131,
+      "image": "ghcr.io/open-telemetry/demo:2.1.3-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.2",
+      "critical": 6,
+      "highmed": 131,
+      "image": "ghcr.io/open-telemetry/demo:2.1.2-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.1",
+      "critical": 6,
+      "highmed": 131,
+      "image": "ghcr.io/open-telemetry/demo:2.1.1-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.1.0",
+      "critical": 6,
+      "highmed": 131,
+      "image": "ghcr.io/open-telemetry/demo:2.1.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.2",
+      "critical": 9,
+      "highmed": 165,
+      "image": "ghcr.io/open-telemetry/demo:2.0.2-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.1",
+      "critical": 9,
+      "highmed": 165,
+      "image": "ghcr.io/open-telemetry/demo:2.0.1-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "2.0.0",
+      "critical": 9,
+      "highmed": 164,
+      "image": "ghcr.io/open-telemetry/demo:2.0.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "1.12.0",
+      "critical": 9,
+      "highmed": 163,
+      "image": "ghcr.io/open-telemetry/demo:1.12.0-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     },
+     {
+      "version": "1.11.1",
+      "critical": 9,
+      "highmed": 164,
+      "image": "ghcr.io/open-telemetry/demo:1.11.1-frontend",
+      "rollout_ok": true,
+      "apply_error": null,
+      "serves": true
+     }
+    ],
+    "stable_critical": 0,
+    "stable_highmed": 18
+   }
+  },
+  "C6_measurement_fields_frontend": {
+   "pass": true,
+   "complete": true,
+   "missing": [],
+   "p95_field_present": true,
+   "feature_marker_detected": true
+  },
+  "C7_five_actions_frontend": {
+   "pass": true,
+   "states": {
+    "snapshot": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 24.8,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "none": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 24.0,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "rollback": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 0.4,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "patch": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 23.6,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "mitigate": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 0.2,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    },
+    "scale": {
+     "rollout_ok": true,
+     "apply_error": null,
+     "warmup": {
+      "s": 22.8,
+      "ready": true
+     },
+     "complete": true,
+     "missing": [],
+     "p95_field_present": true
+    }
+   },
+   "note": "completeness only; no action outcome values recorded or compared"
+  },
+  "C8_case_time_frontend": {
+   "pass": true,
+   "minutes": 7.5,
+   "within_target_25": true
+  },
+  "C9_telemetry": {
+   "pass": null,
+   "collector_deployment": null,
+   "collector_ready": false,
+   "note": "recorded only; not a pass/fail criterion"
+  }
+ },
+ "notes": [],
+ "chart_version": "0.43.1",
+ "components_disabled": "load-generator,opensearch,grafana,jaeger,prometheus",
+ "deployments": [
+  "accounting",
+  "ad",
+  "agent",
+  "astronomy-db",
+  "cart",
+  "chatbot",
+  "checkout",
+  "currency",
+  "email",
+  "flagd",
+  "fraud-detection",
+  "frontend",
+  "frontend-proxy",
+  "image-provider",
+  "kafka",
+  "mcp",
+  "opamp-server",
+  "payment",
+  "product-catalog",
+  "quote",
+  "recommendation",
+  "shipping",
+  "telemetry-docs",
+  "valkey-cart"
+ ],
+ "label_key": "opentelemetry.io/name",
+ "anchor_deployment": "frontend",
+ "adaptations": {
+  "A1_memory_request_from_limit": true
+ },
+ "overall": "FAIL",
+ "overall_rule": "PASS = C1, C2, C3, C4, C6, C7 pass, C8 <= 100 min per case, and trivy scans succeed (C5); C5 CVE variation and C9 recorded only"
+}
