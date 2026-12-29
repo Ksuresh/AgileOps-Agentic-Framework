@@ -1,113 +1,172 @@
-# Study 19: feasibility and registration proposal (for review; NOT approved, NOT executed)
+# Study 19: registration proposal (final draft for approval; NOT approved, NOT executed)
 
-Prepared 29 Dec 2026 at the author's request (08:59 IST), after the author accepted the independent interpretation that Study 19 is required under rule 6b. **Nothing here is run until this registration is reviewed and explicitly approved.** Builds on `claude/aaf-study19-feasibility.md` (24 Dec).
+- **Revision 2:** 29 Dec 2026. Incorporates the author's decisions of 09:05 IST (items 3–12).
+- **Revision 1** (08:59 IST): the feasibility draft, superseded.
+- **Nothing is executed** until this registration is reviewed and explicitly approved. The probe also needs separate approval (`aaf-study19-probe-plan.md`).
 
-## 1. What Study 19 must be (from the protocol)
+## 1. Basis and nature
 
-Rule 6b: "a third application is run **under this same protocol** (Study 19, registered separately before it is run) before any manuscript is written."
+Rule 6b of the Study 17 protocol requires "a third application … run **under this same protocol** (Study 19, registered separately before it is run) before any manuscript is written". The author accepted the independent interpretation that it is triggered (29 Dec, 08:59 IST).
 
-So Study 19 is a **replication**, not a new design:
-- the same oracle (O1, O2, the O3 orderings);
-- the same rule sets (frozen v1.4 primary, v1.5 secondary);
-- the same decider set, prompts, models and settings;
-- the same case grid and strata;
-- the same measurement procedure, validity rules, analysis code and statistics;
-- a new application, new services and a new seed.
+Study 19 is therefore a **replication of Study 17 on a third application**. The Study 17 protocol, with Amendments 1–24, applies by reference unless this registration states otherwise. Each stated difference is listed in §9 with its reason.
 
-Amendment 3 item 2 allows a refined rule set (v1.6) to be tested on Study 19. **That is not proposed**, because no new rules are authorised. Study 19 tests v1.4 and v1.5 exactly as frozen.
+## 2. Application
 
-## 2. Third application: selection and justification
+- **Application:** the **OpenTelemetry Demo** (Astronomy Shop), from its official Helm chart. The version is pinned at the probe and recorded.
+- **Fallback, predefined:** **TrainTicket**, with a pre-specified warm-up cap of 300 s. This is an application-specific adaptation, needed because of its slow-starting JVM services. It is fixed now, not after any result.
+- **Selection basis:** the five criteria the author set on 24 Dec (four domains, five actions, release history with CVE variation, reproducible faults and telemetry, fit on our runners). No comparative action outcome or decider result has influenced the selection, and none will.
+- **Disclosure, for the paper:** the OpenTelemetry Demo was originally derived from Google's Online Boutique, the Study 17a application. Study 19 therefore tests a third deployment with **partly shared heritage**, not a fully independent ecosystem. Generalisation claims are limited accordingly.
 
-Criteria (set by the author on 24 Dec):
-1. All four domains.
-2. The five actions.
-3. Release versions with a CVE spread.
-4. Reproducible faults and telemetry.
-5. Fits our GitHub-runner setup.
+## 3. Services (frozen procedure; final freeze before calibration)
 
-| Candidate | Fit | Main risk |
+- **ANCHOR = the storefront `frontend`**, path `/`, reached through the demo's `frontend-proxy` (Envoy). This is a documented application-specific adaptation. Unlike Study 17, the ANCHOR service has not been used before, because no service of this application has.
+- **NEW = the first eligible backend in this frozen order:**
+  1. `cart` (path `/cart`);
+  2. `product-catalog` (path `/product/{first catalogue id}`);
+  3. `currency` (path `/`).
+- **Eligibility, Study 17's written rule unchanged:**
+  - the stable release rolls out;
+  - the path serves HTTP 200 with < 1% errors;
+  - with the crash modifier, the path's error rate is > 1% (the service is on the path).
+- If no candidate qualifies, the fallback application is used. No service outside the list is ever substituted.
+- The exact procedure is committed and archived before calibration. Its result comes from calibration, as in Study 17.
+
+## 4. Methodology (identical to Study 17 unless listed in §9)
+
+**Cases.**
+- The same 432-composition grid and stratum rules.
+- Per application, the same design counts as Study 17 after Amendments 5 and 7: first draw 6 S1 / 6 S2 / 6 S4-fault / 2 S4-no-fault; enlargement 6 / 6 / 6; S1P 4. That is 42 designs and 84 executions.
+- **New seeds: 20261229 (first draw), 20261230 (enlargement), 20261231 (S1P).** Recorded in the registration before drawing.
+
+**Calibration.** Study 17's written rules:
+- threshold = 2 × the median of three healthy p95 measurements;
+- V1 and N tags with the registered fallbacks;
+- perf = the largest violating CPU limit of 50m, 30m, 20m, 10m, 5m;
+- crash = a non-existent entrypoint.
+
+Calibration is accepted before measurement.
+
+**Measurement.**
+- Two replicates.
+- 45 s measurements at 20 clients (normal load) or 4 (low load).
+- Warm-up until 5 consecutive HTTP 200, with the 120 s cap; 300 s only if the TrainTicket fallback applies.
+- Storefront restart after backend changes.
+- All Study 17 logging: image digests, pod state, runner metadata.
+
+**Deciders.** Every Study 17 decider, frozen and unchanged:
+- deterministic arms: B1/B2 with rule sets 14 and 15, PL-B, PL, the four experts, Dominant, AlwaysRollback, AlwaysNone, BlockAnyCVE, Canary, SecGate, Pipeline, the ablations, LODO, WSM and WSM-bonus;
+- **Qwen3-8B** (three runs, Ollama 0.40.9): AAF-14, AAF-15, B5-AD, B5-ADR, B6-AD, B6-14E-AD;
+- **GPT-5.6 Luna** (one run): B5-AD-GPT, B6-AD-GPT, B6-14E-AD-GPT, B5-ADR-GPT. Approved in principle; budget approved separately at the checkpoint.
+
+**Primary decider:** **AAF-14 (v1.4) stays primary; AAF-15 (v1.5) stays secondary.** No v1.6 and no rule changes. The Amendment 3 item 2 option is not used.
+
+**Analysis.**
+- The frozen `analyze17.py` on the Study 19 folder alone: the primary Study 19 analysis, with the same families, design-level sign tests, Holm corrections, bootstraps, sensitivity analyses, grid weighting and O3 orderings.
+- Pooled with 17a and 17b as a registered secondary analysis.
+- An independent scorer before results are reported.
+
+**Implementation checks.** The injection challenge and the explanation check on Study 19's full-evidence variants. Approved in principle; budgets approved separately at their checkpoints.
+
+**Execution operations.**
+- The graceful-stop workflows and validators used for Study 17.
+- Pre-run gates.
+- The trigger guard.
+- The Study 17 stopping criterion for repeatedly failing decisions: at most two retry rounds, failures preserved, the failures-as-escalation sensitivity.
+- Explicit GPT caps enforced cumulatively across resumes.
+
+## 5. Validity criteria (fixed now)
+
+- **Rule 6a thresholds, unchanged:** ≥ 80% of cases with identical O1 sets in both replicates; ≤ 10% of cases with infrastructure failures.
+- **Infrastructure-failure definition:**
+  - **Operative:** the **Amendment 20 fault-attribution definition** (criteria a–d, applied per state, with the d1/d2 control level reported).
+  - **Also reported, in full:** the original Amendment 2 item 4 definition.
+- **If Study 19 fails 6a under the operative definition,** it is reported as **inconclusive**. No manuscript claim rests on it, and the requirement of rule 6b is reported as unmet. It is not waived, and no further application is triggered (§7).
+- **Application-specific operational adaptations are listed in §9.** Each one is documented, so none is introduced after data exist.
+
+## 6. Direction and cross-application consistency (fixed now)
+
+- **Direction metric (the registered one):** for each comparison in each application, the sign of (designs where AAF is better − designs where the comparator is better), from the design-level sign test.
+- **Zero vs non-zero counts as differing directions.**
+- **Directional consistency:** a comparison may be described as **directionally consistent** only when this metric has the same sign in **all three** applications (Online Boutique, Sock Shop, Study 19). A comparator that was not run in an application cannot be called consistent.
+- **Mixed findings are reported as mixed,** with each application's direction, effect size and interval. They are never suppressed or averaged away. Pooled results never replace per-application directions.
+- **Applies to:** every registered primary comparison (H17.1–H17.3, H17.6, H17.7) and, as supporting results, every other registered family.
+
+## 7. What follows from Study 19
+
+- **No further application study is triggered automatically.** In the Study 17 protocol, rule 6b would otherwise trigger another application if directions disagreed. For Study 19 this is replaced by the reporting rule in §6.
+- **Reported transparently whatever happens:** disagreement between applications, infeasibility (both candidates fail the probe) and unmet validity.
+- **Kill switch 6c and reporting rule 6d,** as in Study 17.
+
+## 8. Pre-specified replication of the boundary-condition analysis
+
+- The Study 17 boundary-condition analysis was **exploratory and post-unblinding** (`revision_2026/study17_results/exploratory/`; definitions SHA256 7c1f7222…).
+- For Study 19 it is **registered in advance** with **exactly the same definitions and code**: the frozen `DEFINITIONS.md` and `boundary17.py`, pointed at the Study 19 folder.
+- **Registered replication outcomes (descriptive; no p-values):**
+  - group sizes;
+  - O1 by group (SEC-involved, NON-SEC, CONFLICT, RB-SEC-CONFLICT);
+  - worst-group accuracy;
+  - unresolved violations by domain;
+  - feature preservation;
+  - mix-sensitivity crossovers;
+  - per-application tables, with the Study 17 values alongside.
+- **Labelling in the paper:**
+  - Study 17 boundary findings: "exploratory (post-unblinding)";
+  - Study 19 boundary results: "registered replication of an exploratory analysis".
+
+  Agreement in Study 19 does not turn the Study 17 findings into confirmatory ones, and disagreement is reported as such.
+
+## 9. Differences from the Study 17 protocol (complete list)
+
+| # | Difference | Reason |
 |---|---|---|
-| **OpenTelemetry Demo (Astronomy Shop)** | **Best.** Polyglot microservices on Kubernetes (Helm); feature flags give a natural "feature delivered" dimension; full metrics and traces; versioned image tags | Memory footprint on a standard runner (about 6 GB quoted for the app plus telemetry); CVE spread across older tags unverified |
-| TrainTicket | Strong external validity | Many slow-starting JVM services, the same failure that disqualified Sock Shop carts; heavy RAM |
-| DeathStarBench | Widely used in AIOps | Weak security and release history |
-| AIOpsLab | Not an application (an evaluation framework) | Related work only |
+| 1 | Application = the OpenTelemetry Demo (fallback TrainTicket) | Rule 6b requires a third application |
+| 2 | ANCHOR has not been used before; it is reached through `frontend-proxy` | No earlier service of this application exists; Envoy fronts the storefront |
+| 3 | The demo's built-in load generator is disabled; optional components may be disabled (listed at the probe; never on the measured path) | One load source; runner capacity |
+| 4 | Warm-up cap 300 s, **only** if the TrainTicket fallback applies | Slow-starting JVM services (the carts precedent) |
+| 5 | New seeds 20261229 / 20261230 / 20261231 | New sample |
+| 6 | Amendment 20 definition operative for 6a; original reported | Fixed in advance (Study 17 lesson) |
+| 7 | Zero vs non-zero counts as differing; directional consistency only if all three applications agree | Fixed in advance (Study 17 lesson) |
+| 8 | No automatic further application after Study 19 | Author decision; avoids an open-ended chain |
+| 9 | Boundary-condition analysis registered as a replication | Author decision |
+| 10 | Execution operations: graceful-stop workflows, stopping criterion, cumulative GPT caps | Operational lessons from Study 17; experimental content unchanged |
 
-**Proposed: the OpenTelemetry Demo.** It is a different code base, language mix and team from Online Boutique and Sock Shop. It does share Online Boutique's lineage (the demo was originally derived from Online Boutique), and the paper must say so: Study 19 tests a third deployment with partly shared heritage, not a fully independent ecosystem.
+Anything else that turns out to need adapting before data exist is added as a dated amendment, with its reason, **before** calibration or measurement.
 
-**Fallback, specified now (not after results):** if the OpenTelemetry Demo fails the deployment probe (§4), TrainTicket with a pre-specified longer warm-up cap (300 s). If both fail, Study 19 is reported as infeasible on this infrastructure, and that is stated in the paper. Rule 6b's requirement is then unmet and is reported as unmet. It is not waived.
+## 10. Computational requirements, cost and schedule
 
-## 3. Methodology (unchanged from Study 17 unless stated)
-
-| Element | Study 19 |
+| Stage | Estimate |
 |---|---|
-| Cases | The same 432-composition grid and stratum rules (S1, S2, S4; S1P supplementary). The same per-application design counts as Study 17 after Amendments 5 and 7: first draw 6 S1 / 6 S2 / 6 S4-fault / 2 S4-no-fault, enlargement 6 / 6 / 6, S1P 4, so 42 designs and 84 executions. **New seeds** (proposed 20261229 and 20261230), recorded before drawing |
-| Services | **Needs an adaptation decision.** Study 17 instantiates each design for a NEW and an ANCHOR service, where ANCHOR is a service used in earlier studies. A third application has no earlier service. Proposal: ANCHOR = the storefront entry service (`frontend`, path `/`), as in both Study 17 applications; NEW = the first backend candidate, in a listed order, that meets Study 17's written rule (rolls out, serves its path with HTTP 200 and < 1% errors, fails visibly on the path when it cannot start). Proposed order: `cart`, then `product-catalog`, then `currency`. This must be registered before calibration |
-| Calibration | Study 17 rules, unchanged: threshold = 2 × the median of three healthy p95 measurements; V1 = the first older tag with ≥ 1 critical CVE above stable; N = a low-risk tag, with the registered fallbacks; perf = the largest CPU limit that violates; crash = a non-existent entrypoint |
-| Measurement | Two replicates; 45 s measurements; warm-up until 5 consecutive HTTP 200 (cap 120 s); storefront restart after backend changes; every Study 17 logging requirement |
-| Deciders | Every Study 17 decider: deterministic (B1/B2 for 14 and 15, PL-B, PL, experts, fixed policies, industry defaults, ablations, LODO, WSM, WSM-bonus); Qwen3-8B AAF-14, AAF-15, B5-AD, B5-ADR, B6-AD, B6-14E-AD (3 runs); GPT-5.6 Luna B5-AD-GPT, B6-AD-GPT, B6-14E-AD-GPT, B5-ADR-GPT (1 run) |
-| Analysis | Frozen `analyze17.py` run on the Study 19 folder alone, and pooled with 17a and 17b as a secondary, registered analysis. The same families, design-level sign tests, Holm corrections, bootstraps, sensitivity analyses, O3 orderings and Safeguard-B-type subsets |
-| Implementation checks | Injection and explanation checks on Study 19's full-evidence variants, as for Study 17, subject to GPT approval |
+| Probe | 1–2 h, 1 job (fallback probe 2–3 h) |
+| Calibration | about 2 h |
+| Measurement (2 replicates × 28 shards) | about 20–24 h wall-clock |
+| Deterministic deciders | minutes |
+| Qwen deciders (2,952 decisions) | about 2–3 days |
+| GPT deciders | ≈ 4.3M tokens, ≈ $1.7 expected (cap set at the checkpoint) |
+| GPT checks | ≈ $1–2 expected (caps set at the checkpoint) |
+| Analysis and independent check | about 1 h |
 
-## 4. Steps and approvals
+- **Money:** about $3–4 of GPT in total. Runner minutes are free for a public repository.
+- **Concurrency:** Study 19 measurement is started after Study 18's Qwen run, so the two don't compete for the 40-job limit.
+- **Earliest completion,** with approval on 30 Dec and no problems: about 8 Jan 2027. **Realistic: 10–15 Jan 2027.** If both candidates fail, infeasibility is known by about 2 Jan.
 
-1. **Deployment-only probe** (separate approval; no outcome measured). One GitHub runner with a kind cluster, the OpenTelemetry Demo via Helm. It records:
-   - fit and memory;
-   - warm-up times;
-   - per-service rollout;
-   - the critical-CVE spread across release tags;
-   - whether all five actions apply.
+**DBA defence (9 Jan 2027).**
+- The schedule is preserved.
+- Study 19 is described at the defence only as **registered and in progress**, or as whatever its actual state is on that day. It is never described as completed before it finishes.
+- Rule 6b governs the manuscript, not the defence.
 
-   Pass/fail criteria are fixed in the probe plan before it runs.
-2. **Registration:** Study 19 protocol = Study 17 protocol plus Amendments 1–24 by reference, with the Study 19 specifics (§3 and §5), a new seed and the case file. Frozen, committed and archived on Zenodo before calibration.
-3. **Calibration** by the written rules; accepted before measurement.
-4. **Measurement:** replicate 1, then replicate 2.
-5. **Deciders:** deterministic, then Qwen (graceful-stop workflow), then GPT (explicit caps, gated).
-6. **Blind completeness report, then the author's unblinding authorisation, then the frozen analysis and an independent scorer.**
+## 11. Order of work after approval
 
-## 5. Validity and decision criteria (to be fixed at registration, before any data)
+1. Probe criteria approved; probe script and workflow written, reviewed and run (gated).
+2. Probe result reviewed; NEW service and component profile recorded.
+3. Registration frozen and committed, case file drawn with the new seeds, everything archived on Zenodo **before calibration**.
+4. Calibration accepted.
+5. Measurement replicates 1 and 2.
+6. Deterministic deciders, then Qwen, then GPT (after budget approval).
+7. Blind completeness report.
+8. The author's unblinding authorisation, then the frozen analysis, the independent scorer, the boundary replication and the cross-application consistency report.
 
-These close the ambiguities found in Study 17:
-- **Rule 6a (validity):** unchanged: ≥ 80% replicate O1 agreement and ≤ 10% infrastructure failures.
-  - Both infrastructure definitions are pre-specified: the original (Amendment 2 item 4) and the fault-attributed one (Amendment 20 criteria a–d).
-  - **To decide at registration:** which definition is operative for 6a, and for any cross-application rule. Recommendation: name one definition as operative, and still report both.
-- **Direction rule:** the direction of a comparison in an application is the sign of (designs where AAF is better − designs where the comparator is better). **To decide at registration:** whether zero counts as differing from non-zero. Study 17's ambiguity must not recur.
-- **What Study 19's result means for the manuscript:** to be fixed before data. Options for the author:
-  - (A) Study 19 is reported alongside 17a/17b, whatever it shows, with every claim limited to what holds in all applications.
-  - (B) Pre-specified generalisation statements for each outcome pattern: for example, a comparison is called "consistent" only if its sign is the same in all three applications.
+## 12. Decisions requested
 
-  No further application is triggered automatically, to avoid an open-ended chain. Any disagreement is reported as a limitation.
-- **Kill switch 6c and reporting rule 6d:** as in Study 17.
-
-## 6. Computational requirements, cost and time
-
-Basis: actual Study 17 run times on the same GitHub Pro setup (40 concurrent jobs). Estimates.
-
-| Stage | Study 17 reference (per application) | Study 19 estimate |
-|---|---|---|
-| Probe | — | about 1–2 h runner time, 1 job |
-| Calibration | about 1–2 h | about 2 h |
-| Measurement, 2 replicates (28 shards each) | about 10 h per replicate | about 20–24 h wall-clock |
-| Deterministic deciders | minutes | minutes |
-| Qwen deciders (2,952 decisions) | about 3.5 days for two applications in parallel, including failed-call retries | about 2–3 days |
-| GPT deciders (4 arms × 164 variants) | expected ≈ 4.3M tokens | ≈ $1.7 expected |
-| GPT checks (injection, explanations) | — | ≈ $1–2 expected |
-| Analysis and independent check | about 1 h | about 1 h |
-
-- **Money:** GPT about $3–4 expected for Study 19 in total. Runner minutes are free for a public repository; the existing GitHub Pro plan supplies the concurrency.
-- **Earliest completion,** assuming approval on 30 Dec, a passing probe and no infrastructure problems:
-  - probe and registration by 1 Jan 2027;
-  - calibration and measurement by 3 Jan;
-  - Qwen deciders by 6–7 Jan;
-  - GPT and analysis by 8 Jan.
-
-  **Realistic estimate: 10–15 Jan 2027**, allowing for runner queueing, retries and a possible fallback to TrainTicket. If both candidates fail, it will be known by about 2 Jan.
-- **Overlap with Study 18:** Study 18's Qwen run uses up to 20 of the 40 concurrent jobs, and Study 19's measurement uses 20. Running them together slows both, so Study 19 measurement is best started after Study 18 Qwen finishes.
-- **The DBA defence (9 Jan)** comes before Study 19's realistic completion. Rule 6b governs the manuscript, not the defence.
-
-## 7. Decisions needed before anything runs
-
-1. Approve the candidate (OpenTelemetry Demo) and the pre-specified fallback (TrainTicket, 300 s warm-up), or choose otherwise.
-2. Approve the deployment-only probe and its pass/fail criteria (to be drafted next).
-3. Decide the service adaptation: ANCHOR = storefront `frontend`; NEW by the written rule and listed order.
-4. Decide the three registration choices in §5: the operative infrastructure definition, zero-direction handling, and how Study 19 results bear on the manuscript.
-5. Confirm the GPT arms and checks for Study 19 in principle (caps set at their checkpoint).
+1. Approve this registration proposal (revision 2).
+2. Approve the probe criteria and authorise writing and running the probe (`aaf-study19-probe-plan.md`).
+3. Confirm the new seeds and the NEW-service order and paths.
