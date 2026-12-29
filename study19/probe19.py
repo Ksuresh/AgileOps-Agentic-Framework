@@ -35,6 +35,11 @@ REG = "ghcr.io/open-telemetry/demo"
 CANDIDATES = [("cart", "/cart"), ("product-catalog", None), ("currency", "/")]
 ANCHOR = ("frontend", "/")
 STEADY_MIN = float(os.environ.get("STEADY_MIN") or "30")
+# Diagnostic only (recorded next to the approved page paths, never used for qualification): the storefront API routes the
+# browser calls for the same data. The OpenTelemetry storefront is a Next.js app whose page HTML may not depend on these
+# backends, so the approved page paths might not exercise them; this records whether that is the case.
+API_PATHS = {"cart": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
+             "product-catalog": "/api/products?currencyCode=USD", "currency": "/api/currency"}
 MAX_TAGS = 12
 R: dict = {"run": RUN, "mock": MOCK, "criteria": {}, "notes": []}
 
@@ -90,7 +95,26 @@ def testbed(dep_name: str, url_path: str, front: str, lkey: str):
         return _MockTB(dep_name, url_path)
     from outcome_study import testbed as T
     importlib.reload(T)
+    if os.environ.get("S19_MEMREQ_FROM_LIMIT"):
+        # Proposed Study 19 adaptation A1 (pending author approval; frozen testbed.py unchanged): where the chart sets a
+        # memory limit but no memory request, use the limit as the request - Kubernetes' own defaulting rule - instead of
+        # the testbed's 64Mi fallback, which exceeds the OpenTelemetry Demo's small limits (e.g. 20Mi, 32Mi) and makes the
+        # Deployment invalid.
+        T._mem = lambda res: ((res.get("requests") or {}).get("memory") or (res.get("limits") or {}).get("memory", "64Mi"),
+                              (res.get("limits") or {}).get("memory", "128Mi"))
     return T
+
+
+def safe_apply(T, dep, reps) -> tuple[bool, str | None]:
+    """T.apply, but a rejected manifest is recorded (with the API server's reason) instead of crashing the probe."""
+    try:
+        return T.apply(dep, reps), None
+    except subprocess.CalledProcessError:
+        if MOCK:
+            return False, "mock rejection"
+        d = dict(dep); d = json.loads(json.dumps(d)); d["spec"]["replicas"] = int(reps)
+        cp = subprocess.run(["kubectl", "replace", "--dry-run=server", "-f", "-"], input=json.dumps(d), text=True, capture_output=True)
+        return False, (cp.stderr or cp.stdout or "rejected")[:400]
 
 
 def serves(url: str) -> bool:
@@ -217,14 +241,26 @@ def c3(deps: dict, front: str, lkey: str) -> tuple[str | None, str | None, str |
             checks.append(rec)
             continue
         T = testbed(name, path, front, lkey)
-        T.save_base()
-        rec["stable_rollout_ok"] = T.apply(T.template([], {}, {}), 1)
-        rec["stable_serves"] = serves(BASE + path)
-        rec["stable_error_pct"] = T.measure(LOAD)["http"]["error_rate_pct"]
-        rec["crash_rollout_ok"] = T.apply(T.template(["crash"], {}, {}), 1)
-        rec["crash_error_pct"] = T.measure(LOAD)["http"]["error_rate_pct"]
-        T.apply(T.template([], {}, {}), 1)
-        rec["qualifies"] = bool(rec["stable_rollout_ok"] and rec["stable_serves"] and rec["stable_error_pct"] <= 1.0 and rec["crash_error_pct"] > 1.0)
+        try:
+            T.save_base()
+            ok, err = safe_apply(T, T.template([], {}, {}), 1)
+            rec["stable_rollout_ok"], rec["stable_apply_error"] = ok, err
+            rec["stable_serves"] = serves(BASE + path) if ok else False
+            rec["stable_error_pct"] = T.measure(LOAD)["http"]["error_rate_pct"] if ok else None
+            if ok and API_PATHS.get(svc):  # diagnostic only, never used for qualification
+                rec["diag_api_path"] = API_PATHS[svc]
+                rec["diag_api_stable_error_pct"] = _measure_http_only(API_PATHS[svc])["error_rate_pct"] if not MOCK else 0.0
+            ok2, err2 = safe_apply(T, T.template(["crash"], {}, {}), 1) if ok else (False, "not attempted")
+            rec["crash_rollout_ok"], rec["crash_apply_error"] = ok2, err2
+            rec["crash_error_pct"] = T.measure(LOAD)["http"]["error_rate_pct"] if ok else None
+            if ok and API_PATHS.get(svc):
+                rec["diag_api_crash_error_pct"] = _measure_http_only(API_PATHS[svc])["error_rate_pct"] if not MOCK else 100.0
+            safe_apply(T, T.template([], {}, {}), 1)
+            rec["qualifies"] = bool(ok and rec["stable_serves"] and rec["stable_error_pct"] is not None and rec["stable_error_pct"] <= 1.0
+                                    and rec["crash_error_pct"] is not None and rec["crash_error_pct"] > 1.0)
+        except Exception as exc:
+            rec["qualifies"], rec["exception"] = False, f"{type(exc).__name__}: {str(exc)[:300]}"
+        print("candidate", json.dumps(rec, default=str)[:1500], flush=True)
         checks.append(rec)
         if rec["qualifies"]:
             chosen = (svc, name, path)
@@ -271,9 +307,9 @@ def c4_c5(svc: str, dep_name: str, path: str, front: str, lkey: str):
             except Exception as exc:
                 t.setdefault("scan_errors", []).append(f"{img}: {str(exc)[:80]}")
         if "image" in t:
-            t["rollout_ok"] = T.apply(T.template(["vuln"], {"vuln": "X"}, {"X": t["image"]}), 1)
+            t["rollout_ok"], t["apply_error"] = safe_apply(T, T.template(["vuln"], {"vuln": "X"}, {"X": t["image"]}), 1)
             t["serves"] = serves(BASE + path)
-            T.apply(T.template([], {}, {}), 1)
+            safe_apply(T, T.template([], {}, {}), 1)
             working += bool(t["rollout_ok"] and t["serves"])
         rec["tags"].append(t)
         save()
@@ -299,7 +335,7 @@ def complete(m: dict) -> dict:
 def c6_c7(svc: str, dep_name: str, path: str, front: str, lkey: str):
     T = testbed(dep_name, path, front, lkey)
     T.save_base()
-    T.apply(T.template(["feature"], {}, {}), 1)
+    safe_apply(T, T.template(["feature"], {}, {}), 1)
     m = T.measure(LOAD)
     c = complete(m)
     crit(f"C6_measurement_fields_{svc}", c["complete"] and m.get("feature_delivered") is True, **c,
@@ -307,15 +343,15 @@ def c6_c7(svc: str, dep_name: str, path: str, front: str, lkey: str):
     case = {"current": ["feature", "perf"], "previous": ["feature"], "replicas": 1, "perf_cpu": "50m"}  # probe-only state
     t0 = time.time()
     states = {}
-    ok_snap = T.apply(T.template(case["current"], case, {}), case["replicas"])
+    ok_snap, err_snap = safe_apply(T, T.template(case["current"], case, {}), case["replicas"])
     snap = T.measure(LOAD)
-    states["snapshot"] = {"rollout_ok": ok_snap, "warmup": dict(getattr(T, "LAST_WARMUP", {})), **complete(snap)}
+    states["snapshot"] = {"rollout_ok": ok_snap, "apply_error": err_snap, "warmup": dict(getattr(T, "LAST_WARMUP", {})), **complete(snap)}
     for action in T.ACTION_STATES:
         mods, reps = T.action_release(action, case, snap)
-        ok = T.apply(T.template(mods, case, {}), reps)
+        ok, err = safe_apply(T, T.template(mods, case, {}), reps)
         mm = T.measure(LOAD)
-        states[action] = {"rollout_ok": ok, "warmup": dict(getattr(T, "LAST_WARMUP", {})), **complete(mm)}
-    T.apply(T.template([], {}, {}), 1)
+        states[action] = {"rollout_ok": ok, "apply_error": err, "warmup": dict(getattr(T, "LAST_WARMUP", {})), **complete(mm)}
+    safe_apply(T, T.template([], {}, {}), 1)
     wall = round((time.time() - t0) / 60, 1)
     crit(f"C7_five_actions_{svc}", all(s["rollout_ok"] and s["complete"] for s in states.values()), states=states,
          note="completeness only; no action outcome values recorded or compared")
@@ -340,13 +376,17 @@ def main():
         return finish()
     lkey, _ = label_key(deps[front])
     R["label_key"], R["anchor_deployment"] = lkey, front
+    R["adaptations"] = {"A1_memory_request_from_limit": bool(os.environ.get("S19_MEMREQ_FROM_LIMIT"))}
     c1()
     c2(front, lkey)
     new, new_dep, new_path = c3(deps, front, lkey)
     services = [("frontend", front, "/")] + ([(new, new_dep, new_path)] if new else [])
     for svc, dn, p in services:
-        c4_c5(svc, dn, p, front, lkey)
-        c6_c7(svc, dn, p, front, lkey)
+        for fn, tag in ((c4_c5, "C4_C5"), (c6_c7, "C6_C7")):
+            try:
+                fn(svc, dn, p, front, lkey)
+            except Exception as exc:
+                crit(f"{tag}_{svc}_exception", False, exception=f"{type(exc).__name__}: {str(exc)[:300]}")
     c9()
     finish()
 

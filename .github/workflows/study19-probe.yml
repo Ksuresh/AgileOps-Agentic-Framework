@@ -37,6 +37,7 @@ jobs:
           get() { grep -E "^$1=" study19/PROBE_RUN | cut -d= -f2- || true; }
           echo "CHART_VERSION_REQ=$(get CHART_VERSION)" >> "$GITHUB_ENV"
           echo "STEADY_MIN=$(get STEADY_MIN)" >> "$GITHUB_ENV"
+          echo "S19_MEMREQ_FROM_LIMIT=$(get S19_MEMREQ_FROM_LIMIT)" >> "$GITHUB_ENV"  # adaptation A1, only if approved
           mkdir -p study19/probe
       - name: Cached trivy vulnerability DB (the Study 17 DB cache)
         uses: actions/cache@v4
