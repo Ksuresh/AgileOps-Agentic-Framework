@@ -22,6 +22,8 @@ jobs:
       cap: ${{ steps.cfg.outputs.cap }}
       mcap: ${{ steps.cfg.outputs.mcap }}
       workers: ${{ steps.cfg.outputs.workers }}
+      limit: ${{ steps.cfg.outputs.limit }}
+      only: ${{ steps.cfg.outputs.only }}
     steps:
       - uses: actions/checkout@v4
       - id: cfg
@@ -30,7 +32,9 @@ jobs:
           [ "$(get KIND)" = "explain_sharded" ] || { echo "::error::KIND must be explain_sharded"; exit 1; }
           N=$(get NSHARDS); C=$(get SHARD_MAX_TOKENS); M=$(get MERGE_MAX_TOKENS); W=$(get WORKERS)
           for v in "$N" "$C" "$M" "$W"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error::NSHARDS, SHARD_MAX_TOKENS, MERGE_MAX_TOKENS and WORKERS must be explicit numbers"; exit 1; }; done
-          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> $GITHUB_OUTPUT
+          L=$(get LIMIT_RECORDS); L=${L:-0}; O=$(get ONLY_SHARD)
+          if [ -n "$O" ]; then S="[$O]"; else S=$(python3 -c "import json;print(json.dumps(list(range($N))))"); fi
+          echo "shards=$S" >> $GITHUB_OUTPUT; echo "limit=$L" >> $GITHUB_OUTPUT; echo "only=$O" >> $GITHUB_OUTPUT
           echo "n=$N" >> $GITHUB_OUTPUT; echo "cap=$C" >> $GITHUB_OUTPUT; echo "mcap=$M" >> $GITHUB_OUTPUT; echo "workers=$W" >> $GITHUB_OUTPUT
           echo "aggregate cap = $N x $C + $M = $(( N*C + M )) tokens"
 
@@ -50,6 +54,7 @@ jobs:
       NSHARDS: ${{ needs.plan.outputs.n }}
       EXPL_MAX_TOKENS: ${{ needs.plan.outputs.cap }}
       EXPL_WORKERS: ${{ needs.plan.outputs.workers }}
+      EXPL_LIMIT_RECORDS: ${{ needs.plan.outputs.limit }}
       EXPL_SHARD_DIR: external_validation/explanations/results/study17_sharded
       STOP_AFTER_MIN: "330"
       SAVE_DEADLINE_MIN: "350"
@@ -112,6 +117,7 @@ jobs:
 
   merge:
     needs: [plan, phase1]
+    if: needs.plan.outputs.limit == '0' && needs.plan.outputs.only == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

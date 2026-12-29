@@ -19,7 +19,8 @@ function and the cross-record tail are copied verbatim from run_explanations_v2.
 that the sharded pipeline reproduces the frozen main() exactly (deterministic stub LLM).
 
 Env: EXPL_PHASE=phase1|merge, SHARD, NSHARDS, EXPL_MAX_TOKENS (per process cap), EXPL_SHARD_DIR (checkpoint/output dir),
-EXPL_WORKERS (default 8, as frozen).
+EXPL_WORKERS (default 8, as frozen), EXPL_LIMIT_RECORDS (pilot only: the first L records of the shard; its
+checkpoints are kept and the full run resumes from them).
 """
 from __future__ import annotations
 
@@ -127,6 +128,9 @@ def phase1() -> None:
     d = shard_dir()
     (d / "partition.json").write_text(json.dumps({r["record_id"]: i % n for i, r in enumerate(recs)}, indent=0)) if k == 0 else None
     mine = {i for i in range(len(recs)) if i % n == k}
+    lim = int(os.environ.get("EXPL_LIMIT_RECORDS") or "0")  # pilot: only the first L records of this shard (kept; resumed later)
+    if lim:
+        mine = set(sorted(mine)[:lim])
     qs = jobs_for(recs)
     jp, tp = d / f"phase1_jobs_shard{k:02d}.jsonl", d / f"phase1_template_shard{k:02d}.jsonl"
     done_j = {json.loads(l)["job_index"] for l in jp.read_text().splitlines() if l.strip()} if jp.exists() else set()

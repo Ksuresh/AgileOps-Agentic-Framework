@@ -66,6 +66,8 @@ def main() -> None:
     sd = tmp / "shards"
     for k in range(n):
         env = dict(base, EXPL_PHASE="phase1", SHARD=str(k), NSHARDS=str(n), EXPL_SHARD_DIR=str(sd))
+        if k == 0:  # pilot: first 2 records of shard 0, then the full shard resumes from its checkpoints
+            run("\nimport ops17.expl17_sharded as S\nS.phase1()\n", dict(env, EXPL_LIMIT_RECORDS="2"))
         if k == 1:  # interruption: a tiny per-process cap stops shard 1 early; the resume completes it
             run("\nimport ops17.expl17_sharded as S\nS.phase1()\n", dict(env, EXPL_MAX_TOKENS="3000"))
         run("\nimport ops17.expl17_sharded as S\nS.phase1()\n", env)
