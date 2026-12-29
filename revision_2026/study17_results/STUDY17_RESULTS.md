@@ -7,6 +7,8 @@ Revision 2 (29 Dec, after author review at 07:38 IST), with no change to any num
 - Study 17 GPT record and the three vs four GPT arms (§1);
 - failures-as-escalation implementation described (§5);
 - author decisions recorded (§10).
+
+Revision 3 (29 Dec, 09:15 IST): §5 explains how the 107 failed attempts relate to the completeness report's 310. No number changed. The Study 19 determination is in `aaf-study19-determination-note.md`, §6.
 Data: repo head 5687b44 (text-evidence-pilot); 17a 2,951/2,952 and 17b 2,952/2,952 LLM decisions; all deterministic decisions.
 Code:
 - frozen `outcome_study/analyze17.py` (last changed at 2659ddd, Amendment 16, before any decision existed; unchanged);
@@ -326,7 +328,17 @@ All rows are pooled O1 out of 146.
 - **Coverage difference:** one 17a B6-AD run, as stated in the completeness report.
 - **What the frozen failures-as-escalation sensitivity actually does:**
   - It does **not** score only the one unresolved run (17a, B6-AD, replicate run 1).
-  - It counts **every failed attempt** in the decision files as an extra "Escalate" vote, including the many attempts whose decision was later recovered on retry. On the full-evidence variants of the primary set that is 107 failed rows: B6-AD 53, B6-14E-AD 36, B5-ADR 18. They are added alongside each key's completed runs before the majority vote.
+  - It counts **every failed attempt** in the decision files as an extra "Escalate" vote, including the many attempts whose decision was later recovered on retry. These votes are added alongside each key's completed runs before the majority vote.
+  - **How 107 relates to the completeness report's 310.** The completeness report counts all 310 failed attempts (17a 170 + 17b 140) across every LLM variant. The sensitivity analysis is scored on a smaller population, so only some of those attempts can affect it:
+
+    | Subset of the 310 failed attempts | Count |
+    |---|---|
+    | Withheld-evidence variants (scored only in the secondary withheld analysis) | 188 (17a 96, 17b 92) |
+    | Full-evidence variants | 122 (17a 74, 17b 48) |
+    | – of which in the primary fault set (146 executions; excludes S1P and healthy cases) | **107** (B6-AD 53, B6-14E-AD 36, B5-ADR 18) |
+    | – of which in S1P and healthy cases (outside the primary set) | 15 |
+
+    So 107 is the number of failed attempts **inside the population the primary and sensitivity analyses are scored on**. The other 203 are kept and reported, but cannot affect those analyses.
   - As a result it changes more keys than the single persistent failure. Fault-case escalations rise from 11 / 1 / 0 to 20 / 9 / 5 (B5-ADR / B6-AD / B6-14E-AD), and B6-14E-AD falls from 90 to 88.
   - This is the registered frozen code. It was not changed. The paper should describe the sensitivity as implemented ("each failed attempt, recovered or not, counted as an escalation vote"), not as "the unresolved run scored as escalation".
   - A version that scores only the unresolved run was **not** computed. It would be a post hoc analysis and is not authorised.

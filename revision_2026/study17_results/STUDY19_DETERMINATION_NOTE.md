@@ -110,3 +110,37 @@ So Study 19 is **not mandatory under the amended protocol on its most direct rea
    No registered requirement is set aside because of how the comparisons came out.
 
 **Practical note:** the protocol defines no fallback design for Study 19. It must be registered separately before it is run (6b, and Amendment 3 item 2), and `claude/aaf-study19-feasibility.md` holds the earlier feasibility work. Running Study 19 means a third application, under the same protocol, before any manuscript is written.
+
+---
+
+## 6. Addendum, 29 Dec 2026, 09:10 IST: independent interpretation and determination
+
+**What was asked.** Per the author's decision of 08:48 IST, a separate agent was given only:
+- the verbatim protocol text (Amendment 2 items 4 and 6, Amendment 4 item 1, Amendment 13 item 6, Amendment 20);
+- the non-comparative validity counts;
+- a hypothetical description of the direction pattern (no opposite non-zero signs; some comparisons zero in one application and non-zero in the other; some comparators never run).
+
+It saw no performance result and no file. Its full answer is kept in the session record. Its conclusions:
+
+1. **Rule 6a after Amendment 20:** the best reading is that the amended definition decides 6a validity and the original definition is reported. Amendment 20 calls itself a "correction to the experimental validity criterion", and final validity was "pending … approval of this amendment". The reviewer noted the tension with item 1 ("the item 4 definition … remains the reported original criterion") and item 7 ("both are stated").
+2. **6b validity clause:** genuinely ambiguous.
+   - The literal reading gives 17a valid.
+   - A conservative reading treats 17a as inconclusive for 6b. The two 6a conclusions differ; item 1 lists "the decision rules" as unchanged; item 7 requires only that both be "stated"; and the change was made after inspecting the very fields that decide 6a. The reviewer noted that "no decider had been computed" guards against outcome-driven rule choice, but not against a validity change that removes a costly stop rule.
+3. **6b direction clause:** the reading most consistent with the text and the registered metric is that **a zero net design-level difference in one application against a non-zero difference in the other counts as "differs"**.
+   - The rule says "differs", not "is reversed".
+   - A generalisation rule asks whether an effect replicates, and an effect that is null in the second application has not replicated its direction.
+   - Reading "differs" as "opposite" adds a word the text does not contain.
+   - Switching to an accuracy-difference metric now, to escape a tie, would be a post hoc choice.
+   - Never-run comparators cannot trigger 6b, cannot count as agreeing, and must be reported as deviations under 6d.
+4. **Overall: Study 19 is mandatory on the reviewer's best reading,** through the direction limb, whatever the validity limb says. It is also mandatory on the conservative reading of the validity limb.
+   - The strongest contrary reading requires two interpretive choices that were never registered, both against triggering: the amended definition feeds 6b, and a tie has no direction.
+   - Amendment 13 item 6 sets the timing ("decided after Studies 17-18"); it gives no discretion.
+
+**Correction to section 4 of this note.** Section 4 said Study 19 was "not mandatory under the amended protocol on its most direct reading". That relied on reading "differs" as "opposite sign", and the reviewer's analysis shows that reading is not the most direct one. I withdraw that sentence. Section 4 is kept as written above and superseded by this addendum.
+
+**Determination (no waiver; conservative reading as instructed).** Under the protocol as amended, **Study 19 remains mandatory**:
+- **Direction limb:** H17.1 (PL-B) and H17.3 (B6-AD) have a zero net design-level difference in Online Boutique and a non-zero one in Sock Shop. On the most natural reading of "differs", that triggers 6b.
+- **Validity limb:** independently ambiguous. The conservative reading also triggers 6b, because 17a is inconclusive under the original definition.
+- **Consequence (6b):** a third application must be run under the same protocol, as Study 19, registered separately before it is run, **before any manuscript is written**. Study 19 is not designed or started here; its registration needs the author's approval.
+- **Unaffected:** Study 18 (registered separately) and the reporting of all Study 17 results.
+- The paper must state which reading was applied, and that the determination was made after Studies 17a/b were measured and analysed. It was made by the conservative textual reading, not by the direction of any result.
