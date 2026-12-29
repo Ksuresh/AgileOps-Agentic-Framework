@@ -1,0 +1,119 @@
+name: Study 19 - healthy-state frontend stability check (diagnostic; no action outcomes)
+# Operational diagnostic approved 29 Dec 2026 14:25 IST (option B). Ten healthy measurements of ANCHOR frontend "/" with the
+# frozen testbed; criteria fixed beforehand in outcome_study19/STABILITY_CHECK_CRITERIA.md. Cluster set-up identical to the
+# calibration (chart 0.43.1, component profile, tools); trivy DB restored from the archived release asset and SHA256-verified.
+
+on:
+  push:
+    branches: [text-evidence-pilot]
+    paths: ["outcome_study19/STABILITY_RUN"]
+
+permissions:
+  contents: write
+
+jobs:
+  stability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      GH_TOKEN: ${{ github.token }}
+      OUTCOME_DIR: outcome_study19
+      MEASURE_NONCRITICAL: "1"
+      MEASURE_PRE_RELEASE: "1"
+      ROLLOUT_TIMEOUT: "300"
+      WARMUP_S: "120"
+      TRIVY_SKIP_UPDATE: "1"
+      RESTART_FRONTEND: "1"
+      CRASH_MODE: command
+      KEEP_MEMORY: "1"
+      S19_MEMREQ_FROM_LIMIT: "1"
+      TRIVY_DB_UPDATED_AT: "2026-12-29 01:15:59"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Config
+        run: |
+          get() { grep -E "^$1=" outcome_study19/STABILITY_RUN | cut -d= -f2- || true; }
+          [ "$(get MODE)" = "stability" ] || { echo "::error::outcome_study19/STABILITY_RUN must say MODE=stability"; exit 1; }
+          echo "CHART_VERSION_REQ=$(get CHART_VERSION)" >> "$GITHUB_ENV"
+          [ "$(get CHART_VERSION)" = "0.43.1" ] || { echo "::error::chart version must be the pinned 0.43.1"; exit 1; }
+          mkdir -p outcome_study19/stability
+      - name: Restore the archived trivy DB (Amendment S19-A3) and verify its SHA256
+        run: |
+          mkdir -p ~/.cache/trivy /tmp/dbx
+          gh release download trivy-db-study19-20261229 -p trivy-db-study19.tar.gz -D /tmp/dbx --clobber
+          tar -xzf /tmp/dbx/trivy-db-study19.tar.gz -C ~/.cache/trivy
+          ( cd ~/.cache/trivy/db && sha256sum trivy.db metadata.json ) | diff - outcome_study19/ci_logs/trivy_db_files.sha256 \
+            || { echo "::error::restored trivy DB does not match the archived SHA256"; exit 1; }
+      - name: Tools (kind, trivy, helm)
+        run: |
+          curl -Lo /tmp/kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64 && chmod +x /tmp/kind && sudo mv /tmp/kind /usr/local/bin/kind
+          # trivy installed exactly as in the Study 17 workflows (deb, else the aquasec/trivy:0.56.2 container wrapper,
+          # which is what every Study 17 run actually used)
+          { curl -fsSL -o /tmp/trivy.deb https://github.com/aquasecurity/trivy/releases/download/v0.56.2/trivy_0.56.2_Linux-64bit.deb && sudo dpkg -i /tmp/trivy.deb; } \
+            || { echo '#!/bin/sh' | sudo tee /usr/local/bin/trivy >/dev/null; echo 'exec docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/.cache/trivy:/root/.cache/trivy aquasec/trivy:0.56.2 "$@"' | sudo tee -a /usr/local/bin/trivy >/dev/null; sudo chmod +x /usr/local/bin/trivy; }
+          curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+          trivy --version  # fails the step loudly if trivy is unavailable (scanning is mandatory)
+          { trivy --version; helm version; kind version; } 2>&1 | tee outcome_study19/stability/tool_versions.txt
+      - name: Cluster and OpenTelemetry Demo (component profile recorded)
+        run: |
+          exec > >(tee outcome_study19/stability/setup.txt) 2>&1
+          cat > /tmp/kind.yaml <<'K'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          nodes:
+            - role: control-plane
+              extraPortMappings:
+                - {containerPort: 30080, hostPort: 8080}
+          K
+          kind create cluster --name aaf-s19 --config /tmp/kind.yaml --wait 120s
+          helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts && helm repo update
+          V="$CHART_VERSION_REQ"; [ -z "$V" ] && V=$(helm search repo open-telemetry/opentelemetry-demo -o json | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['version'])")
+          echo "CHART_VERSION=$V" >> "$GITHUB_ENV"; echo "chart version: $V"
+          # Component profile: the demo's own load generator is disabled (one load source); optional UI/storage
+          # components not on the storefront request path are disabled to fit the runner (listed in the result).
+          cat > outcome_study19/stability/values.yaml <<'Y'
+          components:
+            load-generator:
+              enabled: false
+          opensearch:
+            enabled: false
+          grafana:
+            enabled: false
+          jaeger:
+            enabled: false
+          prometheus:
+            enabled: false
+          Y
+          echo "DISABLED_COMPONENTS=load-generator,opensearch,grafana,jaeger,prometheus" >> "$GITHUB_ENV"
+          T0=$(date +%s)
+          helm install otel-demo open-telemetry/opentelemetry-demo --version "$V" -f outcome_study19/stability/values.yaml --timeout 20m
+          LG=$(kubectl get deployments -o name | grep -E 'load-?generator' || true); [ -n "$LG" ] && kubectl delete $LG
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+          FP=$(kubectl get svc -o name | grep -E 'frontend-proxy$' | head -1 | cut -d/ -f2); echo "frontend-proxy service: $FP"
+          kubectl expose service "$FP" --name=fp-np --type=NodePort --port=8080 --target-port=8080 --overrides='{"apiVersion":"v1","spec":{"ports":[{"port":8080,"targetPort":8080,"nodePort":30080}]}}'
+          kubectl wait --for=condition=available deployment --all --timeout=900s && echo "ALL_READY_S=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV" || echo "ALL_READY_S=99999" >> "$GITHUB_ENV"
+          kubectl -n kube-system wait --for=condition=available deployment/metrics-server --timeout=300s || true
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 3; done
+          [ -f ~/.cache/trivy/db/trivy.db ] || { echo "::error::archived trivy DB missing"; exit 1; }
+          trivy version 2>&1 | tee outcome_study19/stability/trivy_db.txt
+          helm list -o yaml > outcome_study19/stability/helm_release.yaml
+      - name: Stability check (frozen testbed; criteria in outcome_study19/STABILITY_CHECK_CRITERIA.md)
+        run: python outcome_study/stability19.py 2>&1 | tee outcome_study19/stability/stability_log_${GITHUB_RUN_ID}.txt; exit ${PIPESTATUS[0]}
+      - name: Commit
+        if: always()
+        run: |
+          kubectl get pods -o wide > outcome_study19/stability/pods_stability.txt 2>&1 || true
+          for n in $(kind get nodes --name aaf-s19 2>/dev/null); do docker exec "$n" crictl images -o json; done > outcome_study19/stability/image_digests_stability_${GITHUB_RUN_ID}.json 2>&1 || true
+          kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .status.containerStatuses[*]}{.image}{"\t"}{.imageID}{"\n"}{end}{end}' > outcome_study19/stability/pod_image_ids_stability_${GITHUB_RUN_ID}.txt 2>&1 || true
+          { echo "runner_name=$RUNNER_NAME"; echo "image_version=$ImageVersion"; echo "run_id=$GITHUB_RUN_ID"; echo "commit=$GITHUB_SHA"; nproc; free -m; df -h /; date -u; } > outcome_study19/stability/runner_stability.txt 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in outcome_study19/stability; do [ -e "$p" ] && git add -f "$p"; done
+          git commit -m "Study 19 stability check: run ${GITHUB_RUN_ID} [skip ci]" || echo "nothing"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*9)); done
