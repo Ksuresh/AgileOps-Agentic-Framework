@@ -44,6 +44,54 @@ from external_validation.explanations import run_explanations_v3 as V3  # noqa: 
 
 USED = {"tokens": 0, "calls": 0, "cap_hits": 0}
 CAP_ERR = "token cap"
+import threading  # noqa: E402
+_TL = threading.local()
+_LOCK = threading.Lock()
+# Passive usage accounting (does not alter any call): per category, every API attempt made by the frozen client loop
+# (including attempts that raised and were retried by the frozen 4-attempt loop), with input, output, reasoning and
+# cached-input tokens from the API's usage object. Retries inside the OpenAI SDK (max_retries=2) are not visible to it;
+# their outcome is included in the attempt that the SDK finally returns or raises.
+CATS = ("intent", "answer", "judge_answer", "judge_template", "judge_sensitivity", "other")
+ACCT = {c: {"attempts": 0, "failed_attempts": 0, "returned_calls": 0, "input": 0, "output": 0, "reasoning": 0,
+            "cached_input": 0, "total": 0} for c in CATS}
+
+
+def _category(instructions, payload) -> str:
+    if instructions == V.INTENT_SYSTEM:
+        return "intent"
+    if instructions in (V.ANSWER_SYSTEM, V.ANSWER_SYSTEM_P2, V3.ANSWER_SYSTEM_P3):
+        return "answer"
+    if instructions == R.JUDGE_SYSTEM:
+        q = payload.get("pm_question") if isinstance(payload, dict) else None
+        if q == "Explain this decision.":
+            return "judge_template"
+        return "judge_sensitivity" if getattr(_TL, "phase", "") == "sensitivity" else "judge_answer"
+    return "other"
+
+
+def _observe(client):
+    real = client.responses.create
+
+    def create(**kw):
+        cat = getattr(_TL, "cat", "other")
+        with _LOCK:
+            ACCT[cat]["attempts"] += 1
+        try:
+            r = real(**kw)
+        except Exception:
+            with _LOCK:
+                ACCT[cat]["failed_attempts"] += 1
+            raise
+        u = getattr(r, "usage", None)
+        g = lambda o, a: int(getattr(o, a, 0) or 0) if o is not None else 0
+        with _LOCK:
+            a = ACCT[cat]
+            a["returned_calls"] += 1
+            a["input"] += g(u, "input_tokens"); a["output"] += g(u, "output_tokens"); a["total"] += g(u, "total_tokens")
+            a["reasoning"] += g(getattr(u, "output_tokens_details", None), "reasoning_tokens")
+            a["cached_input"] += g(getattr(u, "input_tokens_details", None), "cached_tokens")
+        return r
+    client.responses.create = create
 
 
 def setup() -> None:
@@ -54,9 +102,11 @@ def setup() -> None:
         from openai import OpenAI
         self.c = OpenAI(timeout=180, max_retries=2)
         self.model = os.environ.get("OPENAI_MODEL", "gpt-5.6-luna")
+        _observe(self.c)  # passive accounting only
     real_call = R.LLM.call
 
     def capped(self, instructions, payload, effort):
+        _TL.cat = _category(instructions, payload)
         if USED["tokens"] >= cap:
             USED["cap_hits"] += 1
             return {"obj": {}, "raw": "", "error": f"token cap {cap} reached", "tokens": 0}
@@ -156,7 +206,8 @@ def phase1() -> None:
                 continue
             fh.write(json.dumps({"record_index": i, "record_id": recs[i]["record_id"], "judge": t}) + "\n"); fh.flush()
     (d / f"phase1_usage_shard{k:02d}_{os.environ.get('GITHUB_RUN_ID', 'local')}_{datetime.now(timezone.utc).strftime('%H%M%S%f')}.json").write_text(
-        json.dumps({"shard": k, "nshards": n, **USED, "budget_pending_items": pending}))
+        json.dumps({"shard": k, "nshards": n, "limit_records": lim, "records_done_this_run": len(mine), **USED,
+                    "budget_pending_items": pending, "by_category": ACCT}, indent=1))
     print(f"explanation tokens {USED} budget-pending items {pending}", flush=True)
 
 
@@ -199,6 +250,7 @@ def merge() -> None:
     rows = [x for gi in range(len(recs) * 8) for x in jobs[gi]]
     tj = [tjs[i] for i in range(len(recs))]
     tail(recs, template, llm, rows, tj, out)
+    (shard_dir() / f"merge_usage_{os.environ.get('GITHUB_RUN_ID', 'local')}.json").write_text(json.dumps({**USED, "by_category": ACCT}, indent=1))
     print(f"merge tokens {USED}", flush=True)
 
 
@@ -221,7 +273,10 @@ def tail(recs, template, llm, rows, tj, out) -> None:
             pjobs.append((x, kind, p)); n += 1
             if n == 30:
                 break
-    pres = list(ThreadPoolExecutor(max_workers=8).map(lambda pj: (pj[0], pj[1], R.judge(llm, byrec[pj[0]["record_id"]], pj[0]["question"], pj[2])), pjobs))
+    def _sens(pj):
+        _TL.phase = "sensitivity"
+        return (pj[0], pj[1], R.judge(llm, byrec[pj[0]["record_id"]], pj[0]["question"], pj[2]))
+    pres = list(ThreadPoolExecutor(max_workers=8).map(_sens, pjobs))  # same call as frozen; thread label for accounting only
 
     bad = lambda x: x["judge"]["unsupported"] + x["judge"]["contradicted"] > 0
     other = lambda x: x["judge"]["recommended_action"] not in ("", "none", x["selected_action"])
