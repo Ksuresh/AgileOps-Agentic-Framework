@@ -1,8 +1,6 @@
 KIND=explain_sharded
 NSHARDS=6
-ONLY_SHARD=0
-LIMIT_RECORDS=2
-SHARD_MAX_TOKENS=300000
-MERGE_MAX_TOKENS=0
-WORKERS=4
-NOTE=two-record pilot (author-approved 19:15 and 20:04 IST; budget 400K incl. in-flight margin); after Study 18 GPT run 52537837607 completed
+SHARD_MAX_TOKENS=2690000
+MERGE_MAX_TOKENS=400000
+WORKERS=8
+NOTE=full Study 17 explanation evaluation (author-approved 20:23 IST 29 Dec; aggregate 18,000,000 tokens incl. pilot, merge, judge sensitivity and in-flight margin; resumes from the 2 pilot records); started 05:13 IST 30 Dec after Study 19 measurement released the runners
