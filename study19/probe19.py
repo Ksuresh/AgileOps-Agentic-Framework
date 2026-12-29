@@ -40,6 +40,14 @@ STEADY_MIN = float(os.environ.get("STEADY_MIN") or "30")
 # backends, so the approved page paths might not exercise them; this records whether that is the case.
 API_PATHS = {"cart": "/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD",
              "product-catalog": "/api/products?currencyCode=USD", "currency": "/api/currency"}
+# Amendment S19-A2 (author-approved 29 Dec 2026, 11:56 IST; pre-calibration, outcome-blind): the OpenTelemetry storefront is a
+# Next.js app whose page HTML does not call the backends (probe run 52451787500), so the NEW-service eligibility path is the
+# storefront API route the browser calls for that service. Selection order, the deterministic product rule and the
+# thresholds are unchanged. Anchor (frontend, "/") unchanged.
+PATH_MODE = os.environ.get("S19_PATH_MODE") or "page"
+if PATH_MODE == "api":
+    CANDIDATES = [("cart", API_PATHS["cart"]), ("product-catalog", None), ("currency", API_PATHS["currency"])]
+ANCHOR_DONE = os.environ.get("S19_ANCHOR_DONE") or ""
 MAX_TAGS = 12
 R: dict = {"run": RUN, "mock": MOCK, "criteria": {}, "notes": []}
 
@@ -139,6 +147,8 @@ def product_path() -> tuple[str | None, list]:
             with urllib.request.urlopen(BASE + api, timeout=10) as r:
                 ids = sorted({p.get("id") for p in json.loads(r.read().decode()) if isinstance(p, dict) and p.get("id")})
                 if ids:
+                    if PATH_MODE == "api":
+                        return f"/api/products/{ids[0]}?currencyCode=USD", ids
                     return f"/product/{ids[0]}", ids
         except Exception as exc:
             R["notes"].append(f"product API {api}: {str(exc)[:120]}")
@@ -376,11 +386,12 @@ def main():
         return finish()
     lkey, _ = label_key(deps[front])
     R["label_key"], R["anchor_deployment"] = lkey, front
-    R["adaptations"] = {"A1_memory_request_from_limit": bool(os.environ.get("S19_MEMREQ_FROM_LIMIT"))}
+    R["adaptations"] = {"A1_memory_request_from_limit": bool(os.environ.get("S19_MEMREQ_FROM_LIMIT")),
+                        "A2_path_mode": PATH_MODE, "anchor_c4_c8_from_run": ANCHOR_DONE or None}
     c1()
     c2(front, lkey)
     new, new_dep, new_path = c3(deps, front, lkey)
-    services = [("frontend", front, "/")] + ([(new, new_dep, new_path)] if new else [])
+    services = ([] if ANCHOR_DONE else [("frontend", front, "/")]) + ([(new, new_dep, new_path)] if new else [])
     for svc, dn, p in services:
         for fn, tag in ((c4_c5, "C4_C5"), (c6_c7, "C6_C7")):
             try:

@@ -38,6 +38,8 @@ jobs:
           echo "CHART_VERSION_REQ=$(get CHART_VERSION)" >> "$GITHUB_ENV"
           echo "STEADY_MIN=$(get STEADY_MIN)" >> "$GITHUB_ENV"
           echo "S19_MEMREQ_FROM_LIMIT=$(get S19_MEMREQ_FROM_LIMIT)" >> "$GITHUB_ENV"  # adaptation A1, only if approved
+          echo "S19_PATH_MODE=$(get S19_PATH_MODE)" >> "$GITHUB_ENV"  # Amendment S19-A2 (API-route eligibility paths), only if approved
+          echo "S19_ANCHOR_DONE=$(get S19_ANCHOR_DONE)" >> "$GITHUB_ENV"  # limited re-probe: anchor C4-C8 already passed in that run
           mkdir -p study19/probe
       - name: Cached trivy vulnerability DB (the Study 17 DB cache)
         uses: actions/cache@v4
@@ -106,6 +108,8 @@ jobs:
           kubectl get pods -o wide > study19/probe/pods_final.txt 2>&1 || true
           kubectl get deployments -o yaml > study19/probe/deployments_final.yaml 2>&1 || true
           for n in $(kind get nodes --name aaf-s19 2>/dev/null); do docker exec "$n" crictl images --digests; done > study19/probe/image_digests.txt 2>&1 || true
+          for n in $(kind get nodes --name aaf-s19 2>/dev/null); do docker exec "$n" crictl images -o json; done > study19/probe/image_digests_full_${GITHUB_RUN_ID}.json 2>&1 || true
+          kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .status.containerStatuses[*]}{.image}{"\t"}{.imageID}{"\n"}{end}{end}' > study19/probe/pod_image_ids_${GITHUB_RUN_ID}.txt 2>&1 || true
           { echo "runner_name=$RUNNER_NAME"; echo "image_version=$ImageVersion"; echo "run_id=$GITHUB_RUN_ID"; echo "commit=$GITHUB_SHA"; nproc; free -m; df -h /; date -u; } > study19/probe/runner.txt 2>&1 || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

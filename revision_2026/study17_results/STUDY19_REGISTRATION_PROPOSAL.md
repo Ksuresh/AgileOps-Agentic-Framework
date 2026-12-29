@@ -171,3 +171,45 @@ Anything else that turns out to need adapting before data exist is added as a da
 1. Approve this registration proposal (revision 2).
 2. Approve the probe criteria and authorise writing and running the probe (`aaf-study19-probe-plan.md`).
 3. Confirm the new seeds and the NEW-service order and paths.
+
+---
+
+## Amendment S19-A2 (29 Dec 2026, 11:56 IST; author-approved; pre-calibration and outcome-blind)
+
+**Change.** For the OpenTelemetry Demo, the NEW-service eligibility and measurement path is the storefront API route that the browser calls for that service, instead of the storefront page:
+
+| Candidate (order unchanged) | Registered page path (rev 2) | Amended path |
+|---|---|---|
+| 1. cart | `/cart` | `/api/cart?sessionId=00000000-0000-0000-0000-000000000000&currencyCode=USD` |
+| 2. product-catalog (deterministic product: lexicographically smallest id) | `/product/<id>` | `/api/products/<id>?currencyCode=USD` |
+| 3. currency | `/` | `/api/currency` |
+
+**Unchanged:**
+- the anchor (`frontend`, `/`);
+- the selection order and the deterministic product rule;
+- the eligibility thresholds (stable error ≤ 1%; crash-variant error > 1%);
+- hypotheses, rule sets, comparators, oracles, case-grid method and statistical analysis;
+- adaptation A1.
+
+**Justification (architectural, recorded before any outcome data).**
+- The OpenTelemetry storefront is a Next.js application. Its pages are served without calling the backend services, which the browser reaches afterwards through `/api/*` routes.
+- In probe run 52451787500, a crashed backend left all three registered pages healthy (≤ 0.03% error), so no candidate could qualify on any service.
+- On the API routes, the same crash gave 100% errors, and in the stable state the routes were healthy (≤ 0.2%).
+- No decider, comparator or outcome value was observed.
+
+**Comparability with Study 17 (disclosed).**
+1. *Same instrument and fields.* The same frozen testbed measures HTTP error rate and p95 latency under the same fixed load for requests that pass through the storefront server to the NEW service. The CPU, restart, image, CVE, config and feature fields are path-independent.
+2. *Precedent within Study 17.* Sock Shop (17b) already measured both its anchor and its NEW service on `/catalogue`. That is a JSON API endpoint of the Sock Shop front-end, not a rendered page. Online Boutique (17a) measured rendered pages, because its pages are built on the server and call the backends.
+3. *Thresholds stay relative.* Reliability thresholds are calibrated per service and path (2 × median healthy p95; errors > 1%), so a lower API-route baseline latency is absorbed by calibration.
+4. *Differences, disclosed:*
+   - **(a) No HTML rendering.** API routes involve no rendering, so absolute latencies are lower than on the Online Boutique pages. The frozen B5 rule set's absolute 500 ms canary bound therefore sits further above the healthy baseline, as it already did for Sock Shop (17b threshold 190 ms).
+   - **(b) Narrower dependency.** An API route depends on fewer backend services than a rendered page, so a NEW-service fault is more specific to that service.
+   - **(c) Anchor page also shielded.** The anchor's own page measurements may likewise not reflect backend health. This is a property of the application and is reported as such.
+
+**Verification.** A limited deployment-only re-probe on the amended paths:
+- C1 and C2 as sanity checks;
+- C3 eligibility, then C4–C8 for the selected NEW service;
+- anchor C4–C8 taken from run 52451787500;
+- full image digests recorded (`crictl images -o json` and pod imageIDs).
+
+The final feasibility report and this registration are submitted for approval before calibration or outcome measurement.
