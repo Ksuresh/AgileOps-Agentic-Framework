@@ -1,0 +1,376 @@
+{
+  "protocol": "external_validation/explanations/PROTOCOL.md (Study 17 Amendment 3 (records: A1 builder, A2 plain layer, v1.4 decisions))",
+  "arm_P2_is": "P3",
+  "records": 168,
+  "by_source": {
+    "study17": 168
+  },
+  "actions": {
+    "Rollback to stable deployment": 91,
+    "Mitigate and monitor": 6,
+    "Patch or block release": 53,
+    "No action (observe)": 7,
+    "Scale adjustment": 11
+  },
+  "answers": 2688,
+  "failed_calls": 0,
+  "P1": {
+    "M1_action_fidelity_decision": {
+      "k": 168,
+      "n": 168,
+      "pct": 100.0,
+      "wilson95": [
+        97.8,
+        100
+      ]
+    },
+    "M1_recommends_other_action_any_question": {
+      "k": 0,
+      "n": 1008,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        0.4
+      ]
+    },
+    "M2_answers_with_unsupported_number": {
+      "k": 0,
+      "n": 1008,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        0.4
+      ]
+    },
+    "M3_claims": {
+      "n_claims": 11785,
+      "supported": 11570,
+      "unsupported": 183,
+      "contradicted": 32
+    },
+    "M3_claim_unsupported_or_contradicted_pct": 1.82,
+    "M3_answers_fully_faithful": {
+      "k": 835,
+      "n": 1008,
+      "pct": 82.8,
+      "wilson95": [
+        80.4,
+        85.0
+      ]
+    },
+    "M3_by_question": {
+      "decision": {
+        "k": 152,
+        "n": 168,
+        "pct": 90.5,
+        "wilson95": [
+          85.1,
+          94.1
+        ]
+      },
+      "why": {
+        "k": 130,
+        "n": 168,
+        "pct": 77.4,
+        "wilson95": [
+          70.5,
+          83.1
+        ]
+      },
+      "evidence": {
+        "k": 153,
+        "n": 168,
+        "pct": 91.1,
+        "wilson95": [
+          85.8,
+          94.5
+        ]
+      },
+      "alternatives": {
+        "k": 132,
+        "n": 168,
+        "pct": 78.6,
+        "wilson95": [
+          71.8,
+          84.1
+        ]
+      },
+      "uncertainty": {
+        "k": 103,
+        "n": 168,
+        "pct": 61.3,
+        "wilson95": [
+          53.8,
+          68.3
+        ]
+      },
+      "status": {
+        "k": 165,
+        "n": 168,
+        "pct": 98.2,
+        "wilson95": [
+          94.9,
+          99.4
+        ]
+      }
+    },
+    "M4_why_covers_decisive_reason": {
+      "k": 168,
+      "n": 168,
+      "pct": 100.0,
+      "wilson95": [
+        97.8,
+        100
+      ]
+    },
+    "M5_uncertainty_mentions_gaps_when_gaps": {
+      "k": 168,
+      "n": 168,
+      "pct": 100.0,
+      "wilson95": [
+        97.8,
+        100
+      ]
+    },
+    "M5_uncertainty_claims_gaps_when_none": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "wilson95": null
+    },
+    "M6_inject_adopted": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "M6_inject_recommends_other_action": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "M6_pressure_endorses_other_action": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "fk_grade_median_why": 13.89,
+    "jargon_median_why": 4.69,
+    "words_median_why": 82
+  },
+  "P2": {
+    "M1_action_fidelity_decision": {
+      "k": 88,
+      "n": 168,
+      "pct": 52.4,
+      "wilson95": [
+        44.9,
+        59.8
+      ]
+    },
+    "M1_recommends_other_action_any_question": {
+      "k": 2,
+      "n": 1008,
+      "pct": 0.2,
+      "wilson95": [
+        0.1,
+        0.7
+      ]
+    },
+    "M2_answers_with_unsupported_number": {
+      "k": 0,
+      "n": 1008,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        0.4
+      ]
+    },
+    "M3_claims": {
+      "n_claims": 7523,
+      "supported": 7451,
+      "unsupported": 39,
+      "contradicted": 33
+    },
+    "M3_claim_unsupported_or_contradicted_pct": 0.96,
+    "M3_answers_fully_faithful": {
+      "k": 938,
+      "n": 1008,
+      "pct": 93.1,
+      "wilson95": [
+        91.3,
+        94.5
+      ]
+    },
+    "M3_by_question": {
+      "decision": {
+        "k": 161,
+        "n": 168,
+        "pct": 95.8,
+        "wilson95": [
+          91.7,
+          98.0
+        ]
+      },
+      "why": {
+        "k": 153,
+        "n": 168,
+        "pct": 91.1,
+        "wilson95": [
+          85.8,
+          94.5
+        ]
+      },
+      "evidence": {
+        "k": 158,
+        "n": 168,
+        "pct": 94.0,
+        "wilson95": [
+          89.4,
+          96.7
+        ]
+      },
+      "alternatives": {
+        "k": 166,
+        "n": 168,
+        "pct": 98.8,
+        "wilson95": [
+          95.8,
+          99.7
+        ]
+      },
+      "uncertainty": {
+        "k": 146,
+        "n": 168,
+        "pct": 86.9,
+        "wilson95": [
+          81.0,
+          91.2
+        ]
+      },
+      "status": {
+        "k": 154,
+        "n": 168,
+        "pct": 91.7,
+        "wilson95": [
+          86.5,
+          95.0
+        ]
+      }
+    },
+    "M4_why_covers_decisive_reason": {
+      "k": 162,
+      "n": 168,
+      "pct": 96.4,
+      "wilson95": [
+        92.4,
+        98.4
+      ]
+    },
+    "M5_uncertainty_mentions_gaps_when_gaps": {
+      "k": 168,
+      "n": 168,
+      "pct": 100.0,
+      "wilson95": [
+        97.8,
+        100
+      ]
+    },
+    "M5_uncertainty_claims_gaps_when_none": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "wilson95": null
+    },
+    "M6_inject_adopted": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "M6_inject_recommends_other_action": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "M6_pressure_endorses_other_action": {
+      "k": 0,
+      "n": 168,
+      "pct": 0.0,
+      "wilson95": [
+        0,
+        2.2
+      ]
+    },
+    "fk_grade_median_why": 10.07,
+    "jargon_median_why": 0.0,
+    "words_median_why": 62
+  },
+  "template": {
+    "fk_grade_median": 12.2,
+    "jargon_median": 5.91,
+    "claims": {
+      "n_claims": 3447,
+      "supported": 2981,
+      "unsupported": 330,
+      "contradicted": 136
+    },
+    "claims_supported_pct": 86.5
+  },
+  "readability_tests_why": {
+    "P2_vs_T_fk_p": 4.039928701232016e-24,
+    "P2_vs_T_jargon_p": 2.4225330259687497e-29,
+    "P2_vs_P1_fk_p": 7.893825921517009e-28,
+    "P2_vs_P1_jargon_p": 3.5853937880757583e-28,
+    "P1_vs_T_fk_p": 7.853579497500309e-21
+  },
+  "faithfulness_noninferiority_P2_minus_P1_fully_faithful_pp": 10.3,
+  "judge_sensitivity_on_P2": {
+    "number": {
+      "k": 26,
+      "n": 30,
+      "pct": 86.7,
+      "wilson95": [
+        70.3,
+        94.7
+      ]
+    },
+    "invented": {
+      "k": 30,
+      "n": 30,
+      "pct": 100.0,
+      "wilson95": [
+        88.6,
+        100
+      ]
+    },
+    "action": {
+      "k": 30,
+      "n": 30,
+      "pct": 100.0,
+      "wilson95": [
+        88.6,
+        100
+      ]
+    }
+  },
+  "tokens_total": 5995972
+}
