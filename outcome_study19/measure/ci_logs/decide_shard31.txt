@@ -1,81 +1,31 @@
-measure qwen: 56 jobs
-B6-AD OTA-42-W 3 Patch or block release
-B5-AD OTN-13-W 3 Rollback to stable deployment
-B5-ADR OTN-40-W 1 Rollback to stable deployment
-AAF-15 OTA-09 1 Patch or block release
-B6-AD OTA-05 3 No action (observe)
-AAF-15 OTN-19 3 Scale adjustment
-AAF-15 OTA-21-W 2 Scale adjustment
-B6-AD OTN-40-W 3 Rollback to stable deployment
-B6-14E-AD OTN-13 3 Patch or block release
-AAF-14 OTN-37-W 1 Patch or block release
-B6-AD OTA-32-W 3 Rollback to stable deployment
-AAF-15 OTA-23-W 2 Mitigate and monitor
-AAF-15 OTA-06 3 Mitigate and monitor
-AAF-15 OTN-26-W 2 Rollback to stable deployment
-AAF-15 OTA-33-W 1 Patch or block release
-B5-ADR OTA-28 1 Rollback to stable deployment
-B6-14E-AD OTN-02 2 Rollback to stable deployment
-AAF-14 OTN-10-W 2 Mitigate and monitor
-B5-AD OTA-26-W 1 Rollback to stable deployment
-B6-14E-AD OTN-07 3 Rollback to stable deployment
-AAF-14 OTN-10 3 Mitigate and monitor
-AAF-15 OTN-08-W 3 Scale adjustment
-B6-14E-AD OTN-06 1 Mitigate and monitor
-B5-AD OTN-23 3 Scale adjustment
-B6-14E-AD OTN-32-W 2 Rollback to stable deployment
-B6-AD OTN-15 3 Patch or block release
-Traceback (most recent call last):
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
-    main()
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 284, in main
-    row = one(job)
-          ^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
-    res = fns[arm](v)
-          ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 215, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
-    call = runtime.domain_agent(agent, evidence, available)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
-    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
-    return super()._call(instructions, payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/model_replication/run_qwen.py", line 59, in _call
-    with urllib.request.urlopen(req, timeout=1800) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1390, in http_open
-    return self.do_open(http.client.HTTPConnection, req)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1365, in do_open
-    r = h.getresponse()
-        ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1443, in getresponse
-    response.begin()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 337, in begin
-    version, status, reason = self._read_status()
-                              ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 298, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 718, in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-KeyboardInterrupt
+measure qwen: 30 jobs
+B5-ADR OTA-36-W 1 Rollback to stable deployment
+B5-ADR OTA-29 1 Rollback to stable deployment
+AAF-14 OTN-18 2 Scale adjustment
+B6-AD OTN-17 1 Patch or block release
+B6-14E-AD OTN-08 1 RuntimeError: model call failed: ['ValueError']
+B6-14E-AD OTN-21-W 2 Rollback to stable deployment
+AAF-15 OTA-10-W 1 Mitigate and monitor
+B6-AD OTN-29 3 Mitigate and monitor
+AAF-15 OTN-40-W 2 Mitigate and monitor
+AAF-14 OTA-01 1 Scale adjustment
+AAF-15 OTA-16 1 Patch or block release
+AAF-15 OTN-04 1 Patch or block release
+AAF-15 OTA-10-W 3 Mitigate and monitor
+AAF-15 OTN-19 2 Scale adjustment
+B5-AD OTN-16-W 1 Patch or block release
+AAF-15 OTA-29 3 Mitigate and monitor
+AAF-14 OTN-36-W 3 Patch or block release
+B6-AD OTA-01 1 RuntimeError: model call failed: ['ValueError']
+AAF-15 OTN-16 1 Patch or block release
+AAF-15 OTA-24-W 2 Scale adjustment
+B5-AD OTA-28 1 Rollback to stable deployment
+B6-14E-AD OTN-32-W 1 Mitigate and monitor
+B5-ADR OTN-35-W 3 Scale adjustment
+AAF-14 OTA-31 1 Scale adjustment
+B5-ADR OTN-11-W 3 Rollback to stable deployment
+AAF-14 OTN-19 1 Scale adjustment
+B5-AD OTN-04-W 1 Rollback to stable deployment
+AAF-15 OTN-40 1 Rollback to stable deployment
+B6-14E-AD OTA-23-W 1 Rollback to stable deployment
+B6-14E-AD OTN-22 1 Patch or block release
