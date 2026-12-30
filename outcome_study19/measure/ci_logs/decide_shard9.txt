@@ -1,40 +1,13 @@
-measure qwen: 76 jobs
-B6-14E-AD OTA-35 2 Mitigate and monitor
-B6-14E-AD OTA-28 3 Rollback to stable deployment
-B5-AD OTN-14 3 Mitigate and monitor
-AAF-15 OTN-34-W 1 Scale adjustment
-B5-AD OTN-08 2 Rollback to stable deployment
-B6-14E-AD OTA-26-W 2 RuntimeError: model call failed: ['ValueError']
-AAF-15 OTN-12 2 Mitigate and monitor
-B6-AD OTA-36 2 Patch or block release
-AAF-14 OTA-08-W 1 Rollback to stable deployment
-B6-AD OTN-36-W 1 Patch or block release
-AAF-15 OTA-14-W 2 Patch or block release
-B6-14E-AD OTA-17 1 Patch or block release
-B6-AD OTN-39-W 3 RuntimeError: model call failed: ['ValueError']
-AAF-15 OTA-27 2 Rollback to stable deployment
-B5-ADR OTA-28-W 2 Rollback to stable deployment
-B5-ADR OTN-31 1 No action (observe)
-B6-AD OTN-28 1 Patch or block release
-AAF-14 OTN-31-W 2 Scale adjustment
-B5-ADR OTN-15-W 1 Rollback to stable deployment
-AAF-15 OTN-35-W 2 Mitigate and monitor
-B5-AD OTN-26 1 Rollback to stable deployment
-B5-ADR OTA-13-W 2 Rollback to stable deployment
-B6-14E-AD OTA-22 1 Rollback to stable deployment
-B5-AD OTN-35-W 1 Mitigate and monitor
-AAF-14 OTN-05 1 Scale adjustment
-AAF-15 OTN-21 1 Scale adjustment
-B6-AD OTA-27 3 Rollback to stable deployment
-AAF-14 OTA-33-W 2 Rollback to stable deployment
-B5-AD OTA-17 2 Rollback to stable deployment
-B6-14E-AD OTA-31 1 Scale adjustment
-B5-AD OTN-38 2 Patch or block release
-AAF-15 OTN-36 3 Patch or block release
-B6-AD OTA-27-W 1 Rollback to stable deployment
-B6-14E-AD OTN-18 2 Scale adjustment
-B5-ADR OTA-33-W 1 Rollback to stable deployment
-AAF-15 OTN-16-W 3 Patch or block release
+measure qwen: 42 jobs
+B6-14E-AD OTA-26-W 2 Rollback to stable deployment
+B6-AD OTN-39-W 3 Patch or block release
+B5-ADR OTA-39 3 Escalate for evidence/human review
+B5-ADR OTA-05 3 Rollback to stable deployment
+B6-14E-AD OTN-01-W 2 Rollback to stable deployment
+AAF-15 OTN-24-W 3 Scale adjustment
+B6-14E-AD OTA-01 1 RuntimeError: model call failed: ['ValueError']
+B5-AD OTA-06 1 Rollback to stable deployment
+B5-AD OTA-34-W 1 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -47,12 +20,12 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 215, in <lambda>
     return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 219, in run_agentic_only
-    coord = runtime.coordinator(outputs, known)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
-    obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+    call = runtime.domain_agent(agent, evidence, available)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
+    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
     return super()._call(instructions, payload)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
