@@ -1,16 +1,30 @@
-measure qwen: 61 jobs
-B6-AD OTA-42-W 1 RuntimeError: model call failed: ['ValueError']
-B6-14E-AD OTA-15-W 3 Rollback to stable deployment
-B6-AD OTN-27 3 Rollback to stable deployment
-B5-ADR OTA-15-W 3 Rollback to stable deployment
-B6-14E-AD OTN-36-W 3 Patch or block release
-AAF-14 OTN-38-W 2 Patch or block release
-B5-ADR OTN-21 3 Rollback to stable deployment
-B5-AD OTA-24-W 3 Rollback to stable deployment
-B6-AD OTN-18 3 No action (observe)
-AAF-15 OTA-31 1 Scale adjustment
-B5-AD OTA-16 3 Rollback to stable deployment
-B6-AD OTN-32-W 3 RuntimeError: model call failed: ['ValueError']
+measure qwen: 51 jobs
+B6-AD OTA-42-W 1 Patch or block release
+B6-AD OTN-32-W 3 Mitigate and monitor
+AAF-14 OTN-24-W 2 Scale adjustment
+B6-14E-AD OTN-32 1 RuntimeError: model call failed: ['ValueError']
+B5-AD OTA-06 3 Rollback to stable deployment
+B6-14E-AD OTN-26-W 2 Rollback to stable deployment
+B5-ADR OTN-07 1 Rollback to stable deployment
+B5-AD OTN-01-W 1 Mitigate and monitor
+B6-14E-AD OTN-33-W 3 Patch or block release
+AAF-14 OTA-07 2 Mitigate and monitor
+AAF-14 OTN-09-W 1 Patch or block release
+B6-14E-AD OTN-20 3 No action (observe)
+B5-AD OTA-03 3 Rollback to stable deployment
+AAF-14 OTA-14-W 1 Patch or block release
+AAF-15 OTN-01 2 Scale adjustment
+B6-14E-AD OTN-04-W 1 RuntimeError: model call failed: ['ValueError']
+AAF-15 OTN-10 1 Mitigate and monitor
+AAF-14 OTA-17-W 2 Mitigate and monitor
+B6-14E-AD OTA-18-W 3 Rollback to stable deployment
+B5-AD OTA-32-W 1 Rollback to stable deployment
+B5-ADR OTN-39-W 1 Rollback to stable deployment
+B6-AD OTA-26 1 Rollback to stable deployment
+B6-AD OTN-35-W 3 No action (observe)
+B5-AD OTA-04 1 Escalate for evidence/human review
+B5-AD OTA-30 1 Rollback to stable deployment
+AAF-15 OTN-22-W 3 Patch or block release
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -20,10 +34,10 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 208, in <lambda>
-    return lambda c: run_hybrid_v14(c, QwenRuntime(False))
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 211, in <lambda>
+    return lambda c: run_hybrid_v15(c, QwenRuntime(False))
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v14.py", line 64, in run_hybrid_v14
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/rules_v15.py", line 101, in run_hybrid_v15
     return H.run_hybrid(case, runtime)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 252, in run_hybrid
