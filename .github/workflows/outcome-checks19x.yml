@@ -1,0 +1,160 @@
+name: Study 19 - explanation check, sharded (Option A; operational)
+# Study 19 operational copy of outcome-checks17x.yml (frozen, unchanged). S19 OPS: trigger outcome_study19/CHECKS19_RUN_X,
+# shard dir study19_sharded, script ops19/expl19_sharded.py (imports the validated ops17 pipeline unchanged), commit labels.
+# Author decision 29 Dec 2026 18:59 IST (Option A). Same computation as the frozen checks17 explain() /
+# run_explanations_v2.main() (prompts, model, reasoning effort, judge, measures and aggregation unchanged), split into
+# phase-1 shards (fixed partition: record index i -> shard i % NSHARDS) and a merge job that reproduces the frozen
+# cross-record steps (ops17/expl17_sharded.py; equivalence validated by ops17/expl17_validate.py). Each finished job is
+# checkpointed and flushed; graceful stop before the job cap; validated, staggered, verified saves; artifact backup.
+# A rerun with the same settings resumes only unfinished jobs. Merge runs only when every record is complete.
+on:
+  push:
+    branches: [text-evidence-pilot]
+    paths: ["outcome_study19/CHECKS19_RUN_X"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.cfg.outputs.shards }}
+      n: ${{ steps.cfg.outputs.n }}
+      cap: ${{ steps.cfg.outputs.cap }}
+      mcap: ${{ steps.cfg.outputs.mcap }}
+      workers: ${{ steps.cfg.outputs.workers }}
+      limit: ${{ steps.cfg.outputs.limit }}
+      only: ${{ steps.cfg.outputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          get() { grep -E "^$1=" outcome_study19/CHECKS19_RUN_X | cut -d= -f2- || true; }
+          [ "$(get KIND)" = "explain_sharded" ] || { echo "::error::KIND must be explain_sharded"; exit 1; }
+          N=$(get NSHARDS); C=$(get SHARD_MAX_TOKENS); M=$(get MERGE_MAX_TOKENS); W=$(get WORKERS)
+          for v in "$N" "$C" "$M" "$W"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error::NSHARDS, SHARD_MAX_TOKENS, MERGE_MAX_TOKENS and WORKERS must be explicit numbers"; exit 1; }; done
+          L=$(get LIMIT_RECORDS); L=${L:-0}; O=$(get ONLY_SHARD)
+          if [ -n "$O" ]; then S="[$O]"; else S=$(python3 -c "import json;print(json.dumps(list(range($N))))"); fi
+          echo "shards=$S" >> $GITHUB_OUTPUT; echo "limit=$L" >> $GITHUB_OUTPUT; echo "only=$O" >> $GITHUB_OUTPUT
+          echo "n=$N" >> $GITHUB_OUTPUT; echo "cap=$C" >> $GITHUB_OUTPUT; echo "mcap=$M" >> $GITHUB_OUTPUT; echo "workers=$W" >> $GITHUB_OUTPUT
+          echo "aggregate cap = $N x $C + $M = $(( N*C + M )) tokens"
+
+  phase1:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      KIND: explain
+      EXPL_PHASE: phase1
+      SHARD: ${{ matrix.shard }}
+      NSHARDS: ${{ needs.plan.outputs.n }}
+      EXPL_MAX_TOKENS: ${{ needs.plan.outputs.cap }}
+      EXPL_WORKERS: ${{ needs.plan.outputs.workers }}
+      EXPL_LIMIT_RECORDS: ${{ needs.plan.outputs.limit }}
+      EXPL_SHARD_DIR: external_validation/explanations/results/study19_sharded
+      STOP_AFTER_MIN: "330"
+      SAVE_DEADLINE_MIN: "350"
+    steps:
+      - name: Record job start
+        run: echo "JOB_START=$(date +%s)" >> $GITHUB_ENV
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Phase 1 shard (checkpointed; graceful stop)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          mkdir -p "$EXPL_SHARD_DIR"
+          LEFT=$(( JOB_START + STOP_AFTER_MIN*60 - $(date +%s) ))
+          set +e
+          timeout --foreground -s INT -k 60 ${LEFT} python ops19/expl19_sharded.py 2>&1 | tee "$EXPL_SHARD_DIR/phase1_log_shard${SHARD}_${GITHUB_RUN_ID}.txt"
+          rc=${PIPESTATUS[0]}
+          if [ $rc -eq 124 ]; then echo "graceful stop: unfinished jobs to be resumed"; exit 0; fi
+          exit $rc
+      - name: Backup artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expl17-shard${{ matrix.shard }}-run${{ github.run_id }}-attempt${{ github.run_attempt }}
+          path: external_validation/explanations/results/study19_sharded
+          retention-days: 90
+      - name: Commit (validated, staggered, verified)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, os
+          d = pathlib.Path(os.environ["EXPL_SHARD_DIR"]); k = int(os.environ["SHARD"]); bad = 0
+          for f in [d / f"phase1_jobs_shard{k:02d}.jsonl", d / f"phase1_template_shard{k:02d}.jsonl"]:
+              if f.exists():
+                  good = []
+                  for l in f.read_text().splitlines():
+                      try: json.loads(l); good.append(l)
+                      except Exception: bad += 1
+                  f.write_text("".join(x + "\n" for x in good))
+          print("dropped malformed (interrupted) lines:", bad)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DEADLINE=$(( JOB_START + SAVE_DEADLINE_MIN*60 )); left() { echo $(( DEADLINE - $(date +%s) )); }
+          git add -f "$EXPL_SHARD_DIR"
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -q -m "Study 19 explanation (sharded) phase 1 shard ${SHARD}: run ${GITHUB_RUN_ID} [skip ci]"
+          sleep $(( SHARD * 10 ))
+          pushed=0
+          while [ $(left) -gt 150 ]; do
+            if timeout 45 git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && timeout 45 git push -q origin HEAD:${GITHUB_REF_NAME}; then pushed=1; break; fi
+            git rebase --abort >/dev/null 2>&1 || true; sleep $(( 4 + RANDOM % 9 ))
+          done
+          [ $pushed -eq 1 ] || { echo "::error::SAVE FAILED shard ${SHARD} (artifact kept)"; exit 1; }
+          timeout 45 git fetch -q origin ${GITHUB_REF_NAME} && git merge-base --is-ancestor HEAD FETCH_HEAD && echo "SAVE VERIFIED shard ${SHARD}" || { echo "::error::SAVE NOT VERIFIED shard ${SHARD}"; exit 1; }
+
+  merge:
+    needs: [plan, phase1]
+    if: needs.plan.outputs.limit == '0' && needs.plan.outputs.only == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      KIND: explain
+      EXPL_PHASE: merge
+      NSHARDS: ${{ needs.plan.outputs.n }}
+      EXPL_MAX_TOKENS: ${{ needs.plan.outputs.mcap }}
+      EXPL_SHARD_DIR: external_validation/explanations/results/study19_sharded
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Merge (refuses unless every record and job is present exactly once)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          git pull -q origin ${GITHUB_REF_NAME}
+          python ops19/expl19_sharded.py 2>&1 | tee "$EXPL_SHARD_DIR/merge_log_${GITHUB_RUN_ID}.txt"; exit ${PIPESTATUS[0]}
+      - name: Backup artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expl17-merge-run${{ github.run_id }}
+          path: external_validation/explanations/results
+          retention-days: 90
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f external_validation/explanations/results
+          git commit -q -m "Study 19 explanation (sharded) merge: run ${GITHUB_RUN_ID} [skip ci]" || { echo nothing; exit 0; }
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*9)); done
