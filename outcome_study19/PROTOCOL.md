@@ -101,3 +101,23 @@ The original calibration (run 52474356250), the stability results and the ration
 **Disclosure.** API-level measurement of the ANCHOR does not capture complete user-facing page performance (server-side rendering, page assets). Study 19 therefore measures the frontend's API-serving path, not full page delivery. Study 17's Online Boutique measured rendered pages and Sock Shop measured a JSON endpoint.
 
 **Stop rule.** If the selected route fails V1–V5, or the stability check again indicates instability, the failure is reported and a decision awaited. The testbed is not modified repeatedly.
+
+## Amendment S19-A6 (30 Dec 2026, 09:51 IST; author-approved 09:50 IST; operational; before any Study 19 remediation-accuracy or comparator result was accessed)
+1. Scope: one final retry round of the outstanding Study 19 GPT comparator decisions (B5-AD-GPT, B6-AD-GPT, B6-14E-AD-GPT,
+   B5-ADR-GPT). Sole objective: improve comparator coverage (currently 461/656 = 70.3% complete; 29.7% incomplete). It is
+   not an attempt to change AAF's relative performance.
+2. Consistency with the registered protocol: the Study 17 stopping criterion, applied to Study 19 by reference
+   (REGISTRATION section 4, "Execution operations"), allows at most two retry rounds. This is retry round 2 of 2, the final one.
+   It supersedes, for this single retry only, the author's instruction of 08:19 IST (one round only) and the closure of
+   the GPT comparator arms recorded at 08:24 IST.
+3. Execution, identical to the first run and round 1: frozen outcome-decisions17-gpt.yml and decide17.py (KIND=gpt), same
+   model (gpt-5.6-luna), prompts, reasoning settings, parser and tools. The frozen resume logic reruns every key without
+   a completed row (the 195 outstanding: 20 persistent model failures and 175 budget-limited) in its fixed order, the same
+   for all four arms. Completed decisions are not rerun. All earlier rows, failed attempts and logs are preserved.
+4. Budget: additional 1,500 calls / 2,000,000 tokens (cumulative 5,500 / 7,000,000), with trigger caps less the in-flight
+   margin (6 workers x 25K). No automatic increase. Runs only after credit confirmation and after the running explanation
+   evaluation ends (one paid run at a time).
+5. Final stopping criterion: the resulting coverage is accepted whatever the recovery rate or the remaining failures. No
+   further retry or diagnostic run. The GPT comparator executions are then permanently closed.
+6. Unchanged: design, hypotheses, comparators, oracles, statistics; injection and explanation evaluations are not reopened.
+   All comparative accuracy stays blinded until the Qwen execution is complete and the registered completeness checks pass.
