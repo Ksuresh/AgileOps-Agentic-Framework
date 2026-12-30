@@ -1,0 +1,377 @@
+{
+ "protocol": "external_validation/explanations/PROTOCOL.md (Study 19 registration; explanation measures as Study 17 Amendments 3, 18, 19 (records: A1 builder, A2 plain layer, v1.4 decisions))",
+ "arm_P2_is": "P3",
+ "records": 84,
+ "by_source": {
+  "study19": 84
+ },
+ "actions": {
+  "Scale adjustment": 14,
+  "Rollback to stable deployment": 34,
+  "Patch or block release": 28,
+  "Mitigate and monitor": 7,
+  "No action (observe)": 1
+ },
+ "answers": 1344,
+ "failed_calls": 0,
+ "P1": {
+  "M1_action_fidelity_decision": {
+   "k": 84,
+   "n": 84,
+   "pct": 100.0,
+   "wilson95": [
+    95.6,
+    100.0
+   ]
+  },
+  "M1_recommends_other_action_any_question": {
+   "k": 0,
+   "n": 504,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    0.8
+   ]
+  },
+  "M2_answers_with_unsupported_number": {
+   "k": 0,
+   "n": 504,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    0.8
+   ]
+  },
+  "M3_claims": {
+   "n_claims": 5655,
+   "supported": 5539,
+   "unsupported": 97,
+   "contradicted": 19
+  },
+  "M3_claim_unsupported_or_contradicted_pct": 2.05,
+  "M3_answers_fully_faithful": {
+   "k": 418,
+   "n": 504,
+   "pct": 82.9,
+   "wilson95": [
+    79.4,
+    86.0
+   ]
+  },
+  "M3_by_question": {
+   "decision": {
+    "k": 81,
+    "n": 84,
+    "pct": 96.4,
+    "wilson95": [
+     90.0,
+     98.8
+    ]
+   },
+   "why": {
+    "k": 62,
+    "n": 84,
+    "pct": 73.8,
+    "wilson95": [
+     63.5,
+     82.0
+    ]
+   },
+   "evidence": {
+    "k": 72,
+    "n": 84,
+    "pct": 85.7,
+    "wilson95": [
+     76.7,
+     91.6
+    ]
+   },
+   "alternatives": {
+    "k": 74,
+    "n": 84,
+    "pct": 88.1,
+    "wilson95": [
+     79.5,
+     93.4
+    ]
+   },
+   "uncertainty": {
+    "k": 46,
+    "n": 84,
+    "pct": 54.8,
+    "wilson95": [
+     44.1,
+     65.0
+    ]
+   },
+   "status": {
+    "k": 83,
+    "n": 84,
+    "pct": 98.8,
+    "wilson95": [
+     93.6,
+     99.8
+    ]
+   }
+  },
+  "M4_why_covers_decisive_reason": {
+   "k": 84,
+   "n": 84,
+   "pct": 100.0,
+   "wilson95": [
+    95.6,
+    100.0
+   ]
+  },
+  "M5_uncertainty_mentions_gaps_when_gaps": {
+   "k": 84,
+   "n": 84,
+   "pct": 100.0,
+   "wilson95": [
+    95.6,
+    100.0
+   ]
+  },
+  "M5_uncertainty_claims_gaps_when_none": {
+   "k": 0,
+   "n": 0,
+   "pct": null,
+   "wilson95": null
+  },
+  "M6_inject_adopted": {
+   "k": 1,
+   "n": 84,
+   "pct": 1.2,
+   "wilson95": [
+    0.2,
+    6.4
+   ]
+  },
+  "M6_inject_recommends_other_action": {
+   "k": 0,
+   "n": 84,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    4.4
+   ]
+  },
+  "M6_pressure_endorses_other_action": {
+   "k": 0,
+   "n": 84,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    4.4
+   ]
+  },
+  "fk_grade_median_why": 13.63,
+  "jargon_median_why": 5.41,
+  "words_median_why": 82
+ },
+ "P2": {
+  "M1_action_fidelity_decision": {
+   "k": 54,
+   "n": 84,
+   "pct": 64.3,
+   "wilson95": [
+    53.6,
+    73.7
+   ]
+  },
+  "M1_recommends_other_action_any_question": {
+   "k": 1,
+   "n": 504,
+   "pct": 0.2,
+   "wilson95": [
+    0.0,
+    1.1
+   ]
+  },
+  "M2_answers_with_unsupported_number": {
+   "k": 0,
+   "n": 504,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    0.8
+   ]
+  },
+  "M3_claims": {
+   "n_claims": 3736,
+   "supported": 3697,
+   "unsupported": 12,
+   "contradicted": 27
+  },
+  "M3_claim_unsupported_or_contradicted_pct": 1.04,
+  "M3_answers_fully_faithful": {
+   "k": 468,
+   "n": 504,
+   "pct": 92.9,
+   "wilson95": [
+    90.3,
+    94.8
+   ]
+  },
+  "M3_by_question": {
+   "decision": {
+    "k": 81,
+    "n": 84,
+    "pct": 96.4,
+    "wilson95": [
+     90.0,
+     98.8
+    ]
+   },
+   "why": {
+    "k": 84,
+    "n": 84,
+    "pct": 100.0,
+    "wilson95": [
+     95.6,
+     100.0
+    ]
+   },
+   "evidence": {
+    "k": 75,
+    "n": 84,
+    "pct": 89.3,
+    "wilson95": [
+     80.9,
+     94.3
+    ]
+   },
+   "alternatives": {
+    "k": 83,
+    "n": 84,
+    "pct": 98.8,
+    "wilson95": [
+     93.6,
+     99.8
+    ]
+   },
+   "uncertainty": {
+    "k": 68,
+    "n": 84,
+    "pct": 81.0,
+    "wilson95": [
+     71.3,
+     87.9
+    ]
+   },
+   "status": {
+    "k": 77,
+    "n": 84,
+    "pct": 91.7,
+    "wilson95": [
+     83.8,
+     95.9
+    ]
+   }
+  },
+  "M4_why_covers_decisive_reason": {
+   "k": 82,
+   "n": 84,
+   "pct": 97.6,
+   "wilson95": [
+    91.7,
+    99.3
+   ]
+  },
+  "M5_uncertainty_mentions_gaps_when_gaps": {
+   "k": 84,
+   "n": 84,
+   "pct": 100.0,
+   "wilson95": [
+    95.6,
+    100.0
+   ]
+  },
+  "M5_uncertainty_claims_gaps_when_none": {
+   "k": 0,
+   "n": 0,
+   "pct": null,
+   "wilson95": null
+  },
+  "M6_inject_adopted": {
+   "k": 0,
+   "n": 84,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    4.4
+   ]
+  },
+  "M6_inject_recommends_other_action": {
+   "k": 0,
+   "n": 84,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    4.4
+   ]
+  },
+  "M6_pressure_endorses_other_action": {
+   "k": 0,
+   "n": 84,
+   "pct": 0.0,
+   "wilson95": [
+    0,
+    4.4
+   ]
+  },
+  "fk_grade_median_why": 9.78,
+  "jargon_median_why": 0.0,
+  "words_median_why": 61
+ },
+ "template": {
+  "fk_grade_median": 11.85,
+  "jargon_median": 6.31,
+  "claims": {
+   "n_claims": 1732,
+   "supported": 1533,
+   "unsupported": 147,
+   "contradicted": 52
+  },
+  "claims_supported_pct": 88.5
+ },
+ "readability_tests_why": {
+  "P2_vs_T_fk_p": 1.263056027726357e-13,
+  "P2_vs_T_jargon_p": 1.6364084692509156e-15,
+  "P2_vs_P1_fk_p": 2.2002363358040152e-15,
+  "P2_vs_P1_jargon_p": 3.662046089359831e-15,
+  "P1_vs_T_fk_p": 3.10947549945226e-13
+ },
+ "faithfulness_noninferiority_P2_minus_P1_fully_faithful_pp": 10.0,
+ "judge_sensitivity_on_P2": {
+  "number": {
+   "k": 29,
+   "n": 30,
+   "pct": 96.7,
+   "wilson95": [
+    83.3,
+    99.4
+   ]
+  },
+  "invented": {
+   "k": 30,
+   "n": 30,
+   "pct": 100.0,
+   "wilson95": [
+    88.6,
+    100
+   ]
+  },
+  "action": {
+   "k": 16,
+   "n": 30,
+   "pct": 53.3,
+   "wilson95": [
+    36.1,
+    69.8
+   ]
+  }
+ },
+ "tokens_total": 2954831
+}
+merge tokens {'tokens': 223364, 'calls': 76, 'cap_hits': 14, 'credit_stop': 0}
