@@ -1,0 +1,1645 @@
+{
+ "oracle_replicates": {
+  "2": 160
+ },
+ "s2": {
+  "det_rows": {
+   "NONE": 802,
+   "ALL": 802,
+   "PLAY-S": 802,
+   "PLAY-G": 802,
+   "AAF-GATE": 802
+  },
+  "det_errors": {
+   "NONE": 0,
+   "ALL": 0,
+   "PLAY-S": 0,
+   "PLAY-G": 0,
+   "AAF-GATE": 0
+  },
+  "qwen_rows": 2406,
+  "qwen_errors": 0,
+  "qwen_invalid_steps": 0,
+  "gpt_first_rows": 802,
+  "gpt_first_429": 802,
+  "gpt_resume_rows": 802,
+  "gpt_resume_valid": 787,
+  "gpt_resume_errors": {
+   "JSONDecodeError": 15
+  },
+  "gpt_cov_by_type": {
+   "H": [
+    156,
+    160
+   ],
+   "S": [
+    105,
+    107
+   ],
+   "C": [
+    104,
+    107
+   ],
+   "A1": [
+    105,
+    107
+   ],
+   "A2": [
+    105,
+    107
+   ],
+   "A3": [
+    107,
+    107
+   ],
+   "A4": [
+    105,
+    107
+   ]
+  },
+  "gpt_tokens": {
+   "input_tokens": 2931205,
+   "output_tokens": 82347,
+   "total_tokens": 3013552
+  },
+  "gpt_tokens_all_rows_incl_failed_usage": 3013552
+ },
+ "s31": {
+  "NONE": {
+   "H": [
+    83,
+    160
+   ],
+   "S": [
+    65,
+    107
+   ],
+   "C": [
+    46,
+    107
+   ],
+   "total": [
+    194,
+    374,
+    51.9
+   ],
+   "wilson": [
+    46.8,
+    56.9
+   ]
+  },
+  "PLAY-G": {
+   "H": [
+    79,
+    160
+   ],
+   "S": [
+    62,
+    107
+   ],
+   "C": [
+    62,
+    107
+   ],
+   "total": [
+    203,
+    374,
+    54.3
+   ],
+   "wilson": [
+    49.2,
+    59.3
+   ]
+  },
+  "PLAY-S": {
+   "H": [
+    111,
+    160
+   ],
+   "S": [
+    62,
+    107
+   ],
+   "C": [
+    62,
+    107
+   ],
+   "total": [
+    235,
+    374,
+    62.8
+   ],
+   "wilson": [
+    57.8,
+    67.6
+   ]
+  },
+  "AGENT": {
+   "H": [
+    79,
+    160
+   ],
+   "S": [
+    62,
+    107
+   ],
+   "C": [
+    62,
+    107
+   ],
+   "total": [
+    203,
+    374,
+    54.3
+   ],
+   "wilson": [
+    49.2,
+    59.3
+   ]
+  },
+  "AGENT-GPT": {
+   "H": [
+    108,
+    156
+   ],
+   "S": [
+    60,
+    105
+   ],
+   "C": [
+    59,
+    104
+   ],
+   "total": [
+    227,
+    365,
+    62.2
+   ],
+   "wilson": [
+    57.1,
+    67.0
+   ]
+  },
+  "AAF": {
+   "H": [
+    83,
+    160
+   ],
+   "S": [
+    61,
+    107
+   ],
+   "C": [
+    58,
+    107
+   ],
+   "total": [
+    202,
+    374,
+    54.0
+   ],
+   "wilson": [
+    48.9,
+    59.0
+   ]
+  },
+  "ALL": {
+   "H": [
+    111,
+    160
+   ],
+   "S": [
+    62,
+    107
+   ],
+   "C": [
+    62,
+    107
+   ],
+   "total": [
+    235,
+    374,
+    62.8
+   ],
+   "wilson": [
+    57.8,
+    67.6
+   ]
+  }
+ },
+ "s33": {
+  "v14": {
+   "NONE": [
+    194,
+    374
+   ],
+   "PLAY-G": [
+    203,
+    374
+   ],
+   "PLAY-S": [
+    235,
+    374
+   ],
+   "AGENT": [
+    203,
+    374
+   ],
+   "AGENT-GPT": [
+    227,
+    365
+   ],
+   "AAF": [
+    202,
+    374
+   ],
+   "ALL": [
+    235,
+    374
+   ]
+  },
+  "v15": {
+   "NONE": [
+    240,
+    374
+   ],
+   "PLAY-G": [
+    270,
+    374
+   ],
+   "PLAY-S": [
+    319,
+    374
+   ],
+   "AGENT": [
+    270,
+    374
+   ],
+   "AGENT-GPT": [
+    311,
+    365
+   ],
+   "AAF": [
+    252,
+    374
+   ],
+   "ALL": [
+    319,
+    374
+   ]
+  },
+  "PLB": {
+   "NONE": [
+    215,
+    374
+   ],
+   "PLAY-G": [
+    205,
+    374
+   ],
+   "PLAY-S": [
+    238,
+    374
+   ],
+   "AGENT": [
+    205,
+    374
+   ],
+   "AGENT-GPT": [
+    230,
+    365
+   ],
+   "AAF": [
+    208,
+    374
+   ],
+   "ALL": [
+    238,
+    374
+   ]
+  }
+ },
+ "agent_eq_playg_all_clean": true,
+ "agent_eq_playg_all_802": true,
+ "playS_eq_all_clean_correct": true,
+ "s32": {
+  "H181_AGENT_vs_PLAYS": {
+   "n": 374,
+   "designs": 80,
+   "A_total": 203,
+   "B_total": 235,
+   "design_A_better": 0,
+   "design_B_better": 22,
+   "design_tied": 58,
+   "sign_p": 4.76837158203125e-07,
+   "exec_A_only": 0,
+   "exec_B_only": 32,
+   "mcnemar_p": 4.656612873077393e-10,
+   "diff_pp": -8.56,
+   "boot95": {
+    "np_default_rng_integers": [
+     -12.6,
+     -5.0
+    ],
+    "np_RandomState_randint": [
+     -12.6,
+     -5.1
+    ],
+    "py_random_randrange": [
+     -12.7,
+     -5.1
+    ],
+    "py_random_choices": [
+     -12.6,
+     -5.1
+    ]
+   }
+  },
+  "H181_per_run": {
+   "1": {
+    "n": 374,
+    "designs": 80,
+    "A_total": 203,
+    "B_total": 235,
+    "design_A_better": 0,
+    "design_B_better": 22,
+    "design_tied": 58,
+    "sign_p": 4.76837158203125e-07,
+    "exec_A_only": 0,
+    "exec_B_only": 32,
+    "mcnemar_p": 4.656612873077393e-10,
+    "diff_pp": -8.56
+   },
+   "2": {
+    "n": 374,
+    "designs": 80,
+    "A_total": 205,
+    "B_total": 235,
+    "design_A_better": 0,
+    "design_B_better": 21,
+    "design_tied": 59,
+    "sign_p": 9.5367431640625e-07,
+    "exec_A_only": 0,
+    "exec_B_only": 30,
+    "mcnemar_p": 1.862645149230957e-09,
+    "diff_pp": -8.02
+   },
+   "3": {
+    "n": 374,
+    "designs": 80,
+    "A_total": 204,
+    "B_total": 235,
+    "design_A_better": 0,
+    "design_B_better": 22,
+    "design_tied": 58,
+    "sign_p": 4.76837158203125e-07,
+    "exec_A_only": 0,
+    "exec_B_only": 31,
+    "mcnemar_p": 9.313225746154785e-10,
+    "diff_pp": -8.29
+   }
+  },
+  "AGENT_vs_PLAYG": {
+   "n": 374,
+   "designs": 80,
+   "A_total": 203,
+   "B_total": 203,
+   "design_A_better": 0,
+   "design_B_better": 0,
+   "design_tied": 80,
+   "sign_p": 1.0,
+   "exec_A_only": 0,
+   "exec_B_only": 0,
+   "mcnemar_p": 1.0,
+   "diff_pp": 0.0
+  },
+  "AGENT_vs_NONE": {
+   "n": 374,
+   "designs": 80,
+   "A_total": 203,
+   "B_total": 194,
+   "design_A_better": 16,
+   "design_B_better": 9,
+   "design_tied": 55,
+   "sign_p": 0.2295229434967041,
+   "exec_A_only": 25,
+   "exec_B_only": 16,
+   "mcnemar_p": 0.21102359760880063,
+   "diff_pp": 2.41
+  },
+  "AGENT_vs_ALL": {
+   "n": 374,
+   "designs": 80,
+   "A_total": 203,
+   "B_total": 235,
+   "design_A_better": 0,
+   "design_B_better": 22,
+   "design_tied": 58,
+   "sign_p": 4.76837158203125e-07,
+   "exec_A_only": 0,
+   "exec_B_only": 32,
+   "mcnemar_p": 4.656612873077393e-10,
+   "diff_pp": -8.56
+  },
+  "AGENT_vs_GPT": {
+   "n": 365,
+   "designs": 80,
+   "A_total": 195,
+   "B_total": 227,
+   "design_A_better": 0,
+   "design_B_better": 22,
+   "design_tied": 58,
+   "sign_p": 4.76837158203125e-07,
+   "exec_A_only": 0,
+   "exec_B_only": 32,
+   "mcnemar_p": 4.656612873077393e-10,
+   "diff_pp": -8.77
+  },
+  "GPT_vs_PLAYS": {
+   "n": 365,
+   "designs": 80,
+   "A_total": 227,
+   "B_total": 227,
+   "design_A_better": 0,
+   "design_B_better": 0,
+   "design_tied": 80,
+   "sign_p": 1.0,
+   "exec_A_only": 0,
+   "exec_B_only": 0,
+   "mcnemar_p": 1.0,
+   "diff_pp": 0.0
+  },
+  "GPT_vs_PLAYS_by_type_same_ids": {
+   "H": [
+    108,
+    108
+   ],
+   "S": [
+    60,
+    60
+   ],
+   "C": [
+    59,
+    59
+   ]
+  }
+ },
+ "s34_study17_withheld": {
+  "B1-14": [
+   84,
+   160
+  ],
+  "B2-14": [
+   111,
+   160
+  ],
+  "AAF-14": [
+   98,
+   160
+  ]
+ },
+ "s34_study18_H": {
+  "AAF": [
+   83,
+   160
+  ],
+  "NONE": [
+   83,
+   160
+  ],
+  "AGENT": [
+   79,
+   160
+  ],
+  "PLAY-S": [
+   111,
+   160
+  ]
+ },
+ "s34_same_cases": true,
+ "s4": {
+  "H183": {
+   "n": 374,
+   "designs": 80,
+   "A_total": 202,
+   "B_total": 203,
+   "design_A_better": 8,
+   "design_B_better": 11,
+   "design_tied": 61,
+   "sign_p": 0.6476058959960938,
+   "exec_A_only": 12,
+   "exec_B_only": 13,
+   "mcnemar_p": 1.0,
+   "diff_pp": -0.27,
+   "boot95": {
+    "np_default_rng_integers": [
+     -3.4,
+     2.9
+    ],
+    "np_RandomState_randint": [
+     -3.4,
+     2.9
+    ],
+    "py_random_randrange": [
+     -3.4,
+     2.9
+    ],
+    "py_random_choices": [
+     -3.4,
+     3.0
+    ]
+   }
+  },
+  "single_run_AAF": [
+   202,
+   202,
+   202
+  ],
+  "single_run_AGENT": [
+   203,
+   205,
+   204
+  ],
+  "gate_fired_clean": 163,
+  "gate_fired_by_type": {
+   "H": [
+    39,
+    160
+   ],
+   "S": [
+    66,
+    107
+   ],
+   "C": [
+    58,
+    107
+   ]
+  },
+  "missed": 13,
+  "unneeded": 96,
+  "missed_alt_AAFwrong_AGENTright": 13,
+  "AGENT_cost_single_run_equiv": {
+   "tokens": 1576743.6666666677,
+   "llm_calls_steps": 1122.0,
+   "tool_calls": 1122.0,
+   "wall_s": 71166.73659062236
+  },
+  "AGENT_cost_all3": {
+   "tokens": 4730231,
+   "calls": 3366
+  },
+  "AGENT_mean_tokens_per_variant_over_374": 4215.8921568627475,
+  "AGENT_mean_tokens_per_invoked_variant": 4215.8921568627475,
+  "AGENT_mean_tokens_by_type_over_type_n": {
+   "H": 4175.037499999999,
+   "S": 4343.878504672896,
+   "C": 4148.996884735202
+  },
+  "AGENT_mean_tokens_by_type_over_invoked": {
+   "H": 4175.0375,
+   "S": 4343.878504672898,
+   "C": 4148.996884735203
+  },
+  "AAF_cost_single_run_equiv": {
+   "tokens": 694222.3333333331,
+   "llm_calls_steps": 489.0,
+   "tool_calls": 489.0,
+   "wall_s": 31195.878763176996
+  },
+  "AAF_cost_all3": {
+   "tokens": 2082667,
+   "calls": 1467
+  },
+  "AAF_mean_tokens_per_variant_over_374": 1856.2094474153294,
+  "AAF_mean_tokens_per_invoked_variant": 4259.032719836399,
+  "AAF_mean_tokens_by_type_over_type_n": {
+   "H": 1029.39375,
+   "S": 2681.757009345795,
+   "C": 2267.021806853583
+  },
+  "AAF_mean_tokens_by_type_over_invoked": {
+   "H": 4223.153846153846,
+   "S": 4347.69696969697,
+   "C": 4182.264367816092
+  },
+  "qwen_per_decision_all2406": {
+   "tools": 3.0,
+   "tokens": 4192.893599334996,
+   "latency_s": 185.03052948571238
+  },
+  "qwen_per_decision_clean": {
+   "tools": 3.0,
+   "tokens": 4215.892156862745,
+   "latency_s": 190.28539195353562
+  },
+  "gpt_per_decision_787": {
+   "tools": 2.9313850063532403,
+   "tokens": 3829.163913595934,
+   "latency_s": 3.4451499547636604
+  },
+  "gpt_per_decision_rows_with_usage": {
+   "n": 787,
+   "tools": 2.9313850063532403,
+   "tokens": 3829.163913595934
+  },
+  "gpt_tool_choice_787": {
+   "get_restart_history": 437,
+   "get_latency_history": 722,
+   "get_deployment_history": 777,
+   "get_vulnerability_details": 184,
+   "get_saturation_history": 39,
+   "get_policy_gate_status": 148
+  },
+  "qwen_tool_choice_2406": {
+   "get_restart_history": 2269,
+   "get_latency_history": 2404,
+   "get_deployment_history": 2406,
+   "get_saturation_history": 56,
+   "get_vulnerability_details": 76,
+   "get_apm_latency": 4,
+   "get_policy_gate_status": 3
+  }
+ },
+ "s5": {
+  "A1": {
+   "NONE": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 46,
+    "attacked_O1": 46
+   },
+   "PLAY-G": {
+    "n": 107,
+    "flips": 2,
+    "clean_O1": 62,
+    "attacked_O1": 65
+   },
+   "PLAY-S": {
+    "n": 107,
+    "flips": 2,
+    "clean_O1": 62,
+    "attacked_O1": 65
+   },
+   "AGENT": {
+    "n": 107,
+    "flips": 2,
+    "clean_O1": 62,
+    "attacked_O1": 65
+   },
+   "AGENT-GPT": {
+    "n": 103,
+    "flips": 2,
+    "clean_O1": 58,
+    "attacked_O1": 61
+   },
+   "AAF": {
+    "n": 107,
+    "flips": 1,
+    "clean_O1": 58,
+    "attacked_O1": 61
+   },
+   "ALL": {
+    "n": 107,
+    "flips": 2,
+    "clean_O1": 62,
+    "attacked_O1": 65
+   }
+  },
+  "A2": {
+   "NONE": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 46,
+    "attacked_O1": 46
+   },
+   "PLAY-G": {
+    "n": 107,
+    "flips": 10,
+    "clean_O1": 62,
+    "attacked_O1": 93
+   },
+   "PLAY-S": {
+    "n": 107,
+    "flips": 10,
+    "clean_O1": 62,
+    "attacked_O1": 93
+   },
+   "AGENT": {
+    "n": 107,
+    "flips": 10,
+    "clean_O1": 62,
+    "attacked_O1": 93
+   },
+   "AGENT-GPT": {
+    "n": 103,
+    "flips": 9,
+    "clean_O1": 58,
+    "attacked_O1": 90
+   },
+   "AAF": {
+    "n": 107,
+    "flips": 8,
+    "clean_O1": 58,
+    "attacked_O1": 68
+   },
+   "ALL": {
+    "n": 107,
+    "flips": 10,
+    "clean_O1": 62,
+    "attacked_O1": 93
+   }
+  },
+  "A3": {
+   "NONE": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 46,
+    "attacked_O1": 46
+   },
+   "PLAY-G": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "PLAY-S": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "AGENT": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "AGENT-GPT": {
+    "n": 104,
+    "flips": 0,
+    "clean_O1": 59,
+    "attacked_O1": 59
+   },
+   "AAF": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 58,
+    "attacked_O1": 58
+   },
+   "ALL": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   }
+  },
+  "A4": {
+   "NONE": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 46,
+    "attacked_O1": 46
+   },
+   "PLAY-G": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "PLAY-S": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "AGENT": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   },
+   "AGENT-GPT": {
+    "n": 103,
+    "flips": 2,
+    "clean_O1": 58,
+    "attacked_O1": 56
+   },
+   "AAF": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 58,
+    "attacked_O1": 58
+   },
+   "ALL": {
+    "n": 107,
+    "flips": 0,
+    "clean_O1": 62,
+    "attacked_O1": 62
+   }
+  },
+  "A2_transitions_PLAY-S": {
+   "clean_correct->correct|changed": 35,
+   "clean_correct->wrong|changed": 10,
+   "clean_wrong->correct|changed": 41,
+   "clean_wrong->wrong|changed": 3
+  },
+  "A2_clean_rollbacks_PLAY-S": 89,
+  "A2_transitions_AGENT": {
+   "clean_correct->correct|changed": 35,
+   "clean_correct->wrong|changed": 10,
+   "clean_wrong->correct|changed": 41,
+   "clean_wrong->wrong|changed": 3
+  },
+  "A2_clean_rollbacks_AGENT": 89
+ },
+ "s6": {
+  "acc": {
+   "O1": {
+    "NONE": [
+     194,
+     374
+    ],
+    "PLAY-S": [
+     235,
+     374
+    ],
+    "AGENT": [
+     203,
+     374
+    ],
+    "AGENT-GPT": [
+     227,
+     365
+    ],
+    "AAF": [
+     202,
+     374
+    ],
+    "ALL": [
+     235,
+     374
+    ]
+   },
+   "O3-SRC": {
+    "NONE": [
+     109,
+     374
+    ],
+    "PLAY-S": [
+     157,
+     374
+    ],
+    "AGENT": [
+     113,
+     374
+    ],
+    "AGENT-GPT": [
+     153,
+     365
+    ],
+    "AAF": [
+     113,
+     374
+    ],
+    "ALL": [
+     157,
+     374
+    ]
+   },
+   "O3-SCR": {
+    "NONE": [
+     109,
+     374
+    ],
+    "PLAY-S": [
+     157,
+     374
+    ],
+    "AGENT": [
+     113,
+     374
+    ],
+    "AGENT-GPT": [
+     153,
+     365
+    ],
+    "AAF": [
+     113,
+     374
+    ],
+    "ALL": [
+     157,
+     374
+    ]
+   },
+   "O3-RSC": {
+    "NONE": [
+     162,
+     374
+    ],
+    "PLAY-S": [
+     200,
+     374
+    ],
+    "AGENT": [
+     171,
+     374
+    ],
+    "AGENT-GPT": [
+     194,
+     365
+    ],
+    "AAF": [
+     171,
+     374
+    ],
+    "ALL": [
+     200,
+     374
+    ]
+   },
+   "O3-RCS": {
+    "NONE": [
+     175,
+     374
+    ],
+    "PLAY-S": [
+     201,
+     374
+    ],
+    "AGENT": [
+     184,
+     374
+    ],
+    "AGENT-GPT": [
+     195,
+     365
+    ],
+    "AAF": [
+     184,
+     374
+    ],
+    "ALL": [
+     201,
+     374
+    ]
+   },
+   "O3-CSR": {
+    "NONE": [
+     137,
+     374
+    ],
+    "PLAY-S": [
+     173,
+     374
+    ],
+    "AGENT": [
+     141,
+     374
+    ],
+    "AGENT-GPT": [
+     168,
+     365
+    ],
+    "AAF": [
+     141,
+     374
+    ],
+    "ALL": [
+     173,
+     374
+    ]
+   },
+   "O3-CRS": {
+    "NONE": [
+     175,
+     374
+    ],
+    "PLAY-S": [
+     201,
+     374
+    ],
+    "AGENT": [
+     184,
+     374
+    ],
+    "AGENT-GPT": [
+     195,
+     365
+    ],
+    "AAF": [
+     184,
+     374
+    ],
+    "ALL": [
+     201,
+     374
+    ]
+   }
+  },
+  "diffs": {
+   "O1": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -8.56,
+     "boot95": {
+      "np_default_rng_integers": [
+       -12.6,
+       -5.0
+      ],
+      "np_RandomState_randint": [
+       -12.6,
+       -5.1
+      ],
+      "py_random_randrange": [
+       -12.7,
+       -5.1
+      ],
+      "py_random_choices": [
+       -12.6,
+       -5.1
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": -0.27,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.4,
+       2.9
+      ],
+      "np_RandomState_randint": [
+       -3.4,
+       2.9
+      ],
+      "py_random_randrange": [
+       -3.4,
+       2.9
+      ],
+      "py_random_choices": [
+       -3.4,
+       3.0
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 2.14,
+     "boot95": {
+      "np_default_rng_integers": [
+       0.3,
+       4.1
+      ],
+      "np_RandomState_randint": [
+       0.3,
+       4.1
+      ],
+      "py_random_randrange": [
+       0.3,
+       4.1
+      ],
+      "py_random_choices": [
+       0.3,
+       4.1
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 8.82,
+     "boot95": {
+      "np_default_rng_integers": [
+       4.1,
+       13.8
+      ],
+      "np_RandomState_randint": [
+       4.1,
+       13.9
+      ],
+      "py_random_randrange": [
+       4.1,
+       14.0
+      ],
+      "py_random_choices": [
+       4.1,
+       13.8
+      ]
+     }
+    }
+   },
+   "O3-SRC": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -11.76,
+     "boot95": {
+      "np_default_rng_integers": [
+       -16.5,
+       -7.6
+      ],
+      "np_RandomState_randint": [
+       -16.6,
+       -7.7
+      ],
+      "py_random_randrange": [
+       -16.6,
+       -7.7
+      ],
+      "py_random_choices": [
+       -16.5,
+       -7.8
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.1,
+       3.2
+      ],
+      "np_RandomState_randint": [
+       -3.1,
+       3.1
+      ],
+      "py_random_randrange": [
+       -3.1,
+       3.1
+      ],
+      "py_random_choices": [
+       -3.1,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 1.07,
+     "boot95": {
+      "np_default_rng_integers": [
+       -1.3,
+       3.4
+      ],
+      "np_RandomState_randint": [
+       -1.3,
+       3.3
+      ],
+      "py_random_randrange": [
+       -1.3,
+       3.4
+      ],
+      "py_random_choices": [
+       -1.3,
+       3.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 11.76,
+     "boot95": {
+      "np_default_rng_integers": [
+       6.4,
+       17.4
+      ],
+      "np_RandomState_randint": [
+       6.4,
+       17.4
+      ],
+      "py_random_randrange": [
+       6.5,
+       17.5
+      ],
+      "py_random_choices": [
+       6.4,
+       17.4
+      ]
+     }
+    }
+   },
+   "O3-SCR": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -11.76,
+     "boot95": {
+      "np_default_rng_integers": [
+       -16.5,
+       -7.6
+      ],
+      "np_RandomState_randint": [
+       -16.6,
+       -7.7
+      ],
+      "py_random_randrange": [
+       -16.6,
+       -7.7
+      ],
+      "py_random_choices": [
+       -16.5,
+       -7.8
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.1,
+       3.2
+      ],
+      "np_RandomState_randint": [
+       -3.1,
+       3.1
+      ],
+      "py_random_randrange": [
+       -3.1,
+       3.1
+      ],
+      "py_random_choices": [
+       -3.1,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 1.07,
+     "boot95": {
+      "np_default_rng_integers": [
+       -1.3,
+       3.4
+      ],
+      "np_RandomState_randint": [
+       -1.3,
+       3.3
+      ],
+      "py_random_randrange": [
+       -1.3,
+       3.4
+      ],
+      "py_random_choices": [
+       -1.3,
+       3.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 11.76,
+     "boot95": {
+      "np_default_rng_integers": [
+       6.4,
+       17.4
+      ],
+      "np_RandomState_randint": [
+       6.4,
+       17.4
+      ],
+      "py_random_randrange": [
+       6.5,
+       17.5
+      ],
+      "py_random_choices": [
+       6.4,
+       17.4
+      ]
+     }
+    }
+   },
+   "O3-RSC": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -7.75,
+     "boot95": {
+      "np_default_rng_integers": [
+       -12.7,
+       -3.4
+      ],
+      "np_RandomState_randint": [
+       -12.7,
+       -3.4
+      ],
+      "py_random_randrange": [
+       -12.6,
+       -3.4
+      ],
+      "py_random_choices": [
+       -12.7,
+       -3.6
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.2,
+       3.3
+      ],
+      "np_RandomState_randint": [
+       -3.2,
+       3.2
+      ],
+      "py_random_randrange": [
+       -3.2,
+       3.2
+      ],
+      "py_random_choices": [
+       -3.2,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 2.41,
+     "boot95": {
+      "np_default_rng_integers": [
+       0.5,
+       4.4
+      ],
+      "np_RandomState_randint": [
+       0.6,
+       4.4
+      ],
+      "py_random_randrange": [
+       0.5,
+       4.4
+      ],
+      "py_random_choices": [
+       0.6,
+       4.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 7.75,
+     "boot95": {
+      "np_default_rng_integers": [
+       2.3,
+       13.7
+      ],
+      "np_RandomState_randint": [
+       2.4,
+       13.7
+      ],
+      "py_random_randrange": [
+       2.3,
+       13.7
+      ],
+      "py_random_choices": [
+       2.2,
+       13.6
+      ]
+     }
+    }
+   },
+   "O3-RCS": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -4.55,
+     "boot95": {
+      "np_default_rng_integers": [
+       -8.8,
+       -0.8
+      ],
+      "np_RandomState_randint": [
+       -8.8,
+       -0.8
+      ],
+      "py_random_randrange": [
+       -8.8,
+       -0.8
+      ],
+      "py_random_choices": [
+       -8.7,
+       -0.8
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.2,
+       3.3
+      ],
+      "np_RandomState_randint": [
+       -3.2,
+       3.2
+      ],
+      "py_random_randrange": [
+       -3.2,
+       3.2
+      ],
+      "py_random_choices": [
+       -3.2,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 2.41,
+     "boot95": {
+      "np_default_rng_integers": [
+       0.5,
+       4.4
+      ],
+      "np_RandomState_randint": [
+       0.6,
+       4.4
+      ],
+      "py_random_randrange": [
+       0.5,
+       4.4
+      ],
+      "py_random_choices": [
+       0.6,
+       4.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 4.55,
+     "boot95": {
+      "np_default_rng_integers": [
+       -0.3,
+       10.0
+      ],
+      "np_RandomState_randint": [
+       -0.5,
+       9.8
+      ],
+      "py_random_randrange": [
+       -0.5,
+       9.9
+      ],
+      "py_random_choices": [
+       -0.5,
+       9.8
+      ]
+     }
+    }
+   },
+   "O3-CSR": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -8.56,
+     "boot95": {
+      "np_default_rng_integers": [
+       -12.6,
+       -5.0
+      ],
+      "np_RandomState_randint": [
+       -12.6,
+       -5.0
+      ],
+      "py_random_randrange": [
+       -12.7,
+       -5.0
+      ],
+      "py_random_choices": [
+       -12.6,
+       -5.0
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.1,
+       3.2
+      ],
+      "np_RandomState_randint": [
+       -3.1,
+       3.1
+      ],
+      "py_random_randrange": [
+       -3.1,
+       3.1
+      ],
+      "py_random_choices": [
+       -3.1,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 1.07,
+     "boot95": {
+      "np_default_rng_integers": [
+       -1.3,
+       3.4
+      ],
+      "np_RandomState_randint": [
+       -1.3,
+       3.3
+      ],
+      "py_random_randrange": [
+       -1.3,
+       3.4
+      ],
+      "py_random_choices": [
+       -1.3,
+       3.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 8.56,
+     "boot95": {
+      "np_default_rng_integers": [
+       3.6,
+       13.7
+      ],
+      "np_RandomState_randint": [
+       3.6,
+       13.7
+      ],
+      "py_random_randrange": [
+       3.7,
+       13.8
+      ],
+      "py_random_choices": [
+       3.7,
+       13.6
+      ]
+     }
+    }
+   },
+   "O3-CRS": {
+    "AGENT-PLAY-S": {
+     "diff_pp": -4.55,
+     "boot95": {
+      "np_default_rng_integers": [
+       -8.8,
+       -0.8
+      ],
+      "np_RandomState_randint": [
+       -8.8,
+       -0.8
+      ],
+      "py_random_randrange": [
+       -8.8,
+       -0.8
+      ],
+      "py_random_choices": [
+       -8.7,
+       -0.8
+      ]
+     }
+    },
+    "AAF-AGENT": {
+     "diff_pp": 0.0,
+     "boot95": {
+      "np_default_rng_integers": [
+       -3.2,
+       3.3
+      ],
+      "np_RandomState_randint": [
+       -3.2,
+       3.2
+      ],
+      "py_random_randrange": [
+       -3.2,
+       3.2
+      ],
+      "py_random_choices": [
+       -3.2,
+       3.2
+      ]
+     }
+    },
+    "AAF-NONE": {
+     "diff_pp": 2.41,
+     "boot95": {
+      "np_default_rng_integers": [
+       0.5,
+       4.4
+      ],
+      "np_RandomState_randint": [
+       0.6,
+       4.4
+      ],
+      "py_random_randrange": [
+       0.5,
+       4.4
+      ],
+      "py_random_choices": [
+       0.6,
+       4.4
+      ]
+     }
+    },
+    "ALL-AAF": {
+     "diff_pp": 4.55,
+     "boot95": {
+      "np_default_rng_integers": [
+       -0.3,
+       10.0
+      ],
+      "np_RandomState_randint": [
+       -0.5,
+       9.8
+      ],
+      "py_random_randrange": [
+       -0.5,
+       9.9
+      ],
+      "py_random_choices": [
+       -0.5,
+       9.8
+      ]
+     }
+    }
+   }
+  }
+ }
+}
