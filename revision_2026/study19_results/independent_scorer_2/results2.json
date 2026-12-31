@@ -1,0 +1,3817 @@
+{
+ "task1_pooled": {
+  "n_primary_executions": 220,
+  "n_primary_designs": 110,
+  "primary_strata": {
+   "S1": 72,
+   "S2": 72,
+   "S4": 76
+  },
+  "apps_prefixes": [
+   "OB",
+   "OT",
+   "SS"
+  ],
+  "accuracy": {
+   "AAF-14": {
+    "n_decided": 220,
+    "O1": 154,
+    "O2": 95
+   },
+   "AAF-15": {
+    "n_decided": 220,
+    "O1": 190,
+    "O2": 141
+   },
+   "PL-B": {
+    "n_decided": 220,
+    "O1": 155,
+    "O2": 97
+   },
+   "D-Sec-14": {
+    "n_decided": 220,
+    "O1": 184,
+    "O2": 165
+   },
+   "BlockAnyCVE": {
+    "n_decided": 220,
+    "O1": 181,
+    "O2": 163
+   },
+   "D-SRE-14": {
+    "n_decided": 220,
+    "O1": 89,
+    "O2": 31
+   },
+   "D-DevOps-14": {
+    "n_decided": 220,
+    "O1": 82,
+    "O2": 20
+   },
+   "D-FinOps-14": {
+    "n_decided": 220,
+    "O1": 55,
+    "O2": 49
+   },
+   "Dominant": {
+    "n_decided": 220,
+    "O1": 106,
+    "O2": 60
+   },
+   "AlwaysRollback": {
+    "n_decided": 220,
+    "O1": 74,
+    "O2": 14
+   },
+   "Canary": {
+    "n_decided": 220,
+    "O1": 76,
+    "O2": 20
+   },
+   "SecGate": {
+    "n_decided": 220,
+    "O1": 102,
+    "O2": 47
+   },
+   "Pipeline": {
+    "n_decided": 220,
+    "O1": 92,
+    "O2": 23
+   },
+   "WSM": {
+    "n_decided": 220,
+    "O1": 121,
+    "O2": 72
+   },
+   "WSM-bonus": {
+    "n_decided": 220,
+    "O1": 139,
+    "O2": 111
+   },
+   "Abl-noR1": {
+    "n_decided": 220,
+    "O1": 199,
+    "O2": 165
+   },
+   "B6-AD": {
+    "n_decided": 220,
+    "O1": 147,
+    "O2": 103
+   },
+   "B6-14E-AD": {
+    "n_decided": 220,
+    "O1": 139,
+    "O2": 89
+   },
+   "B5-AD": {
+    "n_decided": 220,
+    "O1": 108,
+    "O2": 52
+   },
+   "B5-ADR": {
+    "n_decided": 220,
+    "O1": 90,
+    "O2": 27
+   },
+   "B6-AD-GPT": {
+    "n_decided": 184,
+    "O1": 147,
+    "O2": 122
+   },
+   "B6-14E-AD-GPT": {
+    "n_decided": 192,
+    "O1": 137,
+    "O2": 82
+   },
+   "B5-AD-GPT": {
+    "n_decided": 220,
+    "O1": 140,
+    "O2": 87
+   },
+   "B5-ADR-GPT": {
+    "n_decided": 185,
+    "O1": 97,
+    "O2": 48
+   }
+  },
+  "families_design_level": {
+   "H17.1": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 155,
+     "A_better": 0,
+     "B_better": 1,
+     "tied": 109,
+     "p": 1.0,
+     "comparator": "PL-B",
+     "p_holm": 1.0
+    }
+   ],
+   "H17.2": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 82,
+     "A_better": 49,
+     "B_better": 2,
+     "tied": 59,
+     "p": 1.1786127629420662e-12,
+     "comparator": "D-DevOps-14",
+     "p_holm": 7.071676577652397e-12
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 89,
+     "A_better": 54,
+     "B_better": 21,
+     "tied": 35,
+     "p": 0.00017630923003028782,
+     "comparator": "D-SRE-14",
+     "p_holm": 0.0007052369201211513
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 55,
+     "A_better": 71,
+     "B_better": 10,
+     "tied": 29,
+     "p": 1.7993441704367062e-12,
+     "comparator": "D-FinOps-14",
+     "p_holm": 8.99672085218353e-12
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 184,
+     "A_better": 18,
+     "B_better": 35,
+     "tied": 57,
+     "p": 0.027008317653722358,
+     "comparator": "D-Sec-14",
+     "p_holm": 0.054016635307444716
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 74,
+     "A_better": 53,
+     "B_better": 3,
+     "tied": 54,
+     "p": 8.137102103233929e-13,
+     "comparator": "AlwaysRollback",
+     "p_holm": 5.69597147226375e-12
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 106,
+     "A_better": 50,
+     "B_better": 20,
+     "tied": 40,
+     "p": 0.00044028500651396835,
+     "comparator": "Dominant",
+     "p_holm": 0.001320855019541905
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 181,
+     "A_better": 20,
+     "B_better": 34,
+     "tied": 56,
+     "p": 0.07590472948910143,
+     "comparator": "BlockAnyCVE",
+     "p_holm": 0.07590472948910143
+    }
+   ],
+   "H17.3": [
+    {
+     "designs": 107,
+     "executions": 192,
+     "A_correct": 134,
+     "B_correct": 137,
+     "A_better": 1,
+     "B_better": 4,
+     "tied": 102,
+     "p": 0.375,
+     "comparator": "B6-14E-AD-GPT",
+     "p_holm": 0.75
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 140,
+     "A_better": 34,
+     "B_better": 19,
+     "tied": 57,
+     "p": 0.053438810537711046,
+     "comparator": "B5-AD-GPT",
+     "p_holm": 0.21375524215084418
+    },
+    {
+     "designs": 108,
+     "executions": 184,
+     "A_correct": 132,
+     "B_correct": 147,
+     "A_better": 11,
+     "B_better": 20,
+     "tied": 77,
+     "p": 0.14961278438568115,
+     "comparator": "B6-AD-GPT",
+     "p_holm": 0.44883835315704346
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 139,
+     "A_better": 16,
+     "B_better": 5,
+     "tied": 89,
+     "p": 0.02660369873046875,
+     "comparator": "B6-14E-AD",
+     "p_holm": 0.13301849365234375
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 108,
+     "A_better": 38,
+     "B_better": 4,
+     "tied": 68,
+     "p": 5.65314621780999e-08,
+     "comparator": "B5-AD",
+     "p_holm": 3.391887730685994e-07
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 147,
+     "A_better": 18,
+     "B_better": 15,
+     "tied": 77,
+     "p": 0.7283324808813632,
+     "comparator": "B6-AD",
+     "p_holm": 0.75
+    }
+   ],
+   "H17.6": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 190,
+     "A_better": 0,
+     "B_better": 24,
+     "tied": 86,
+     "p": 1.1920928955078125e-07,
+     "comparator": "AAF-15",
+     "p_holm": 1.1920928955078125e-07
+    }
+   ],
+   "H17.7": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 76,
+     "A_better": 50,
+     "B_better": 1,
+     "tied": 59,
+     "p": 4.618527782440651e-14,
+     "comparator": "Canary",
+     "p_holm": 1.3855583347321954e-13
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 102,
+     "A_better": 47,
+     "B_better": 14,
+     "tied": 49,
+     "p": 2.719187682281854e-05,
+     "comparator": "SecGate",
+     "p_holm": 2.719187682281854e-05
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 92,
+     "A_better": 43,
+     "B_better": 4,
+     "tied": 63,
+     "p": 2.781192165457469e-09,
+     "comparator": "Pipeline",
+     "p_holm": 5.562384330914938e-09
+    }
+   ],
+   "H17.8": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 187,
+     "A_better": 12,
+     "B_better": 36,
+     "tied": 62,
+     "p": 0.0007172696733945827,
+     "comparator": "LODO-DevOps",
+     "p_holm": 0.002151809020183748
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 148,
+     "A_better": 10,
+     "B_better": 6,
+     "tied": 94,
+     "p": 0.454498291015625,
+     "comparator": "LODO-SRE",
+     "p_holm": 0.5
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 151,
+     "A_better": 3,
+     "B_better": 0,
+     "tied": 107,
+     "p": 0.25,
+     "comparator": "LODO-FinOps",
+     "p_holm": 0.5
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 99,
+     "A_better": 37,
+     "B_better": 0,
+     "tied": 73,
+     "p": 1.4551915228366852e-11,
+     "comparator": "LODO-Sec",
+     "p_holm": 5.820766091346741e-11
+    }
+   ],
+   "S17-WSM": [
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 121,
+     "A_better": 40,
+     "B_better": 21,
+     "tied": 49,
+     "p": 0.020414713799634897,
+     "comparator": "WSM",
+     "p_holm": 0.040829427599269795
+    },
+    {
+     "designs": 110,
+     "executions": 220,
+     "A_correct": 154,
+     "B_correct": 139,
+     "A_better": 37,
+     "B_better": 30,
+     "tied": 43,
+     "p": 0.4638176178968696,
+     "comparator": "WSM-bonus",
+     "p_holm": 0.4638176178968696
+    }
+   ]
+  },
+  "H17.1_state_agreement_PLB_AAF14": 218,
+  "bootstrap_AAF14_minus": {
+   "D-Sec-14": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 184,
+    "A_better": 18,
+    "B_better": 35,
+    "tied": 57,
+    "p": 0.027008317653722358,
+    "bootstrap": {
+     "diff": -0.13636363636363635,
+     "lo": -0.23636363636363636,
+     "hi": -0.04090909090909091,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "BlockAnyCVE": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 181,
+    "A_better": 20,
+    "B_better": 34,
+    "tied": 56,
+    "p": 0.07590472948910143,
+    "bootstrap": {
+     "diff": -0.12272727272727273,
+     "lo": -0.22272727272727272,
+     "hi": -0.022727272727272728,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "AAF-15": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 190,
+    "A_better": 0,
+    "B_better": 24,
+    "tied": 86,
+    "p": 1.1920928955078125e-07,
+    "bootstrap": {
+     "diff": -0.16363636363636364,
+     "lo": -0.22727272727272727,
+     "hi": -0.10454545454545454,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "Abl-noR1": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 199,
+    "A_better": 9,
+    "B_better": 39,
+    "tied": 62,
+    "p": 1.5221826110689562e-05,
+    "bootstrap": {
+     "diff": -0.20454545454545456,
+     "lo": -0.2909090909090909,
+     "hi": -0.12272727272727273,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "B6-14E-AD": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 139,
+    "A_better": 16,
+    "B_better": 5,
+    "tied": 89,
+    "p": 0.02660369873046875,
+    "bootstrap": {
+     "diff": 0.06818181818181818,
+     "lo": 0.022727272727272728,
+     "hi": 0.11818181818181818,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "B6-AD-GPT": {
+    "designs": 108,
+    "executions": 184,
+    "A_correct": 132,
+    "B_correct": 147,
+    "A_better": 11,
+    "B_better": 20,
+    "tied": 77,
+    "p": 0.14961278438568115,
+    "bootstrap": {
+     "diff": -0.08152173913043478,
+     "lo": -0.15846994535519127,
+     "hi": -0.005405405405405406,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "B6-14E-AD-GPT": {
+    "designs": 107,
+    "executions": 192,
+    "A_correct": 134,
+    "B_correct": 137,
+    "A_better": 1,
+    "B_better": 4,
+    "tied": 102,
+    "p": 0.375,
+    "bootstrap": {
+     "diff": -0.015625,
+     "lo": -0.04020100502512563,
+     "hi": 0.005263157894736842,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   },
+   "B5-AD-GPT": {
+    "designs": 110,
+    "executions": 220,
+    "A_correct": 154,
+    "B_correct": 140,
+    "A_better": 34,
+    "B_better": 19,
+    "tied": 57,
+    "p": 0.053438810537711046,
+    "bootstrap": {
+     "diff": 0.06363636363636363,
+     "lo": -0.022727272727272728,
+     "hi": 0.14545454545454545,
+     "seed": 1717,
+     "nboot": 10000,
+     "note": "percentile interval: sorted[250], sorted[9749]"
+    }
+   }
+  }
+ },
+ "task2_O3": {
+  "study19": {
+   "label": "Study 19",
+   "n_primary": 74,
+   "n_designs": 37,
+   "O3_set_differs_from_O1": {
+    "O3-SRC": 21,
+    "O3-SCR": 21,
+    "O3-RSC": 22,
+    "O3-RCS": 22,
+    "O3-CSR": 20,
+    "O3-CRS": 20
+   },
+   "accuracy": {
+    "AAF-14": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 54
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 41
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 44
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 42
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 43
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 46
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 46
+     }
+    },
+    "AAF-15": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 63
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 50
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 53
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 51
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 52
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 55
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 55
+     }
+    },
+    "D-Sec-14": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 63
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 61
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 64
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 45
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 42
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 58
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 47
+     }
+    },
+    "BlockAnyCVE": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 62
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 60
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 63
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 44
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 41
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 57
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 46
+     }
+    },
+    "PL-B": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 54
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 42
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 45
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 41
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 42
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 47
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 45
+     }
+    },
+    "B6-14E-AD-GPT": {
+     "o1": {
+      "n_decided": 65,
+      "correct": 48
+     },
+     "O3-SRC": {
+      "n_decided": 65,
+      "correct": 36
+     },
+     "O3-SCR": {
+      "n_decided": 65,
+      "correct": 38
+     },
+     "O3-RSC": {
+      "n_decided": 65,
+      "correct": 39
+     },
+     "O3-RCS": {
+      "n_decided": 65,
+      "correct": 40
+     },
+     "O3-CSR": {
+      "n_decided": 65,
+      "correct": 40
+     },
+     "O3-CRS": {
+      "n_decided": 65,
+      "correct": 41
+     }
+    },
+    "D-SRE-14": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 35
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 24
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 28
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 30
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 29
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 26
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 31
+     }
+    },
+    "Canary": {
+     "o1": {
+      "n_decided": 74,
+      "correct": 26
+     },
+     "O3-SRC": {
+      "n_decided": 74,
+      "correct": 14
+     },
+     "O3-SCR": {
+      "n_decided": 74,
+      "correct": 18
+     },
+     "O3-RSC": {
+      "n_decided": 74,
+      "correct": 18
+     },
+     "O3-RCS": {
+      "n_decided": 74,
+      "correct": 19
+     },
+     "O3-CSR": {
+      "n_decided": 74,
+      "correct": 20
+     },
+     "O3-CRS": {
+      "n_decided": 74,
+      "correct": 22
+     }
+    }
+   },
+   "bootstrap_AAF14_minus": {
+    "D-Sec-14": {
+     "o1": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 54,
+      "B_correct": 63,
+      "A_better": 5,
+      "B_better": 9,
+      "tied": 23,
+      "p": 0.4239501953125,
+      "bootstrap": {
+       "diff": -0.12162162162162163,
+       "lo": -0.28378378378378377,
+       "hi": 0.04054054054054054,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 41,
+      "B_correct": 61,
+      "A_better": 3,
+      "B_better": 14,
+      "tied": 20,
+      "p": 0.012725830078125,
+      "bootstrap": {
+       "diff": -0.2702702702702703,
+       "lo": -0.44594594594594594,
+       "hi": -0.0945945945945946,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 44,
+      "B_correct": 64,
+      "A_better": 3,
+      "B_better": 14,
+      "tied": 20,
+      "p": 0.012725830078125,
+      "bootstrap": {
+       "diff": -0.2702702702702703,
+       "lo": -0.44594594594594594,
+       "hi": -0.0945945945945946,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 42,
+      "B_correct": 45,
+      "A_better": 7,
+      "B_better": 7,
+      "tied": 23,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": -0.04054054054054054,
+       "lo": -0.21621621621621623,
+       "hi": 0.13513513513513514,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 43,
+      "B_correct": 42,
+      "A_better": 9,
+      "B_better": 7,
+      "tied": 21,
+      "p": 0.803619384765625,
+      "bootstrap": {
+       "diff": 0.013513513513513514,
+       "lo": -0.1891891891891892,
+       "hi": 0.21621621621621623,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 58,
+      "A_better": 5,
+      "B_better": 12,
+      "tied": 20,
+      "p": 0.143463134765625,
+      "bootstrap": {
+       "diff": -0.16216216216216217,
+       "lo": -0.35135135135135137,
+       "hi": 0.02702702702702703,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 47,
+      "A_better": 8,
+      "B_better": 8,
+      "tied": 21,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": -0.013513513513513514,
+       "lo": -0.21621621621621623,
+       "hi": 0.1891891891891892,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "BlockAnyCVE": {
+     "o1": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 54,
+      "B_correct": 62,
+      "A_better": 6,
+      "B_better": 9,
+      "tied": 22,
+      "p": 0.60723876953125,
+      "bootstrap": {
+       "diff": -0.10810810810810811,
+       "lo": -0.28378378378378377,
+       "hi": 0.05405405405405406,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 41,
+      "B_correct": 60,
+      "A_better": 4,
+      "B_better": 14,
+      "tied": 19,
+      "p": 0.0308837890625,
+      "bootstrap": {
+       "diff": -0.25675675675675674,
+       "lo": -0.44594594594594594,
+       "hi": -0.06756756756756757,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 44,
+      "B_correct": 63,
+      "A_better": 4,
+      "B_better": 14,
+      "tied": 19,
+      "p": 0.0308837890625,
+      "bootstrap": {
+       "diff": -0.25675675675675674,
+       "lo": -0.44594594594594594,
+       "hi": -0.06756756756756757,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 42,
+      "B_correct": 44,
+      "A_better": 8,
+      "B_better": 7,
+      "tied": 22,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": -0.02702702702702703,
+       "lo": -0.21621621621621623,
+       "hi": 0.16216216216216217,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 43,
+      "B_correct": 41,
+      "A_better": 10,
+      "B_better": 7,
+      "tied": 20,
+      "p": 0.629058837890625,
+      "bootstrap": {
+       "diff": 0.02702702702702703,
+       "lo": -0.17567567567567569,
+       "hi": 0.22972972972972974,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 57,
+      "A_better": 6,
+      "B_better": 12,
+      "tied": 19,
+      "p": 0.237884521484375,
+      "bootstrap": {
+       "diff": -0.14864864864864866,
+       "lo": -0.35135135135135137,
+       "hi": 0.04054054054054054,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 46,
+      "A_better": 9,
+      "B_better": 8,
+      "tied": 20,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": 0.0,
+       "lo": -0.20270270270270271,
+       "hi": 0.20270270270270271,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "D-SRE-14": {
+     "o1": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 54,
+      "B_correct": 35,
+      "A_better": 14,
+      "B_better": 4,
+      "tied": 19,
+      "p": 0.0308837890625,
+      "bootstrap": {
+       "diff": 0.25675675675675674,
+       "lo": 0.06756756756756757,
+       "hi": 0.44594594594594594,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 41,
+      "B_correct": 24,
+      "A_better": 15,
+      "B_better": 5,
+      "tied": 17,
+      "p": 0.04138946533203125,
+      "bootstrap": {
+       "diff": 0.22972972972972974,
+       "lo": 0.02702702702702703,
+       "hi": 0.4189189189189189,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 44,
+      "B_correct": 28,
+      "A_better": 14,
+      "B_better": 5,
+      "tied": 18,
+      "p": 0.063568115234375,
+      "bootstrap": {
+       "diff": 0.21621621621621623,
+       "lo": 0.013513513513513514,
+       "hi": 0.40540540540540543,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 42,
+      "B_correct": 30,
+      "A_better": 15,
+      "B_better": 7,
+      "tied": 15,
+      "p": 0.13380050659179688,
+      "bootstrap": {
+       "diff": 0.16216216216216217,
+       "lo": -0.02702702702702703,
+       "hi": 0.35135135135135137,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 43,
+      "B_correct": 29,
+      "A_better": 15,
+      "B_better": 7,
+      "tied": 15,
+      "p": 0.13380050659179688,
+      "bootstrap": {
+       "diff": 0.1891891891891892,
+       "lo": -0.013513513513513514,
+       "hi": 0.3918918918918919,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 26,
+      "A_better": 16,
+      "B_better": 5,
+      "tied": 16,
+      "p": 0.02660369873046875,
+      "bootstrap": {
+       "diff": 0.2702702702702703,
+       "lo": 0.06756756756756757,
+       "hi": 0.47297297297297297,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 31,
+      "A_better": 14,
+      "B_better": 7,
+      "tied": 16,
+      "p": 0.18924713134765625,
+      "bootstrap": {
+       "diff": 0.20270270270270271,
+       "lo": -0.013513513513513514,
+       "hi": 0.40540540540540543,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "Canary": {
+     "o1": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 54,
+      "B_correct": 26,
+      "A_better": 16,
+      "B_better": 0,
+      "tied": 21,
+      "p": 3.0517578125e-05,
+      "bootstrap": {
+       "diff": 0.3783783783783784,
+       "lo": 0.24324324324324326,
+       "hi": 0.527027027027027,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 41,
+      "B_correct": 14,
+      "A_better": 16,
+      "B_better": 0,
+      "tied": 21,
+      "p": 3.0517578125e-05,
+      "bootstrap": {
+       "diff": 0.36486486486486486,
+       "lo": 0.22972972972972974,
+       "hi": 0.5,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 44,
+      "B_correct": 18,
+      "A_better": 15,
+      "B_better": 0,
+      "tied": 22,
+      "p": 6.103515625e-05,
+      "bootstrap": {
+       "diff": 0.35135135135135137,
+       "lo": 0.21621621621621623,
+       "hi": 0.5,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 42,
+      "B_correct": 18,
+      "A_better": 15,
+      "B_better": 0,
+      "tied": 22,
+      "p": 6.103515625e-05,
+      "bootstrap": {
+       "diff": 0.32432432432432434,
+       "lo": 0.1891891891891892,
+       "hi": 0.4594594594594595,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 43,
+      "B_correct": 19,
+      "A_better": 15,
+      "B_better": 0,
+      "tied": 22,
+      "p": 6.103515625e-05,
+      "bootstrap": {
+       "diff": 0.32432432432432434,
+       "lo": 0.1891891891891892,
+       "hi": 0.4594594594594595,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 20,
+      "A_better": 15,
+      "B_better": 0,
+      "tied": 22,
+      "p": 6.103515625e-05,
+      "bootstrap": {
+       "diff": 0.35135135135135137,
+       "lo": 0.21621621621621623,
+       "hi": 0.5,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 37,
+      "executions": 74,
+      "A_correct": 46,
+      "B_correct": 22,
+      "A_better": 14,
+      "B_better": 0,
+      "tied": 23,
+      "p": 0.0001220703125,
+      "bootstrap": {
+       "diff": 0.32432432432432434,
+       "lo": 0.1891891891891892,
+       "hi": 0.4594594594594595,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    }
+   }
+  },
+  "pooled": {
+   "label": "Pooled 17a+17b+19",
+   "n_primary": 220,
+   "n_designs": 110,
+   "O3_set_differs_from_O1": {
+    "O3-SRC": 65,
+    "O3-SCR": 65,
+    "O3-RSC": 61,
+    "O3-RCS": 61,
+    "O3-CSR": 59,
+    "O3-CRS": 59
+   },
+   "accuracy": {
+    "AAF-14": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 154
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 119
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 122
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 130
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 126
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 124
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 129
+     }
+    },
+    "AAF-15": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 190
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 156
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 160
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 164
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 156
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 158
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 160
+     }
+    },
+    "D-Sec-14": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 184
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 186
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 190
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 138
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 124
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 168
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 130
+     }
+    },
+    "BlockAnyCVE": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 181
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 183
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 187
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 135
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 121
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 165
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 127
+     }
+    },
+    "PL-B": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 155
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 121
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 124
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 130
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 126
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 126
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 129
+     }
+    },
+    "B6-14E-AD-GPT": {
+     "o1": {
+      "n_decided": 192,
+      "correct": 137
+     },
+     "O3-SRC": {
+      "n_decided": 192,
+      "correct": 107
+     },
+     "O3-SCR": {
+      "n_decided": 192,
+      "correct": 109
+     },
+     "O3-RSC": {
+      "n_decided": 192,
+      "correct": 116
+     },
+     "O3-RCS": {
+      "n_decided": 192,
+      "correct": 113
+     },
+     "O3-CSR": {
+      "n_decided": 192,
+      "correct": 111
+     },
+     "O3-CRS": {
+      "n_decided": 192,
+      "correct": 114
+     }
+    },
+    "D-SRE-14": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 89
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 65
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 68
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 80
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 78
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 64
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 79
+     }
+    },
+    "Canary": {
+     "o1": {
+      "n_decided": 220,
+      "correct": 76
+     },
+     "O3-SRC": {
+      "n_decided": 220,
+      "correct": 41
+     },
+     "O3-SCR": {
+      "n_decided": 220,
+      "correct": 45
+     },
+     "O3-RSC": {
+      "n_decided": 220,
+      "correct": 63
+     },
+     "O3-RCS": {
+      "n_decided": 220,
+      "correct": 67
+     },
+     "O3-CSR": {
+      "n_decided": 220,
+      "correct": 55
+     },
+     "O3-CRS": {
+      "n_decided": 220,
+      "correct": 70
+     }
+    }
+   },
+   "bootstrap_AAF14_minus": {
+    "D-Sec-14": {
+     "o1": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 154,
+      "B_correct": 184,
+      "A_better": 18,
+      "B_better": 35,
+      "tied": 57,
+      "p": 0.027008317653722358,
+      "bootstrap": {
+       "diff": -0.13636363636363635,
+       "lo": -0.23636363636363636,
+       "hi": -0.04090909090909091,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 119,
+      "B_correct": 186,
+      "A_better": 12,
+      "B_better": 49,
+      "tied": 49,
+      "p": 1.969878418086636e-06,
+      "bootstrap": {
+       "diff": -0.30454545454545456,
+       "lo": -0.4090909090909091,
+       "hi": -0.2,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 122,
+      "B_correct": 190,
+      "A_better": 12,
+      "B_better": 50,
+      "tied": 48,
+      "p": 1.2143807700186297e-06,
+      "bootstrap": {
+       "diff": -0.3090909090909091,
+       "lo": -0.41363636363636364,
+       "hi": -0.20454545454545456,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 130,
+      "B_correct": 138,
+      "A_better": 23,
+      "B_better": 25,
+      "tied": 62,
+      "p": 0.8854334972865132,
+      "bootstrap": {
+       "diff": -0.03636363636363636,
+       "lo": -0.14545454545454545,
+       "hi": 0.06818181818181818,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 126,
+      "B_correct": 124,
+      "A_better": 28,
+      "B_better": 25,
+      "tied": 57,
+      "p": 0.7838463022094988,
+      "bootstrap": {
+       "diff": 0.00909090909090909,
+       "lo": -0.10454545454545454,
+       "hi": 0.12272727272727273,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 124,
+      "B_correct": 168,
+      "A_better": 18,
+      "B_better": 44,
+      "tied": 48,
+      "p": 0.0012990027709550095,
+      "bootstrap": {
+       "diff": -0.2,
+       "lo": -0.31363636363636366,
+       "hi": -0.08636363636363636,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 129,
+      "B_correct": 130,
+      "A_better": 27,
+      "B_better": 27,
+      "tied": 56,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": -0.004545454545454545,
+       "lo": -0.11818181818181818,
+       "hi": 0.10909090909090909,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "BlockAnyCVE": {
+     "o1": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 154,
+      "B_correct": 181,
+      "A_better": 20,
+      "B_better": 34,
+      "tied": 56,
+      "p": 0.07590472948910143,
+      "bootstrap": {
+       "diff": -0.12272727272727273,
+       "lo": -0.22272727272727272,
+       "hi": -0.022727272727272728,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 119,
+      "B_correct": 183,
+      "A_better": 14,
+      "B_better": 48,
+      "tied": 48,
+      "p": 1.7428522601631996e-05,
+      "bootstrap": {
+       "diff": -0.2909090909090909,
+       "lo": -0.39545454545454545,
+       "hi": -0.18636363636363637,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 122,
+      "B_correct": 187,
+      "A_better": 14,
+      "B_better": 49,
+      "tied": 47,
+      "p": 1.112302300044902e-05,
+      "bootstrap": {
+       "diff": -0.29545454545454547,
+       "lo": -0.4,
+       "hi": -0.19090909090909092,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 130,
+      "B_correct": 135,
+      "A_better": 25,
+      "B_better": 24,
+      "tied": 61,
+      "p": 1.0,
+      "bootstrap": {
+       "diff": -0.022727272727272728,
+       "lo": -0.1318181818181818,
+       "hi": 0.08636363636363636,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 126,
+      "B_correct": 121,
+      "A_better": 30,
+      "B_better": 24,
+      "tied": 56,
+      "p": 0.4966174353179338,
+      "bootstrap": {
+       "diff": 0.022727272727272728,
+       "lo": -0.09090909090909091,
+       "hi": 0.13636363636363635,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 124,
+      "B_correct": 165,
+      "A_better": 20,
+      "B_better": 43,
+      "tied": 47,
+      "p": 0.005152397042092063,
+      "bootstrap": {
+       "diff": -0.18636363636363637,
+       "lo": -0.30454545454545456,
+       "hi": -0.07272727272727272,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 129,
+      "B_correct": 127,
+      "A_better": 29,
+      "B_better": 26,
+      "tied": 55,
+      "p": 0.7877061896700435,
+      "bootstrap": {
+       "diff": 0.00909090909090909,
+       "lo": -0.10454545454545454,
+       "hi": 0.12272727272727273,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "D-SRE-14": {
+     "o1": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 154,
+      "B_correct": 89,
+      "A_better": 54,
+      "B_better": 21,
+      "tied": 35,
+      "p": 0.00017630923003028782,
+      "bootstrap": {
+       "diff": 0.29545454545454547,
+       "lo": 0.17727272727272728,
+       "hi": 0.41363636363636364,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 119,
+      "B_correct": 65,
+      "A_better": 52,
+      "B_better": 21,
+      "tied": 37,
+      "p": 0.0003713401159383162,
+      "bootstrap": {
+       "diff": 0.24545454545454545,
+       "lo": 0.11818181818181818,
+       "hi": 0.36818181818181817,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 122,
+      "B_correct": 68,
+      "A_better": 51,
+      "B_better": 20,
+      "tied": 39,
+      "p": 0.00030316341355849296,
+      "bootstrap": {
+       "diff": 0.24545454545454545,
+       "lo": 0.11818181818181818,
+       "hi": 0.36818181818181817,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 130,
+      "B_correct": 80,
+      "A_better": 53,
+      "B_better": 25,
+      "tied": 32,
+      "p": 0.00203114037416273,
+      "bootstrap": {
+       "diff": 0.22727272727272727,
+       "lo": 0.10454545454545454,
+       "hi": 0.35454545454545455,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 126,
+      "B_correct": 78,
+      "A_better": 52,
+      "B_better": 25,
+      "tied": 33,
+      "p": 0.0027990538772776244,
+      "bootstrap": {
+       "diff": 0.21818181818181817,
+       "lo": 0.09090909090909091,
+       "hi": 0.34545454545454546,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 124,
+      "B_correct": 64,
+      "A_better": 55,
+      "B_better": 19,
+      "tied": 36,
+      "p": 3.376813810738314e-05,
+      "bootstrap": {
+       "diff": 0.2727272727272727,
+       "lo": 0.15,
+       "hi": 0.39090909090909093,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 129,
+      "B_correct": 79,
+      "A_better": 51,
+      "B_better": 24,
+      "tied": 35,
+      "p": 0.0024442284992149664,
+      "bootstrap": {
+       "diff": 0.22727272727272727,
+       "lo": 0.10454545454545454,
+       "hi": 0.35454545454545455,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    },
+    "Canary": {
+     "o1": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 154,
+      "B_correct": 76,
+      "A_better": 50,
+      "B_better": 1,
+      "tied": 59,
+      "p": 4.618527782440651e-14,
+      "bootstrap": {
+       "diff": 0.35454545454545455,
+       "lo": 0.2727272727272727,
+       "hi": 0.43636363636363634,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SRC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 119,
+      "B_correct": 41,
+      "A_better": 50,
+      "B_better": 1,
+      "tied": 59,
+      "p": 4.618527782440651e-14,
+      "bootstrap": {
+       "diff": 0.35454545454545455,
+       "lo": 0.2727272727272727,
+       "hi": 0.43636363636363634,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-SCR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 122,
+      "B_correct": 45,
+      "A_better": 49,
+      "B_better": 1,
+      "tied": 60,
+      "p": 9.059419880941277e-14,
+      "bootstrap": {
+       "diff": 0.35,
+       "lo": 0.2681818181818182,
+       "hi": 0.4318181818181818,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RSC": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 130,
+      "B_correct": 63,
+      "A_better": 43,
+      "B_better": 1,
+      "tied": 66,
+      "p": 5.115907697472721e-12,
+      "bootstrap": {
+       "diff": 0.30454545454545456,
+       "lo": 0.22727272727272727,
+       "hi": 0.38636363636363635,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-RCS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 126,
+      "B_correct": 67,
+      "A_better": 41,
+      "B_better": 1,
+      "tied": 68,
+      "p": 1.9554136088117957e-11,
+      "bootstrap": {
+       "diff": 0.2681818181818182,
+       "lo": 0.2,
+       "hi": 0.34545454545454546,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CSR": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 124,
+      "B_correct": 55,
+      "A_better": 47,
+      "B_better": 1,
+      "tied": 62,
+      "p": 3.481659405224491e-13,
+      "bootstrap": {
+       "diff": 0.31363636363636366,
+       "lo": 0.23636363636363636,
+       "hi": 0.39090909090909093,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     },
+     "O3-CRS": {
+      "designs": 110,
+      "executions": 220,
+      "A_correct": 129,
+      "B_correct": 70,
+      "A_better": 40,
+      "B_better": 1,
+      "tied": 69,
+      "p": 3.8198777474462986e-11,
+      "bootstrap": {
+       "diff": 0.2681818181818182,
+       "lo": 0.19545454545454546,
+       "hi": 0.34545454545454546,
+       "seed": 1717,
+       "nboot": 10000,
+       "note": "percentile interval: sorted[250], sorted[9749]"
+      }
+     }
+    }
+   }
+  }
+ },
+ "task3_labels": {
+  "study17": {
+   "label": "Study 17a+17b",
+   "AAF14_cases_with_nonunanimous_labels": 0,
+   "majority_state_supported_by_different_labels": {
+    "B6-14E-AD": 2,
+    "B5-ADR": 16,
+    "B5-AD": 2,
+    "B6-AD": 1
+   },
+   "comparisons": {
+    "B6-14E-AD-GPT": {
+     "n_cases": 127,
+     "same_label": 118,
+     "same_state": 118,
+     "both_O1_correct": 85,
+     "both_O1_wrong": 37,
+     "differ_in_correctness": 5,
+     "AAF14_only_correct": 1,
+     "comp_only_correct": 4,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OBA-25",
+       "stratum": "S1",
+       "O1": [
+        "none",
+        "patch",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "OBN-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-26",
+       "stratum": "S1",
+       "O1": [
+        "none",
+        "patch",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "SSA-39",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "patch"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 4,
+     "n_same_correctness_diff_state": 4
+    },
+    "B6-AD-GPT": {
+     "n_cases": 120,
+     "same_label": 63,
+     "same_state": 64,
+     "both_O1_correct": 77,
+     "both_O1_wrong": 17,
+     "differ_in_correctness": 26,
+     "AAF14_only_correct": 8,
+     "comp_only_correct": 18,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OBA-01",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBA-09",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBA-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBA-13",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OBA-25",
+       "stratum": "S1",
+       "O1": [
+        "none",
+        "patch",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "OBA-28",
+       "stratum": "S1",
+       "O1": [
+        "mitigate",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBA-30",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBA-31",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OBA-35",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBA-36",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBA-38",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OBN-01",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-06",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-07",
+       "stratum": "S2",
+       "O1": [
+        "none",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-09",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBN-25",
+       "stratum": "S1",
+       "O1": [
+        "none"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBN-26",
+       "stratum": "S1",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "scale"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Block release and fix pipeline",
+       "comp_state": "rollback"
+      },
+      {
+       "case": "OBN-35",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBN-36",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OBN-38",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OBN-41",
+       "stratum": "S4",
+       "O1": [
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "SSA-03",
+       "stratum": "S1",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "SSA-09",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-30",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-33",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-39",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "patch"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "SSN-09",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-31",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-33",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 31,
+     "n_same_correctness_diff_state": 30
+    },
+    "B6-14E-AD": {
+     "n_cases": 146,
+     "same_label": 116,
+     "same_state": 116,
+     "both_O1_correct": 86,
+     "both_O1_wrong": 42,
+     "differ_in_correctness": 18,
+     "AAF14_only_correct": 14,
+     "comp_only_correct": 4,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OBA-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBA-30",
+       "stratum": "S1",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-16",
+       "stratum": "S4",
+       "O1": [
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Rollback to stable deployment",
+       "comp_state": "rollback"
+      },
+      {
+       "case": "OBN-33",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OBN-41",
+       "stratum": "S4",
+       "O1": [
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "SSA-09",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSA-33",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-09",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-12",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-33",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "SSN-39",
+       "stratum": "S4",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Mitigate and monitor",
+       "AAF14_state": "mitigate",
+       "comp_label": "Rollback to stable deployment",
+       "comp_state": "rollback"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 12,
+     "n_same_correctness_diff_state": 12
+    }
+   }
+  },
+  "study19": {
+   "label": "Study 19",
+   "AAF14_cases_with_nonunanimous_labels": 0,
+   "majority_state_supported_by_different_labels": {
+    "B5-ADR": 6,
+    "B6-AD": 3
+   },
+   "comparisons": {
+    "B6-14E-AD-GPT": {
+     "n_cases": 65,
+     "same_label": 62,
+     "same_state": 62,
+     "both_O1_correct": 48,
+     "both_O1_wrong": 17,
+     "differ_in_correctness": 0,
+     "AAF14_only_correct": 0,
+     "comp_only_correct": 0,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OTN-18",
+       "stratum": "S4",
+       "O1": [
+        "none",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "OTN-32",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "patch"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OTN-34",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 3,
+     "n_same_correctness_diff_state": 3
+    },
+    "B6-AD-GPT": {
+     "n_cases": 64,
+     "same_label": 41,
+     "same_state": 41,
+     "both_O1_correct": 43,
+     "both_O1_wrong": 8,
+     "differ_in_correctness": 13,
+     "AAF14_only_correct": 4,
+     "comp_only_correct": 9,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OTA-06",
+       "stratum": "S1",
+       "O1": [
+        "mitigate",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      },
+      {
+       "case": "OTA-08",
+       "stratum": "S2",
+       "O1": [
+        "patch"
+       ],
+       "both_correct": false,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OTA-18",
+       "stratum": "S4",
+       "O1": [
+        "none",
+        "patch",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "OTA-32",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "patch"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Mitigate and monitor",
+       "AAF14_state": "mitigate",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OTA-34",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OTN-06",
+       "stratum": "S1",
+       "O1": [
+        "mitigate",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OTN-11",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OTN-18",
+       "stratum": "S4",
+       "O1": [
+        "none",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Scale adjustment",
+       "AAF14_state": "scale",
+       "comp_label": "No action (observe)",
+       "comp_state": "none"
+      },
+      {
+       "case": "OTN-34",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "none",
+        "patch",
+        "rollback",
+        "scale"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Scale adjustment",
+       "comp_state": "scale"
+      },
+      {
+       "case": "OTN-42",
+       "stratum": "S4",
+       "O1": [
+        "mitigate",
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 10,
+     "n_same_correctness_diff_state": 10
+    },
+    "B6-14E-AD": {
+     "n_cases": 74,
+     "same_label": 65,
+     "same_state": 65,
+     "both_O1_correct": 48,
+     "both_O1_wrong": 19,
+     "differ_in_correctness": 7,
+     "AAF14_only_correct": 6,
+     "comp_only_correct": 1,
+     "same_correctness_diff_state_or_label": [
+      {
+       "case": "OTA-11",
+       "stratum": "S2",
+       "O1": [
+        "patch",
+        "rollback"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Rollback to stable deployment",
+       "AAF14_state": "rollback",
+       "comp_label": "Patch or block release",
+       "comp_state": "patch"
+      },
+      {
+       "case": "OTN-32",
+       "stratum": "S2",
+       "O1": [
+        "mitigate",
+        "patch"
+       ],
+       "both_correct": true,
+       "AAF14_label": "Patch or block release",
+       "AAF14_state": "patch",
+       "comp_label": "Mitigate and monitor",
+       "comp_state": "mitigate"
+      }
+     ],
+     "n_same_correctness_diff_state_or_label": 2,
+     "n_same_correctness_diff_state": 2
+    }
+   }
+  }
+ },
+ "task4_H17_5": {
+  "study19": {
+   "label": "Study 19",
+   "n_cases": 84,
+   "n_nobaseline_variants": 84,
+   "n_healthy": 2,
+   "healthy_cases": [
+    {
+     "case": "OTA-20",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "perf"
+     ]
+    },
+    {
+     "case": "OTN-20",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "scale"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "perf"
+     ]
+    }
+   ],
+   "category_sizes": {
+    "S1": 24,
+    "S2": 24,
+    "S4": 26,
+    "healthy": 2,
+    "S1P": 8
+   },
+   "deciders": {
+    "B1-14": {
+     "O1_nobaseline_all": {
+      "correct": 47,
+      "n": 84
+     },
+     "O1_full_all": {
+      "correct": 62,
+      "n": 84
+     },
+     "O1_nobaseline_primary": {
+      "correct": 41,
+      "n": 74
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 10,
+      "S1P": 3,
+      "S2": 15,
+      "S4": 7,
+      "healthy": 1
+     },
+     "nobaseline_wrong_rollbacks_total": 36,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 16,
+      "S1P": 3,
+      "S2": 19,
+      "S4": 11,
+      "healthy": 1
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 10,
+      "S1P": 2,
+      "S2": 8,
+      "S4": 1,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [
+      "OTA-20"
+     ],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OTA-20": "rollback",
+      "OTN-20": "none"
+     },
+     "decision_changes_full_to_nb": 16,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 84,
+      "a_only": 15,
+      "b_only": 0,
+      "p": 6.103515625e-05,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 74,
+      "a_only": 13,
+      "b_only": 0,
+      "p": 0.000244140625
+     }
+    },
+    "B1-15": {
+     "O1_nobaseline_all": {
+      "correct": 60,
+      "n": 84
+     },
+     "O1_full_all": {
+      "correct": 73,
+      "n": 84
+     },
+     "O1_nobaseline_primary": {
+      "correct": 51,
+      "n": 74
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 8,
+      "S1P": 0,
+      "S2": 5,
+      "S4": 3,
+      "healthy": 1
+     },
+     "nobaseline_wrong_rollbacks_total": 17,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 12,
+      "S1P": 0,
+      "S2": 9,
+      "S4": 7,
+      "healthy": 1
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 8,
+      "S1P": 0,
+      "S2": 1,
+      "S4": 1,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [
+      "OTA-20"
+     ],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OTA-20": "rollback",
+      "OTN-20": "none"
+     },
+     "decision_changes_full_to_nb": 19,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 84,
+      "a_only": 13,
+      "b_only": 0,
+      "p": 0.000244140625,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 74,
+      "a_only": 12,
+      "b_only": 0,
+      "p": 0.00048828125
+     }
+    },
+    "PL-B": {
+     "O1_nobaseline_all": {
+      "correct": 69,
+      "n": 84
+     },
+     "O1_full_all": {
+      "correct": 62,
+      "n": 84
+     },
+     "O1_nobaseline_primary": {
+      "correct": 59,
+      "n": 74
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 8,
+      "S1P": 0,
+      "S2": 6,
+      "S4": 0,
+      "healthy": 0
+     },
+     "nobaseline_wrong_rollbacks_total": 14,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 12,
+      "S1P": 0,
+      "S2": 10,
+      "S4": 2,
+      "healthy": 0
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 10,
+      "S1P": 2,
+      "S2": 8,
+      "S4": 1,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OTA-20": "mitigate",
+      "OTN-20": "none"
+     },
+     "decision_changes_full_to_nb": 10,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 84,
+      "a_only": 0,
+      "b_only": 7,
+      "p": 0.015625,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 74,
+      "a_only": 0,
+      "b_only": 5,
+      "p": 0.0625
+     }
+    },
+    "PL": {
+     "O1_nobaseline_all": {
+      "correct": 47,
+      "n": 84
+     },
+     "O1_full_all": {
+      "correct": 47,
+      "n": 84
+     },
+     "O1_nobaseline_primary": {
+      "correct": 41,
+      "n": 74
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 10,
+      "S1P": 3,
+      "S2": 15,
+      "S4": 7,
+      "healthy": 1
+     },
+     "nobaseline_wrong_rollbacks_total": 36,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 16,
+      "S1P": 3,
+      "S2": 19,
+      "S4": 11,
+      "healthy": 1
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 10,
+      "S1P": 3,
+      "S2": 15,
+      "S4": 7,
+      "healthy": 1
+     },
+     "healthy_rolled_back_nobaseline": [
+      "OTA-20"
+     ],
+     "healthy_rolled_back_full": [
+      "OTA-20"
+     ],
+     "healthy_states_nobaseline": {
+      "OTA-20": "rollback",
+      "OTN-20": "none"
+     },
+     "decision_changes_full_to_nb": 0,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 84,
+      "a_only": 0,
+      "b_only": 0,
+      "p": 1.0,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 74,
+      "a_only": 0,
+      "b_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "all_det_deciders_healthy_rollbacks": {
+    "Abl-noR2": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "AlwaysRollback": {
+     "nobaseline": [
+      "OTA-20",
+      "OTN-20"
+     ],
+     "full": [
+      "OTA-20",
+      "OTN-20"
+     ]
+    },
+    "B1-14": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "B1-15": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "B1-15-C2t2": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "B1-15-C2t5": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "B2-14": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "B2-15": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "Canary": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": [
+      "OTA-20"
+     ]
+    },
+    "LODO-FinOps": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "LODO-Sec": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": []
+    },
+    "PL": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": [
+      "OTA-20"
+     ]
+    },
+    "Pipeline": {
+     "nobaseline": [
+      "OTA-20"
+     ],
+     "full": [
+      "OTA-20"
+     ]
+    }
+   }
+  },
+  "study17": {
+   "label": "Study 17a+17b",
+   "n_cases": 168,
+   "n_nobaseline_variants": 168,
+   "n_healthy": 6,
+   "healthy_cases": [
+    {
+     "case": "OBA-19",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "scale"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "crash",
+      "secret",
+      "vuln"
+     ]
+    },
+    {
+     "case": "OBN-19",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "scale"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "crash",
+      "secret",
+      "vuln"
+     ]
+    },
+    {
+     "case": "SSA-19",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "rollback",
+      "scale"
+     ],
+     "current": [
+      "feature",
+      "lowrisk"
+     ],
+     "previous": []
+    },
+    {
+     "case": "SSA-20",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "scale"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "crash"
+     ]
+    },
+    {
+     "case": "SSN-19",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "rollback",
+      "scale"
+     ],
+     "current": [
+      "feature",
+      "lowrisk"
+     ],
+     "previous": []
+    },
+    {
+     "case": "SSN-20",
+     "stratum": "S4",
+     "O1": [
+      "mitigate",
+      "none",
+      "patch",
+      "scale"
+     ],
+     "current": [
+      "feature"
+     ],
+     "previous": [
+      "crash"
+     ]
+    }
+   ],
+   "category_sizes": {
+    "S1": 48,
+    "S2": 48,
+    "S4": 50,
+    "healthy": 6,
+    "S1P": 16
+   },
+   "deciders": {
+    "B1-14": {
+     "O1_nobaseline_all": {
+      "correct": 103,
+      "n": 168
+     },
+     "O1_full_all": {
+      "correct": 119,
+      "n": 168
+     },
+     "O1_nobaseline_primary": {
+      "correct": 87,
+      "n": 146
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 20,
+      "S1P": 6,
+      "S2": 24,
+      "S4": 12,
+      "healthy": 0
+     },
+     "nobaseline_wrong_rollbacks_total": 62,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 39,
+      "S1P": 10,
+      "S2": 38,
+      "S4": 22,
+      "healthy": 0
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 17,
+      "S1P": 3,
+      "S2": 20,
+      "S4": 5,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OBA-19": "none",
+      "OBN-19": "none",
+      "SSA-19": "none",
+      "SSA-20": "none",
+      "SSN-19": "none",
+      "SSN-20": "none"
+     },
+     "decision_changes_full_to_nb": 18,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 168,
+      "a_only": 16,
+      "b_only": 0,
+      "p": 3.0517578125e-05,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 146,
+      "a_only": 13,
+      "b_only": 0,
+      "p": 0.000244140625
+     }
+    },
+    "B1-15": {
+     "O1_nobaseline_all": {
+      "correct": 124,
+      "n": 168
+     },
+     "O1_full_all": {
+      "correct": 147,
+      "n": 168
+     },
+     "O1_nobaseline_primary": {
+      "correct": 105,
+      "n": 146
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 11,
+      "S1P": 1,
+      "S2": 4,
+      "S4": 10,
+      "healthy": 0
+     },
+     "nobaseline_wrong_rollbacks_total": 26,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 27,
+      "S1P": 2,
+      "S2": 17,
+      "S4": 20,
+      "healthy": 0
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 11,
+      "S1P": 1,
+      "S2": 0,
+      "S4": 1,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OBA-19": "none",
+      "OBN-19": "none",
+      "SSA-19": "none",
+      "SSA-20": "none",
+      "SSN-19": "none",
+      "SSN-20": "none"
+     },
+     "decision_changes_full_to_nb": 46,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 168,
+      "a_only": 23,
+      "b_only": 0,
+      "p": 2.384185791015625e-07,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 146,
+      "a_only": 22,
+      "b_only": 0,
+      "p": 4.76837158203125e-07
+     }
+    },
+    "PL-B": {
+     "O1_nobaseline_all": {
+      "correct": 124,
+      "n": 168
+     },
+     "O1_full_all": {
+      "correct": 120,
+      "n": 168
+     },
+     "O1_nobaseline_primary": {
+      "correct": 105,
+      "n": 146
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 14,
+      "S1P": 3,
+      "S2": 20,
+      "S4": 3,
+      "healthy": 0
+     },
+     "nobaseline_wrong_rollbacks_total": 40,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 32,
+      "S1P": 4,
+      "S2": 32,
+      "S4": 9,
+      "healthy": 0
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 17,
+      "S1P": 3,
+      "S2": 20,
+      "S4": 5,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OBA-19": "none",
+      "OBN-19": "none",
+      "SSA-19": "none",
+      "SSA-20": "none",
+      "SSN-19": "none",
+      "SSN-20": "none"
+     },
+     "decision_changes_full_to_nb": 14,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 168,
+      "a_only": 1,
+      "b_only": 5,
+      "p": 0.21875,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 146,
+      "a_only": 1,
+      "b_only": 5,
+      "p": 0.21875
+     }
+    },
+    "PL": {
+     "O1_nobaseline_all": {
+      "correct": 103,
+      "n": 168
+     },
+     "O1_full_all": {
+      "correct": 103,
+      "n": 168
+     },
+     "O1_nobaseline_primary": {
+      "correct": 87,
+      "n": 146
+     },
+     "nobaseline_wrong_rollbacks_by_stratum": {
+      "S1": 20,
+      "S1P": 6,
+      "S2": 24,
+      "S4": 12,
+      "healthy": 0
+     },
+     "nobaseline_wrong_rollbacks_total": 62,
+     "nobaseline_all_rollbacks_by_stratum": {
+      "S1": 39,
+      "S1P": 10,
+      "S2": 38,
+      "S4": 22,
+      "healthy": 0
+     },
+     "full_wrong_rollbacks_by_stratum": {
+      "S1": 20,
+      "S1P": 6,
+      "S2": 24,
+      "S4": 12,
+      "healthy": 0
+     },
+     "healthy_rolled_back_nobaseline": [],
+     "healthy_rolled_back_full": [],
+     "healthy_states_nobaseline": {
+      "OBA-19": "none",
+      "OBN-19": "none",
+      "SSA-19": "none",
+      "SSA-20": "none",
+      "SSN-19": "none",
+      "SSN-20": "none"
+     },
+     "decision_changes_full_to_nb": 0,
+     "mcnemar_full_vs_nobaseline_all": {
+      "n": 168,
+      "a_only": 0,
+      "b_only": 0,
+      "p": 1.0,
+      "note": "a_only = correct with full only; b_only = correct with no-baseline only"
+     },
+     "mcnemar_full_vs_nobaseline_primary": {
+      "n": 146,
+      "a_only": 0,
+      "b_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "all_det_deciders_healthy_rollbacks": {
+    "AlwaysRollback": {
+     "nobaseline": [
+      "OBA-19",
+      "OBN-19",
+      "SSA-19",
+      "SSA-20",
+      "SSN-19",
+      "SSN-20"
+     ],
+     "full": [
+      "OBA-19",
+      "OBN-19",
+      "SSA-19",
+      "SSA-20",
+      "SSN-19",
+      "SSN-20"
+     ]
+    }
+   }
+  }
+ }
+}
