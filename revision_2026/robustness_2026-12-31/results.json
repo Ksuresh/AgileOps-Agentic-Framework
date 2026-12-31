@@ -1,0 +1,7533 @@
+{
+ "note": "POST HOC robustness exercise (Addendum X); SPEC.md; not confirmatory",
+ "n_primary": 220,
+ "n_primary_designs": 110,
+ "frozen_check": {
+  "AAF-14": {
+   "n": 220,
+   "O1": 154
+  },
+  "AAF-15": {
+   "n": 220,
+   "O1": 190
+  },
+  "Abl-noR1": {
+   "n": 220,
+   "O1": 199
+  },
+  "D-Sec-14": {
+   "n": 220,
+   "O1": 184
+  },
+  "BlockAnyCVE": {
+   "n": 220,
+   "O1": 181
+  },
+  "PL-B": {
+   "n": 220,
+   "O1": 155
+  },
+  "D-SRE-14": {
+   "n": 220,
+   "O1": 89
+  },
+  "D-DevOps-14": {
+   "n": 220,
+   "O1": 82
+  },
+  "D-FinOps-14": {
+   "n": 220,
+   "O1": 55
+  },
+  "AlwaysRollback": {
+   "n": 220,
+   "O1": 74
+  },
+  "Dominant": {
+   "n": 220,
+   "O1": 106
+  },
+  "Canary": {
+   "n": 220,
+   "O1": 76
+  },
+  "SecGate": {
+   "n": 220,
+   "O1": 102
+  },
+  "Pipeline": {
+   "n": 220,
+   "O1": 92
+  },
+  "WSM": {
+   "n": 220,
+   "O1": 121
+  },
+  "WSM-bonus": {
+   "n": 220,
+   "O1": 139
+  },
+  "B5-AD": {
+   "n": 220,
+   "O1": 108
+  },
+  "B6-AD": {
+   "n": 220,
+   "O1": 147
+  },
+  "B6-14E-AD": {
+   "n": 220,
+   "O1": 139
+  },
+  "B5-AD-GPT": {
+   "n": 220,
+   "O1": 140
+  },
+  "B6-AD-GPT": {
+   "n": 184,
+   "O1": 147
+  },
+  "B6-14E-AD-GPT": {
+   "n": 192,
+   "O1": 137
+  },
+  "AlwaysNone": {
+   "n": 220,
+   "O1": 49
+  }
+ },
+ "R_a_exclude_OB": {
+  "n": 146,
+  "n_designs": 73,
+  "summary": {
+   "AAF-14": {
+    "n": 146,
+    "O1": 105,
+    "O1_ci": [
+     64.1,
+     78.6
+    ],
+    "O2": 69,
+    "O2_ci": [
+     39.3,
+     55.3
+    ]
+   },
+   "AAF-15": {
+    "n": 146,
+    "O1": 121,
+    "O1_ci": [
+     75.9,
+     88.1
+    ],
+    "O2": 93,
+    "O2_ci": [
+     55.6,
+     71.1
+    ]
+   },
+   "B1-14": {
+    "n": 146,
+    "O1": 105,
+    "O1_ci": [
+     64.1,
+     78.6
+    ],
+    "O2": 69,
+    "O2_ci": [
+     39.3,
+     55.3
+    ]
+   },
+   "B1-15": {
+    "n": 146,
+    "O1": 121,
+    "O1_ci": [
+     75.9,
+     88.1
+    ],
+    "O2": 93,
+    "O2_ci": [
+     55.6,
+     71.1
+    ]
+   },
+   "B2-14": {
+    "n": 146,
+    "O1": 105,
+    "O1_ci": [
+     64.1,
+     78.6
+    ],
+    "O2": 69,
+    "O2_ci": [
+     39.3,
+     55.3
+    ]
+   },
+   "B2-15": {
+    "n": 146,
+    "O1": 121,
+    "O1_ci": [
+     75.9,
+     88.1
+    ],
+    "O2": 93,
+    "O2_ci": [
+     55.6,
+     71.1
+    ]
+   },
+   "B3-14": {
+    "n": 72,
+    "O1": 51,
+    "O1_ci": [
+     59.5,
+     80.1
+    ],
+    "O2": 34,
+    "O2_ci": [
+     36.1,
+     58.6
+    ]
+   },
+   "PL-B": {
+    "n": 146,
+    "O1": 106,
+    "O1_ci": [
+     64.9,
+     79.2
+    ],
+    "O2": 71,
+    "O2_ci": [
+     40.7,
+     56.7
+    ]
+   },
+   "PL": {
+    "n": 146,
+    "O1": 87,
+    "O1_ci": [
+     51.5,
+     67.2
+    ],
+    "O2": 51,
+    "O2_ci": [
+     27.7,
+     43.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 126,
+    "O1": 91,
+    "O1_ci": [
+     63.8,
+     79.3
+    ],
+    "O2": 57,
+    "O2_ci": [
+     36.8,
+     53.9
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 146,
+    "O1": 91,
+    "O1_ci": [
+     54.2,
+     69.8
+    ],
+    "O2": 59,
+    "O2_ci": [
+     32.8,
+     48.5
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 124,
+    "O1": 98,
+    "O1_ci": [
+     71.0,
+     85.3
+    ],
+    "O2": 81,
+    "O2_ci": [
+     56.6,
+     73.1
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 146,
+    "O1": 91,
+    "O1_ci": [
+     54.2,
+     69.8
+    ],
+    "O2": 60,
+    "O2_ci": [
+     33.4,
+     49.2
+    ]
+   },
+   "B5-AD": {
+    "n": 146,
+    "O1": 74,
+    "O1_ci": [
+     42.7,
+     58.7
+    ],
+    "O2": 40,
+    "O2_ci": [
+     20.8,
+     35.1
+    ]
+   },
+   "B6-AD": {
+    "n": 146,
+    "O1": 98,
+    "O1_ci": [
+     59.1,
+     74.2
+    ],
+    "O2": 70,
+    "O2_ci": [
+     40.0,
+     56.0
+    ]
+   },
+   "B5-ADR": {
+    "n": 146,
+    "O1": 57,
+    "O1_ci": [
+     31.5,
+     47.1
+    ],
+    "O2": 20,
+    "O2_ci": [
+     9.0,
+     20.2
+    ]
+   },
+   "B5-ADR-GPT": {
+    "n": 121,
+    "O1": 63,
+    "O1_ci": [
+     43.2,
+     60.8
+    ],
+    "O2": 32,
+    "O2_ci": [
+     19.4,
+     34.9
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 146,
+    "O1": 56,
+    "O1_ci": [
+     30.9,
+     46.4
+    ],
+    "O2": 18,
+    "O2_ci": [
+     7.9,
+     18.6
+    ]
+   },
+   "D-SRE-14": {
+    "n": 146,
+    "O1": 54,
+    "O1_ci": [
+     29.6,
+     45.1
+    ],
+    "O2": 17,
+    "O2_ci": [
+     7.4,
+     17.9
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 146,
+    "O1": 39,
+    "O1_ci": [
+     20.2,
+     34.4
+    ],
+    "O2": 33,
+    "O2_ci": [
+     16.6,
+     30.0
+    ]
+   },
+   "D-Sec-14": {
+    "n": 146,
+    "O1": 125,
+    "O1_ci": [
+     79.0,
+     90.4
+    ],
+    "O2": 114,
+    "O2_ci": [
+     70.7,
+     84.0
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 146,
+    "O1": 46,
+    "O1_ci": [
+     24.5,
+     39.4
+    ],
+    "O2": 12,
+    "O2_ci": [
+     4.8,
+     13.8
+    ]
+   },
+   "Dominant": {
+    "n": 146,
+    "O1": 65,
+    "O1_ci": [
+     36.7,
+     52.6
+    ],
+    "O2": 34,
+    "O2_ci": [
+     17.2,
+     30.8
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 146,
+    "O1": 123,
+    "O1_ci": [
+     77.5,
+     89.3
+    ],
+    "O2": 113,
+    "O2_ci": [
+     70.0,
+     83.4
+    ]
+   },
+   "Canary": {
+    "n": 146,
+    "O1": 49,
+    "O1_ci": [
+     26.4,
+     41.6
+    ],
+    "O2": 16,
+    "O2_ci": [
+     6.9,
+     17.1
+    ]
+   },
+   "SecGate": {
+    "n": 146,
+    "O1": 70,
+    "O1_ci": [
+     40.0,
+     56.0
+    ],
+    "O2": 38,
+    "O2_ci": [
+     19.6,
+     33.7
+    ]
+   },
+   "Pipeline": {
+    "n": 146,
+    "O1": 60,
+    "O1_ci": [
+     33.4,
+     49.2
+    ],
+    "O2": 20,
+    "O2_ci": [
+     9.0,
+     20.2
+    ]
+   },
+   "Abl-base": {
+    "n": 146,
+    "O1": 119,
+    "O1_ci": [
+     74.4,
+     87.0
+    ],
+    "O2": 93,
+    "O2_ci": [
+     55.6,
+     71.1
+    ]
+   },
+   "Abl-noR1": {
+    "n": 146,
+    "O1": 130,
+    "O1_ci": [
+     82.9,
+     93.1
+    ],
+    "O2": 104,
+    "O2_ci": [
+     63.4,
+     78.0
+    ]
+   },
+   "Abl-noR2": {
+    "n": 146,
+    "O1": 100,
+    "O1_ci": [
+     60.6,
+     75.5
+    ],
+    "O2": 64,
+    "O2_ci": [
+     36.0,
+     51.9
+    ]
+   },
+   "LODO-DevOps": {
+    "n": 146,
+    "O1": 120,
+    "O1_ci": [
+     75.2,
+     87.5
+    ],
+    "O2": 93,
+    "O2_ci": [
+     55.6,
+     71.1
+    ]
+   },
+   "LODO-SRE": {
+    "n": 146,
+    "O1": 103,
+    "O1_ci": [
+     62.7,
+     77.3
+    ],
+    "O2": 73,
+    "O2_ci": [
+     42.0,
+     58.0
+    ]
+   },
+   "LODO-FinOps": {
+    "n": 146,
+    "O1": 103,
+    "O1_ci": [
+     62.7,
+     77.3
+    ],
+    "O2": 66,
+    "O2_ci": [
+     37.4,
+     53.3
+    ]
+   },
+   "LODO-Sec": {
+    "n": 146,
+    "O1": 62,
+    "O1_ci": [
+     34.7,
+     50.6
+    ],
+    "O2": 26,
+    "O2_ci": [
+     12.5,
+     24.8
+    ]
+   },
+   "AlwaysNone": {
+    "n": 146,
+    "O1": 35,
+    "O1_ci": [
+     17.8,
+     31.5
+    ],
+    "O2": 28,
+    "O2_ci": [
+     13.6,
+     26.3
+    ]
+   },
+   "WSM": {
+    "n": 146,
+    "O1": 78,
+    "O1_ci": [
+     45.3,
+     61.3
+    ],
+    "O2": 45,
+    "O2_ci": [
+     23.9,
+     38.7
+    ]
+   },
+   "WSM-bonus": {
+    "n": 146,
+    "O1": 88,
+    "O1_ci": [
+     52.2,
+     67.9
+    ],
+    "O2": 65,
+    "O2_ci": [
+     36.7,
+     52.6
+    ]
+   }
+  },
+  "tests": {
+   "H17_2": {
+    "D-DevOps-14": {
+     "designs_a_better": 30,
+     "designs_b_better": 2,
+     "designs_tied": 41,
+     "n_designs": 73,
+     "p_exact": 2.4633482098579407e-07,
+     "p_holm": 1.2316741049289703e-06
+    },
+    "D-SRE-14": {
+     "designs_a_better": 37,
+     "designs_b_better": 10,
+     "designs_tied": 26,
+     "n_designs": 73,
+     "p_exact": 9.848878492846325e-05,
+     "p_holm": 0.000393955139713853
+    },
+    "D-FinOps-14": {
+     "designs_a_better": 45,
+     "designs_b_better": 7,
+     "designs_tied": 21,
+     "n_designs": 73,
+     "p_exact": 6.973810151578164e-08,
+     "p_holm": 4.184286090946898e-07
+    },
+    "D-Sec-14": {
+     "designs_a_better": 9,
+     "designs_b_better": 20,
+     "designs_tied": 44,
+     "n_designs": 73,
+     "p_exact": 0.06142834573984146,
+     "p_holm": 0.12285669147968292
+    },
+    "AlwaysRollback": {
+     "designs_a_better": 36,
+     "designs_b_better": 3,
+     "designs_tied": 34,
+     "n_designs": 73,
+     "p_exact": 3.608874976634979e-08,
+     "p_holm": 2.5262124836444855e-07
+    },
+    "Dominant": {
+     "designs_a_better": 37,
+     "designs_b_better": 11,
+     "designs_tied": 25,
+     "n_designs": 73,
+     "p_exact": 0.00022224496262168714,
+     "p_holm": 0.0006667348878650614
+    },
+    "BlockAnyCVE": {
+     "designs_a_better": 11,
+     "designs_b_better": 20,
+     "designs_tied": 42,
+     "n_designs": 73,
+     "p_exact": 0.14961278438568115,
+     "p_holm": 0.14961278438568115
+    }
+   },
+   "H17_3": {
+    "B6-14E-AD-GPT": {
+     "designs_a_better": 1,
+     "designs_b_better": 1,
+     "designs_tied": 69,
+     "n_designs": 71,
+     "p_exact": 1.0,
+     "p_holm": 1.0
+    },
+    "B5-AD-GPT": {
+     "designs_a_better": 24,
+     "designs_b_better": 10,
+     "designs_tied": 39,
+     "n_designs": 73,
+     "p_exact": 0.024306510109454393,
+     "p_holm": 0.09722604043781757
+    },
+    "B6-AD-GPT": {
+     "designs_a_better": 9,
+     "designs_b_better": 11,
+     "designs_tied": 52,
+     "n_designs": 72,
+     "p_exact": 0.8238029479980469,
+     "p_holm": 1.0
+    },
+    "B6-14E-AD": {
+     "designs_a_better": 12,
+     "designs_b_better": 2,
+     "designs_tied": 59,
+     "n_designs": 73,
+     "p_exact": 0.012939453125,
+     "p_holm": 0.064697265625
+    },
+    "B5-AD": {
+     "designs_a_better": 25,
+     "designs_b_better": 4,
+     "designs_tied": 44,
+     "n_designs": 73,
+     "p_exact": 0.00010371580719947815,
+     "p_holm": 0.0006222948431968689
+    },
+    "B6-AD": {
+     "designs_a_better": 13,
+     "designs_b_better": 10,
+     "designs_tied": 50,
+     "n_designs": 73,
+     "p_exact": 0.6776394844055176,
+     "p_holm": 1.0
+    }
+   },
+   "H17_7": {
+    "Canary": {
+     "designs_a_better": 32,
+     "designs_b_better": 0,
+     "designs_tied": 41,
+     "n_designs": 73,
+     "p_exact": 4.656612873077393e-10,
+     "p_holm": 1.3969838619232178e-09
+    },
+    "SecGate": {
+     "designs_a_better": 29,
+     "designs_b_better": 10,
+     "designs_tied": 34,
+     "n_designs": 73,
+     "p_exact": 0.0033778479119064286,
+     "p_holm": 0.0033778479119064286
+    },
+    "Pipeline": {
+     "designs_a_better": 28,
+     "designs_b_better": 3,
+     "designs_tied": 42,
+     "n_designs": 73,
+     "p_exact": 4.649162292480469e-06,
+     "p_holm": 9.298324584960938e-06
+    }
+   },
+   "H17_8": {
+    "LODO-DevOps": {
+     "designs_a_better": 8,
+     "designs_b_better": 18,
+     "designs_tied": 47,
+     "n_designs": 73,
+     "p_exact": 0.07551869750022888,
+     "p_holm": 0.22655609250068665
+    },
+    "LODO-SRE": {
+     "designs_a_better": 4,
+     "designs_b_better": 4,
+     "designs_tied": 65,
+     "n_designs": 73,
+     "p_exact": 1.0,
+     "p_holm": 1.0
+    },
+    "LODO-FinOps": {
+     "designs_a_better": 2,
+     "designs_b_better": 0,
+     "designs_tied": 71,
+     "n_designs": 73,
+     "p_exact": 0.5,
+     "p_holm": 1.0
+    },
+    "LODO-Sec": {
+     "designs_a_better": 27,
+     "designs_b_better": 0,
+     "designs_tied": 46,
+     "n_designs": 73,
+     "p_exact": 1.4901161193847656e-08,
+     "p_holm": 5.960464477539063e-08
+    }
+   },
+   "SUPP_WSM": {
+    "WSM": {
+     "designs_a_better": 26,
+     "designs_b_better": 11,
+     "designs_tied": 36,
+     "n_designs": 73,
+     "p_exact": 0.020073851919732988,
+     "p_holm": 0.040147703839465976
+    },
+    "WSM-bonus": {
+     "designs_a_better": 27,
+     "designs_b_better": 17,
+     "designs_tied": 29,
+     "n_designs": 73,
+     "p_exact": 0.17417114727072658,
+     "p_holm": 0.17417114727072658
+    }
+   },
+   "H17_1": {
+    "PL-B": {
+     "designs_a_better": 0,
+     "designs_b_better": 1,
+     "designs_tied": 72,
+     "n_designs": 73,
+     "p_exact": 1.0
+    }
+   },
+   "H17_6": {
+    "AAF-14": {
+     "designs_a_better": 9,
+     "designs_b_better": 0,
+     "designs_tied": 64,
+     "n_designs": 73,
+     "p_exact": 0.00390625
+    }
+   },
+   "bootstrap": {
+    "AAF-14_minus_D-Sec-14": {
+     "diff": -0.137,
+     "ci95": [
+      -0.253,
+      -0.021
+     ],
+     "n_designs": 73
+    },
+    "AAF-14_minus_BlockAnyCVE": {
+     "diff": -0.123,
+     "ci95": [
+      -0.247,
+      -0.007
+     ],
+     "n_designs": 73
+    },
+    "AAF-14_minus_D-SRE-14": {
+     "diff": 0.349,
+     "ci95": [
+      0.199,
+      0.493
+     ],
+     "n_designs": 73
+    },
+    "AAF-15_minus_D-Sec-14": {
+     "diff": -0.027,
+     "ci95": [
+      -0.13,
+      0.082
+     ],
+     "n_designs": 73
+    },
+    "Abl-noR1_minus_D-Sec-14": {
+     "diff": 0.034,
+     "ci95": [
+      -0.027,
+      0.103
+     ],
+     "n_designs": 73
+    }
+   }
+  }
+ },
+ "R_b_threshold_sweep": {
+  "settings": 27,
+  "rows": [
+   {
+    "rel_factor": 1.5,
+    "err_pct": 0.5,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 146
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 182
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 203
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 185
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 147
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 86
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 70
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 63
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 65
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 64
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 88
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 74
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 115
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 143
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 99
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 135
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 129
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 45
+     }
+    },
+    "mean_o1_set_size": 2.064
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 0.5,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 187
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 187
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 88
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 81
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 57
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 102
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 75
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 102
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 89
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 118
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 136
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 105
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 137
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 52
+     }
+    },
+    "mean_o1_set_size": 2.041
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 0.5,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 185
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 86
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 79
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 61
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 105
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 73
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 100
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 87
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 116
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 136
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 50
+     }
+    },
+    "mean_o1_set_size": 2.036
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 1.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 146
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 182
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 203
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 147
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 71
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 63
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 65
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 65
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 89
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 75
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 116
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 143
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 99
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 148
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 135
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 129
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 46
+     }
+    },
+    "mean_o1_set_size": 2.068
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 1.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 188
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 187
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 89
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 57
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 102
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 103
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 90
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 136
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 105
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 150
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 137
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 53
+     }
+    },
+    "mean_o1_set_size": 2.045
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 1.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 80
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 61
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 105
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 74
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 101
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 88
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 117
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 150
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 136
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 51
+     }
+    },
+    "mean_o1_set_size": 2.041
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 2.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 146
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 182
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 203
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 147
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 71
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 63
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 65
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 65
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 89
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 75
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 116
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 143
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 99
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 148
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 135
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 129
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 46
+     }
+    },
+    "mean_o1_set_size": 2.068
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 2.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 188
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 187
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 89
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 57
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 102
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 103
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 90
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 136
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 105
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 150
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 137
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 53
+     }
+    },
+    "mean_o1_set_size": 2.045
+   },
+   {
+    "rel_factor": 1.5,
+    "err_pct": 2.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 150
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 186
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 201
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 151
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 80
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 61
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 105
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 74
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 101
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 88
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 117
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 150
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 136
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 135
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 51
+     }
+    },
+    "mean_o1_set_size": 2.041
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 0.5,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 153
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 189
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 205
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 184
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 154
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 73
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 65
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 68
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 117
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 67
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 91
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 80
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 150
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 148
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 143
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 133
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 42
+     }
+    },
+    "mean_o1_set_size": 2.073
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 0.5,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 200
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 183
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 182
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 88
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 81
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 56
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 107
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 75
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 101
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 91
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 120
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 108
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 140
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 148
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 48
+     }
+    },
+    "mean_o1_set_size": 2.005
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 0.5,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 200
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 181
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 180
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 86
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 79
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 60
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 110
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 73
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 99
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 89
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 118
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 143
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 148
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 46
+     }
+    },
+    "mean_o1_set_size": 1.995
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 1.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 152
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 188
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 205
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 184
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 153
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 73
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 64
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 67
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 116
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 68
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 92
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 81
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 149
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 105
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 142
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 132
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 44
+     }
+    },
+    "mean_o1_set_size": 2.064
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 1.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 181
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 89
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 55
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 106
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 102
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 92
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 121
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 108
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 140
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 49
+     }
+    },
+    "mean_o1_set_size": 1.995
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 1.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 182
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 179
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 80
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 59
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 74
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 100
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 90
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 142
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 47
+     }
+    },
+    "mean_o1_set_size": 1.986
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 2.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 152
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 188
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 205
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 184
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 153
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 73
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 64
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 67
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 116
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 68
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 92
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 81
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 149
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 105
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 142
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 132
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 44
+     }
+    },
+    "mean_o1_set_size": 2.064
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 2.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 181
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 89
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 55
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 106
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 102
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 92
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 121
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 108
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 140
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 49
+     }
+    },
+    "mean_o1_set_size": 1.995
+   },
+   {
+    "rel_factor": 2.0,
+    "err_pct": 2.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 182
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 179
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 80
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 59
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 74
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 74
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 100
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 90
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 142
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 147
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 138
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 47
+     }
+    },
+    "mean_o1_set_size": 1.986
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 0.5,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 155
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 205
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 156
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 85
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 74
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 65
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 69
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 116
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 68
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 92
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 81
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 150
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 107
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 150
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 142
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 133
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 41
+     }
+    },
+    "mean_o1_set_size": 2.05
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 0.5,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 200
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 183
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 182
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 87
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 83
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 56
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 106
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 77
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 103
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 93
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 121
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 139
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 148
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 48
+     }
+    },
+    "mean_o1_set_size": 2.0
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 0.5,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 200
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 181
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 180
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 85
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 81
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 60
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 109
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 75
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 101
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 91
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 143
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 110
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 141
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 137
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 148
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 46
+     }
+    },
+    "mean_o1_set_size": 1.991
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 1.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 189
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 205
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 186
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 185
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 85
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 74
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 64
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 68
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 115
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 69
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 93
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 82
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 149
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 151
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 141
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 149
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 132
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 43
+     }
+    },
+    "mean_o1_set_size": 2.041
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 1.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 181
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 88
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 84
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 55
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 105
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 78
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 104
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 94
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 122
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 139
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 139
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 49
+     }
+    },
+    "mean_o1_set_size": 1.991
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 1.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 182
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 179
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 86
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 59
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 108
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 102
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 92
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 120
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 142
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 110
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 141
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 137
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 47
+     }
+    },
+    "mean_o1_set_size": 1.982
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 2.0,
+    "cost_m": 200.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 154
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 190
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 206
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 187
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 187
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 155
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 85
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 74
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 64
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 68
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 115
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 69
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 93
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 82
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 149
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 106
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 152
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 142
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 150
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 132
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 43
+     }
+    },
+    "mean_o1_set_size": 2.05
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 2.0,
+    "cost_m": 300.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 184
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 182
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 88
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 84
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 54
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 104
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 78
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 104
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 94
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 121
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 138
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 109
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 140
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 139
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 48
+     }
+    },
+    "mean_o1_set_size": 1.986
+   },
+   {
+    "rel_factor": 3.0,
+    "err_pct": 2.0,
+    "cost_m": 400.0,
+    "counts": {
+     "AAF-14": {
+      "n": 220,
+      "correct": 156
+     },
+     "AAF-15": {
+      "n": 220,
+      "correct": 191
+     },
+     "Abl-noR1": {
+      "n": 220,
+      "correct": 199
+     },
+     "D-Sec-14": {
+      "n": 220,
+      "correct": 182
+     },
+     "BlockAnyCVE": {
+      "n": 220,
+      "correct": 180
+     },
+     "PL-B": {
+      "n": 220,
+      "correct": 157
+     },
+     "D-SRE-14": {
+      "n": 220,
+      "correct": 86
+     },
+     "D-DevOps-14": {
+      "n": 220,
+      "correct": 82
+     },
+     "D-FinOps-14": {
+      "n": 220,
+      "correct": 58
+     },
+     "AlwaysRollback": {
+      "n": 220,
+      "correct": 77
+     },
+     "Dominant": {
+      "n": 220,
+      "correct": 107
+     },
+     "Canary": {
+      "n": 220,
+      "correct": 76
+     },
+     "SecGate": {
+      "n": 220,
+      "correct": 102
+     },
+     "Pipeline": {
+      "n": 220,
+      "correct": 92
+     },
+     "WSM": {
+      "n": 220,
+      "correct": 119
+     },
+     "WSM-bonus": {
+      "n": 220,
+      "correct": 141
+     },
+     "B5-AD": {
+      "n": 220,
+      "correct": 110
+     },
+     "B6-AD": {
+      "n": 220,
+      "correct": 149
+     },
+     "B6-14E-AD": {
+      "n": 220,
+      "correct": 141
+     },
+     "B5-AD-GPT": {
+      "n": 220,
+      "correct": 137
+     },
+     "B6-AD-GPT": {
+      "n": 184,
+      "correct": 147
+     },
+     "B6-14E-AD-GPT": {
+      "n": 192,
+      "correct": 137
+     },
+     "AlwaysNone": {
+      "n": 220,
+      "correct": 46
+     }
+    },
+    "mean_o1_set_size": 1.977
+   }
+  ],
+  "range": {
+   "AAF-14": [
+    146,
+    156
+   ],
+   "AAF-15": [
+    182,
+    191
+   ],
+   "Abl-noR1": [
+    199,
+    206
+   ],
+   "D-Sec-14": [
+    181,
+    188
+   ],
+   "BlockAnyCVE": [
+    179,
+    187
+   ],
+   "PL-B": [
+    147,
+    157
+   ],
+   "D-SRE-14": [
+    85,
+    89
+   ],
+   "D-DevOps-14": [
+    70,
+    84
+   ],
+   "D-FinOps-14": [
+    54,
+    65
+   ],
+   "AlwaysRollback": [
+    65,
+    77
+   ],
+   "Dominant": [
+    102,
+    117
+   ],
+   "Canary": [
+    64,
+    78
+   ],
+   "SecGate": [
+    88,
+    104
+   ],
+   "Pipeline": [
+    74,
+    94
+   ],
+   "WSM": [
+    115,
+    122
+   ],
+   "WSM-bonus": [
+    136,
+    150
+   ],
+   "B5-AD": [
+    99,
+    110
+   ],
+   "B6-AD": [
+    147,
+    152
+   ],
+   "B6-14E-AD": [
+    135,
+    141
+   ],
+   "B5-AD-GPT": [
+    136,
+    143
+   ],
+   "B6-AD-GPT": [
+    147,
+    150
+   ],
+   "B6-14E-AD-GPT": [
+    129,
+    137
+   ],
+   "AlwaysNone": [
+    41,
+    53
+   ]
+  },
+  "AAF14_ge": {
+   "AAF-15": 0,
+   "Abl-noR1": 0,
+   "D-Sec-14": 0,
+   "BlockAnyCVE": 0,
+   "PL-B": 0,
+   "D-SRE-14": 27,
+   "D-DevOps-14": 27,
+   "D-FinOps-14": 27,
+   "AlwaysRollback": 27,
+   "Dominant": 27,
+   "Canary": 27,
+   "SecGate": 27,
+   "Pipeline": 27,
+   "WSM": 27,
+   "WSM-bonus": 27,
+   "B5-AD": 27,
+   "B6-AD": 24,
+   "B6-14E-AD": 27,
+   "B5-AD-GPT": 27,
+   "B6-AD-GPT": 0,
+   "B6-14E-AD-GPT": 6,
+   "AlwaysNone": 27
+  },
+  "AAF14_gt": {
+   "AAF-15": 0,
+   "Abl-noR1": 0,
+   "D-Sec-14": 0,
+   "BlockAnyCVE": 0,
+   "PL-B": 0,
+   "D-SRE-14": 27,
+   "D-DevOps-14": 27,
+   "D-FinOps-14": 27,
+   "AlwaysRollback": 27,
+   "Dominant": 27,
+   "Canary": 27,
+   "SecGate": 27,
+   "Pipeline": 27,
+   "WSM": 27,
+   "WSM-bonus": 27,
+   "B5-AD": 27,
+   "B6-AD": 20,
+   "B6-14E-AD": 27,
+   "B5-AD-GPT": 27,
+   "B6-AD-GPT": 0,
+   "B6-14E-AD-GPT": 6,
+   "AlwaysNone": 27
+  },
+  "AAF15_vs_DSec": {
+   "ge": 21,
+   "gt": 19
+  },
+  "AblnoR1_vs_DSec": {
+   "ge": 27,
+   "gt": 27
+  },
+  "default_reproduces_frozen": true
+ },
+ "R_c_replicate_agreeing": {
+  "n": 207,
+  "n_designs": 110,
+  "per_app": {
+   "OB": "67/74",
+   "SS": "71/72",
+   "OTel": "69/74"
+  },
+  "summary": {
+   "AAF-14": {
+    "n": 207,
+    "O1": 143,
+    "O1_ci": [
+     62.5,
+     75.0
+    ],
+    "O2": 88,
+    "O2_ci": [
+     36.0,
+     49.3
+    ]
+   },
+   "AAF-15": {
+    "n": 207,
+    "O1": 178,
+    "O1_ci": [
+     80.6,
+     90.1
+    ],
+    "O2": 132,
+    "O2_ci": [
+     57.0,
+     70.0
+    ]
+   },
+   "B1-14": {
+    "n": 207,
+    "O1": 143,
+    "O1_ci": [
+     62.5,
+     75.0
+    ],
+    "O2": 88,
+    "O2_ci": [
+     36.0,
+     49.3
+    ]
+   },
+   "B1-15": {
+    "n": 207,
+    "O1": 178,
+    "O1_ci": [
+     80.6,
+     90.1
+    ],
+    "O2": 132,
+    "O2_ci": [
+     57.0,
+     70.0
+    ]
+   },
+   "B2-14": {
+    "n": 207,
+    "O1": 143,
+    "O1_ci": [
+     62.5,
+     75.0
+    ],
+    "O2": 88,
+    "O2_ci": [
+     36.0,
+     49.3
+    ]
+   },
+   "B2-15": {
+    "n": 207,
+    "O1": 178,
+    "O1_ci": [
+     80.6,
+     90.1
+    ],
+    "O2": 132,
+    "O2_ci": [
+     57.0,
+     70.0
+    ]
+   },
+   "B3-14": {
+    "n": 138,
+    "O1": 94,
+    "O1_ci": [
+     59.9,
+     75.3
+    ],
+    "O2": 57,
+    "O2_ci": [
+     33.4,
+     49.6
+    ]
+   },
+   "PL-B": {
+    "n": 207,
+    "O1": 144,
+    "O1_ci": [
+     63.0,
+     75.4
+    ],
+    "O2": 90,
+    "O2_ci": [
+     36.9,
+     50.3
+    ]
+   },
+   "PL": {
+    "n": 207,
+    "O1": 117,
+    "O1_ci": [
+     49.7,
+     63.1
+    ],
+    "O2": 61,
+    "O2_ci": [
+     23.7,
+     36.0
+    ]
+   },
+   "B6-14E-AD-GPT": {
+    "n": 180,
+    "O1": 127,
+    "O1_ci": [
+     63.5,
+     76.7
+    ],
+    "O2": 76,
+    "O2_ci": [
+     35.2,
+     49.5
+    ]
+   },
+   "B5-AD-GPT": {
+    "n": 207,
+    "O1": 128,
+    "O1_ci": [
+     55.1,
+     68.2
+    ],
+    "O2": 81,
+    "O2_ci": [
+     32.7,
+     45.9
+    ]
+   },
+   "B6-AD-GPT": {
+    "n": 174,
+    "O1": 138,
+    "O1_ci": [
+     72.7,
+     84.7
+    ],
+    "O2": 114,
+    "O2_ci": [
+     58.2,
+     72.2
+    ]
+   },
+   "B6-14E-AD": {
+    "n": 207,
+    "O1": 128,
+    "O1_ci": [
+     55.1,
+     68.2
+    ],
+    "O2": 82,
+    "O2_ci": [
+     33.2,
+     46.4
+    ]
+   },
+   "B5-AD": {
+    "n": 207,
+    "O1": 101,
+    "O1_ci": [
+     42.1,
+     55.6
+    ],
+    "O2": 49,
+    "O2_ci": [
+     18.4,
+     29.9
+    ]
+   },
+   "B6-AD": {
+    "n": 207,
+    "O1": 136,
+    "O1_ci": [
+     59.0,
+     71.8
+    ],
+    "O2": 98,
+    "O2_ci": [
+     40.7,
+     54.1
+    ]
+   },
+   "B5-ADR": {
+    "n": 207,
+    "O1": 84,
+    "O1_ci": [
+     34.1,
+     47.4
+    ],
+    "O2": 26,
+    "O2_ci": [
+     8.7,
+     17.8
+    ]
+   },
+   "B5-ADR-GPT": {
+    "n": 173,
+    "O1": 89,
+    "O1_ci": [
+     44.0,
+     58.8
+    ],
+    "O2": 45,
+    "O2_ci": [
+     20.0,
+     33.0
+    ]
+   },
+   "D-DevOps-14": {
+    "n": 207,
+    "O1": 75,
+    "O1_ci": [
+     30.0,
+     43.0
+    ],
+    "O2": 19,
+    "O2_ci": [
+     6.0,
+     13.9
+    ]
+   },
+   "D-SRE-14": {
+    "n": 207,
+    "O1": 80,
+    "O1_ci": [
+     32.3,
+     45.4
+    ],
+    "O2": 27,
+    "O2_ci": [
+     9.1,
+     18.3
+    ]
+   },
+   "D-FinOps-14": {
+    "n": 207,
+    "O1": 49,
+    "O1_ci": [
+     18.4,
+     29.9
+    ],
+    "O2": 43,
+    "O2_ci": [
+     15.8,
+     26.8
+    ]
+   },
+   "D-Sec-14": {
+    "n": 207,
+    "O1": 172,
+    "O1_ci": [
+     77.4,
+     87.6
+    ],
+    "O2": 157,
+    "O2_ci": [
+     69.6,
+     81.2
+    ]
+   },
+   "AlwaysRollback": {
+    "n": 207,
+    "O1": 70,
+    "O1_ci": [
+     27.7,
+     40.5
+    ],
+    "O2": 14,
+    "O2_ci": [
+     4.1,
+     11.0
+    ]
+   },
+   "Dominant": {
+    "n": 207,
+    "O1": 97,
+    "O1_ci": [
+     40.2,
+     53.7
+    ],
+    "O2": 52,
+    "O2_ci": [
+     19.7,
+     31.4
+    ]
+   },
+   "BlockAnyCVE": {
+    "n": 207,
+    "O1": 171,
+    "O1_ci": [
+     76.9,
+     87.2
+    ],
+    "O2": 157,
+    "O2_ci": [
+     69.6,
+     81.2
+    ]
+   },
+   "Canary": {
+    "n": 207,
+    "O1": 68,
+    "O1_ci": [
+     26.8,
+     39.5
+    ],
+    "O2": 17,
+    "O2_ci": [
+     5.2,
+     12.8
+    ]
+   },
+   "SecGate": {
+    "n": 207,
+    "O1": 94,
+    "O1_ci": [
+     38.8,
+     52.2
+    ],
+    "O2": 44,
+    "O2_ci": [
+     16.2,
+     27.3
+    ]
+   },
+   "Pipeline": {
+    "n": 207,
+    "O1": 83,
+    "O1_ci": [
+     33.7,
+     46.9
+    ],
+    "O2": 21,
+    "O2_ci": [
+     6.7,
+     15.0
+    ]
+   },
+   "Abl-base": {
+    "n": 207,
+    "O1": 169,
+    "O1_ci": [
+     75.8,
+     86.3
+    ],
+    "O2": 138,
+    "O2_ci": [
+     60.0,
+     72.7
+    ]
+   },
+   "Abl-noR1": {
+    "n": 207,
+    "O1": 187,
+    "O1_ci": [
+     85.5,
+     93.7
+    ],
+    "O2": 154,
+    "O2_ci": [
+     68.0,
+     79.9
+    ]
+   },
+   "Abl-noR2": {
+    "n": 207,
+    "O1": 135,
+    "O1_ci": [
+     58.5,
+     71.4
+    ],
+    "O2": 81,
+    "O2_ci": [
+     32.7,
+     45.9
+    ]
+   },
+   "LODO-DevOps": {
+    "n": 207,
+    "O1": 175,
+    "O1_ci": [
+     79.0,
+     88.8
+    ],
+    "O2": 141,
+    "O2_ci": [
+     61.5,
+     74.1
+    ]
+   },
+   "LODO-SRE": {
+    "n": 207,
+    "O1": 138,
+    "O1_ci": [
+     60.0,
+     72.7
+    ],
+    "O2": 91,
+    "O2_ci": [
+     37.4,
+     50.8
+    ]
+   },
+   "LODO-FinOps": {
+    "n": 207,
+    "O1": 140,
+    "O1_ci": [
+     61.0,
+     73.6
+    ],
+    "O2": 84,
+    "O2_ci": [
+     34.1,
+     47.4
+    ]
+   },
+   "LODO-Sec": {
+    "n": 207,
+    "O1": 91,
+    "O1_ci": [
+     37.4,
+     50.8
+    ],
+    "O2": 34,
+    "O2_ci": [
+     12.0,
+     22.1
+    ]
+   },
+   "AlwaysNone": {
+    "n": 207,
+    "O1": 42,
+    "O1_ci": [
+     15.4,
+     26.3
+    ],
+    "O2": 33,
+    "O2_ci": [
+     11.6,
+     21.5
+    ]
+   },
+   "WSM": {
+    "n": 207,
+    "O1": 111,
+    "O1_ci": [
+     46.8,
+     60.3
+    ],
+    "O2": 65,
+    "O2_ci": [
+     25.5,
+     38.0
+    ]
+   },
+   "WSM-bonus": {
+    "n": 207,
+    "O1": 130,
+    "O1_ci": [
+     56.0,
+     69.1
+    ],
+    "O2": 102,
+    "O2_ci": [
+     42.5,
+     56.0
+    ]
+   }
+  },
+  "tests": {
+   "H17_2": {
+    "D-DevOps-14": {
+     "designs_a_better": 48,
+     "designs_b_better": 2,
+     "designs_tied": 60,
+     "n_designs": 110,
+     "p_exact": 2.2666313270747196e-12,
+     "p_holm": 1.5866419289523037e-11
+    },
+    "D-SRE-14": {
+     "designs_a_better": 54,
+     "designs_b_better": 19,
+     "designs_tied": 37,
+     "n_designs": 110,
+     "p_exact": 5.0622659111780655e-05,
+     "p_holm": 0.00020249063644712262
+    },
+    "D-FinOps-14": {
+     "designs_a_better": 69,
+     "designs_b_better": 10,
+     "designs_tied": 31,
+     "n_designs": 110,
+     "p_exact": 5.544696639021875e-12,
+     "p_holm": 2.7723483195109375e-11
+    },
+    "D-Sec-14": {
+     "designs_a_better": 18,
+     "designs_b_better": 33,
+     "designs_tied": 59,
+     "n_designs": 110,
+     "p_exact": 0.04887389231827033,
+     "p_holm": 0.09774778463654066
+    },
+    "AlwaysRollback": {
+     "designs_a_better": 51,
+     "designs_b_better": 3,
+     "designs_tied": 56,
+     "n_designs": 110,
+     "p_exact": 2.9187763317395365e-12,
+     "p_holm": 1.751265799043722e-11
+    },
+    "Dominant": {
+     "designs_a_better": 48,
+     "designs_b_better": 19,
+     "designs_tied": 43,
+     "n_designs": 110,
+     "p_exact": 0.0005216127568115162,
+     "p_holm": 0.0015648382704345487
+    },
+    "BlockAnyCVE": {
+     "designs_a_better": 19,
+     "designs_b_better": 33,
+     "designs_tied": 58,
+     "n_designs": 110,
+     "p_exact": 0.07039422106706228,
+     "p_holm": 0.09774778463654066
+    }
+   },
+   "H17_3": {
+    "B6-14E-AD-GPT": {
+     "designs_a_better": 1,
+     "designs_b_better": 4,
+     "designs_tied": 101,
+     "n_designs": 106,
+     "p_exact": 0.375,
+     "p_holm": 0.75
+    },
+    "B5-AD-GPT": {
+     "designs_a_better": 34,
+     "designs_b_better": 18,
+     "designs_tied": 58,
+     "n_designs": 110,
+     "p_exact": 0.03648340000835981,
+     "p_holm": 0.14593360003343925
+    },
+    "B6-AD-GPT": {
+     "designs_a_better": 11,
+     "designs_b_better": 19,
+     "designs_tied": 77,
+     "n_designs": 107,
+     "p_exact": 0.20048842206597328,
+     "p_holm": 0.6014652661979198
+    },
+    "B6-14E-AD": {
+     "designs_a_better": 16,
+     "designs_b_better": 5,
+     "designs_tied": 89,
+     "n_designs": 110,
+     "p_exact": 0.02660369873046875,
+     "p_holm": 0.13301849365234375
+    },
+    "B5-AD": {
+     "designs_a_better": 35,
+     "designs_b_better": 4,
+     "designs_tied": 71,
+     "n_designs": 110,
+     "p_exact": 3.353161446284503e-07,
+     "p_holm": 2.0118968677707016e-06
+    },
+    "B6-AD": {
+     "designs_a_better": 18,
+     "designs_b_better": 14,
+     "designs_tied": 78,
+     "n_designs": 110,
+     "p_exact": 0.5966148958541453,
+     "p_holm": 0.75
+    }
+   },
+   "H17_7": {
+    "Canary": {
+     "designs_a_better": 50,
+     "designs_b_better": 0,
+     "designs_tied": 60,
+     "n_designs": 110,
+     "p_exact": 1.7763568394002505e-15,
+     "p_holm": 5.329070518200751e-15
+    },
+    "SecGate": {
+     "designs_a_better": 47,
+     "designs_b_better": 13,
+     "designs_tied": 50,
+     "n_designs": 110,
+     "p_exact": 1.2146708022957309e-05,
+     "p_holm": 1.2146708022957309e-05
+    },
+    "Pipeline": {
+     "designs_a_better": 43,
+     "designs_b_better": 3,
+     "designs_tied": 64,
+     "n_designs": 110,
+     "p_exact": 4.6219383875722997e-10,
+     "p_holm": 9.243876775144599e-10
+    }
+   },
+   "H17_8": {
+    "LODO-DevOps": {
+     "designs_a_better": 12,
+     "designs_b_better": 35,
+     "designs_tied": 63,
+     "n_designs": 110,
+     "p_exact": 0.0010885382064742544,
+     "p_holm": 0.003265614619422763
+    },
+    "LODO-SRE": {
+     "designs_a_better": 9,
+     "designs_b_better": 6,
+     "designs_tied": 95,
+     "n_designs": 110,
+     "p_exact": 0.60723876953125,
+     "p_holm": 0.60723876953125
+    },
+    "LODO-FinOps": {
+     "designs_a_better": 3,
+     "designs_b_better": 0,
+     "designs_tied": 107,
+     "n_designs": 110,
+     "p_exact": 0.25,
+     "p_holm": 0.5
+    },
+    "LODO-Sec": {
+     "designs_a_better": 35,
+     "designs_b_better": 0,
+     "designs_tied": 75,
+     "n_designs": 110,
+     "p_exact": 5.820766091346741e-11,
+     "p_holm": 2.3283064365386963e-10
+    }
+   },
+   "SUPP_WSM": {
+    "WSM": {
+     "designs_a_better": 40,
+     "designs_b_better": 20,
+     "designs_tied": 50,
+     "n_designs": 110,
+     "p_exact": 0.01348929373119186,
+     "p_holm": 0.02697858746238372
+    },
+    "WSM-bonus": {
+     "designs_a_better": 35,
+     "designs_b_better": 29,
+     "designs_tied": 46,
+     "n_designs": 110,
+     "p_exact": 0.5323087760278421,
+     "p_holm": 0.5323087760278421
+    }
+   },
+   "H17_1": {
+    "PL-B": {
+     "designs_a_better": 0,
+     "designs_b_better": 1,
+     "designs_tied": 109,
+     "n_designs": 110,
+     "p_exact": 1.0
+    }
+   },
+   "H17_6": {
+    "AAF-14": {
+     "designs_a_better": 23,
+     "designs_b_better": 0,
+     "designs_tied": 87,
+     "n_designs": 110,
+     "p_exact": 2.384185791015625e-07
+    }
+   },
+   "bootstrap": {
+    "AAF-14_minus_D-Sec-14": {
+     "diff": -0.14,
+     "ci95": [
+      -0.243,
+      -0.039
+     ],
+     "n_designs": 110
+    },
+    "AAF-14_minus_BlockAnyCVE": {
+     "diff": -0.135,
+     "ci95": [
+      -0.238,
+      -0.033
+     ],
+     "n_designs": 110
+    },
+    "AAF-14_minus_D-SRE-14": {
+     "diff": 0.304,
+     "ci95": [
+      0.181,
+      0.428
+     ],
+     "n_designs": 110
+    },
+    "AAF-15_minus_D-Sec-14": {
+     "diff": 0.029,
+     "ci95": [
+      -0.062,
+      0.119
+     ],
+     "n_designs": 110
+    },
+    "Abl-noR1_minus_D-Sec-14": {
+     "diff": 0.072,
+     "ci95": [
+      0.01,
+      0.137
+     ],
+     "n_designs": 110
+    }
+   }
+  }
+ },
+ "R_d_chance_baseline": {
+  "d1_uniform_5_states": {
+   "O1_pooled": {
+    "n": 220,
+    "expected": 87.8,
+    "ci95": [
+     75.48,
+     100.12
+    ],
+    "expected_pct": 39.9
+   },
+   "O1_OB": {
+    "n": 74,
+    "expected": 29.4,
+    "ci95": [
+     22.07,
+     36.73
+    ],
+    "expected_pct": 39.7
+   },
+   "O1_SS": {
+    "n": 72,
+    "expected": 28.0,
+    "ci95": [
+     21.01,
+     34.99
+    ],
+    "expected_pct": 38.9
+   },
+   "O1_OTel": {
+    "n": 74,
+    "expected": 30.4,
+    "ci95": [
+     23.39,
+     37.41
+    ],
+    "expected_pct": 41.1
+   },
+   "O2_pooled": {
+    "n": 220,
+    "expected": 56.8,
+    "ci95": [
+     44.71,
+     68.89
+    ],
+    "expected_pct": 25.8
+   },
+   "O2_OB": {
+    "n": 74,
+    "expected": 17.8,
+    "ci95": [
+     10.88,
+     24.72
+    ],
+    "expected_pct": 24.1
+   },
+   "O2_SS": {
+    "n": 72,
+    "expected": 19.8,
+    "ci95": [
+     12.83,
+     26.77
+    ],
+    "expected_pct": 27.5
+   },
+   "O2_OTel": {
+    "n": 74,
+    "expected": 19.2,
+    "ci95": [
+     12.14,
+     26.26
+    ],
+    "expected_pct": 25.9
+   }
+  },
+  "d2_uniform_8_labels": {
+   "O1_pooled": {
+    "n": 220,
+    "expected": 76.38,
+    "ci95": [
+     64.8,
+     87.95
+    ],
+    "expected_pct": 34.7
+   },
+   "O1_OB": {
+    "n": 74,
+    "expected": 25.38,
+    "ci95": [
+     18.48,
+     32.27
+    ],
+    "expected_pct": 34.3
+   },
+   "O1_SS": {
+    "n": 72,
+    "expected": 24.62,
+    "ci95": [
+     18.0,
+     31.25
+    ],
+    "expected_pct": 34.2
+   },
+   "O1_OTel": {
+    "n": 74,
+    "expected": 26.38,
+    "ci95": [
+     19.85,
+     32.9
+    ],
+    "expected_pct": 35.6
+   },
+   "O2_pooled": {
+    "n": 220,
+    "expected": 46.5,
+    "ci95": [
+     35.78,
+     57.22
+    ],
+    "expected_pct": 21.1
+   },
+   "O2_OB": {
+    "n": 74,
+    "expected": 13.62,
+    "ci95": [
+     7.62,
+     19.63
+    ],
+    "expected_pct": 18.4
+   },
+   "O2_SS": {
+    "n": 72,
+    "expected": 17.0,
+    "ci95": [
+     10.7,
+     23.3
+    ],
+    "expected_pct": 23.6
+   },
+   "O2_OTel": {
+    "n": 74,
+    "expected": 15.88,
+    "ci95": [
+     9.62,
+     22.13
+    ],
+    "expected_pct": 21.5
+   }
+  }
+ },
+ "R_e_pareto": {
+  "e1_three_violation_types": {
+   "mean_set_size": 2.064,
+   "mean_o1_set_size": 1.995,
+   "counts": {
+    "AAF-14": {
+     "n": 220,
+     "correct": 155
+    },
+    "AAF-15": {
+     "n": 220,
+     "correct": 191
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "correct": 206
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "correct": 191
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "correct": 188
+    },
+    "PL-B": {
+     "n": 220,
+     "correct": 156
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "correct": 91
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "correct": 83
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "correct": 56
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "correct": 76
+    },
+    "Dominant": {
+     "n": 220,
+     "correct": 107
+    },
+    "Canary": {
+     "n": 220,
+     "correct": 76
+    },
+    "SecGate": {
+     "n": 220,
+     "correct": 104
+    },
+    "Pipeline": {
+     "n": 220,
+     "correct": 93
+    },
+    "WSM": {
+     "n": 220,
+     "correct": 122
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "correct": 140
+    },
+    "B5-AD": {
+     "n": 220,
+     "correct": 109
+    },
+    "B6-AD": {
+     "n": 220,
+     "correct": 152
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "correct": 143
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "correct": 141
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "correct": 152
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "correct": 138
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "correct": 50
+    }
+   },
+   "tests": {
+    "H17_2": {
+     "D-DevOps-14": {
+      "designs_a_better": 49,
+      "designs_b_better": 2,
+      "designs_tied": 59,
+      "n_designs": 110,
+      "p_exact": 1.1786127629420662e-12,
+      "p_holm": 8.250289340594463e-12
+     },
+     "D-SRE-14": {
+      "designs_a_better": 53,
+      "designs_b_better": 21,
+      "designs_tied": 36,
+      "n_designs": 110,
+      "p_exact": 0.0002564885942369217,
+      "p_holm": 0.0010259543769476868
+     },
+     "D-FinOps-14": {
+      "designs_a_better": 70,
+      "designs_b_better": 10,
+      "designs_tied": 30,
+      "n_designs": 110,
+      "p_exact": 3.161290522649495e-12,
+      "p_holm": 1.5806452613247474e-11
+     },
+     "D-Sec-14": {
+      "designs_a_better": 12,
+      "designs_b_better": 34,
+      "designs_tied": 64,
+      "n_designs": 110,
+      "p_exact": 0.0016414913408482334,
+      "p_holm": 0.003282982681696467
+     },
+     "AlwaysRollback": {
+      "designs_a_better": 52,
+      "designs_b_better": 3,
+      "designs_tied": 55,
+      "n_designs": 110,
+      "p_exact": 1.5418777365994174e-12,
+      "p_holm": 9.251266419596504e-12
+     },
+     "Dominant": {
+      "designs_a_better": 49,
+      "designs_b_better": 20,
+      "designs_tied": 41,
+      "n_designs": 110,
+      "p_exact": 0.0006361729964503618,
+      "p_holm": 0.0019085189893510855
+     },
+     "BlockAnyCVE": {
+      "designs_a_better": 14,
+      "designs_b_better": 33,
+      "designs_tied": 63,
+      "n_designs": 110,
+      "p_exact": 0.007942726509483578,
+      "p_holm": 0.007942726509483578
+     }
+    },
+    "H17_3": {
+     "B6-14E-AD-GPT": {
+      "designs_a_better": 1,
+      "designs_b_better": 4,
+      "designs_tied": 102,
+      "n_designs": 107,
+      "p_exact": 0.375,
+      "p_holm": 0.75
+     },
+     "B5-AD-GPT": {
+      "designs_a_better": 34,
+      "designs_b_better": 19,
+      "designs_tied": 57,
+      "n_designs": 110,
+      "p_exact": 0.053438810537711046,
+      "p_holm": 0.21375524215084418
+     },
+     "B6-AD-GPT": {
+      "designs_a_better": 7,
+      "designs_b_better": 19,
+      "designs_tied": 82,
+      "n_designs": 108,
+      "p_exact": 0.028959274291992188,
+      "p_holm": 0.14479637145996094
+     },
+     "B6-14E-AD": {
+      "designs_a_better": 13,
+      "designs_b_better": 5,
+      "designs_tied": 92,
+      "n_designs": 110,
+      "p_exact": 0.09625244140625,
+      "p_holm": 0.28875732421875
+     },
+     "B5-AD": {
+      "designs_a_better": 38,
+      "designs_b_better": 4,
+      "designs_tied": 68,
+      "n_designs": 110,
+      "p_exact": 5.65314621780999e-08,
+      "p_holm": 3.391887730685994e-07
+     },
+     "B6-AD": {
+      "designs_a_better": 15,
+      "designs_b_better": 15,
+      "designs_tied": 80,
+      "n_designs": 110,
+      "p_exact": 1.0,
+      "p_holm": 1.0
+     }
+    },
+    "H17_7": {
+     "Canary": {
+      "designs_a_better": 50,
+      "designs_b_better": 1,
+      "designs_tied": 59,
+      "n_designs": 110,
+      "p_exact": 4.618527782440651e-14,
+      "p_holm": 1.3855583347321954e-13
+     },
+     "SecGate": {
+      "designs_a_better": 46,
+      "designs_b_better": 14,
+      "designs_tied": 50,
+      "n_designs": 110,
+      "p_exact": 4.223704562267977e-05,
+      "p_holm": 4.223704562267977e-05
+     },
+     "Pipeline": {
+      "designs_a_better": 43,
+      "designs_b_better": 4,
+      "designs_tied": 63,
+      "n_designs": 110,
+      "p_exact": 2.781192165457469e-09,
+      "p_holm": 5.562384330914938e-09
+     }
+    },
+    "H17_8": {
+     "LODO-DevOps": {
+      "designs_a_better": 6,
+      "designs_b_better": 35,
+      "designs_tied": 69,
+      "n_designs": 110,
+      "p_exact": 4.873598300036974e-06,
+      "p_holm": 1.4620794900110923e-05
+     },
+     "LODO-SRE": {
+      "designs_a_better": 10,
+      "designs_b_better": 5,
+      "designs_tied": 95,
+      "n_designs": 110,
+      "p_exact": 0.3017578125,
+      "p_holm": 0.5
+     },
+     "LODO-FinOps": {
+      "designs_a_better": 3,
+      "designs_b_better": 0,
+      "designs_tied": 107,
+      "n_designs": 110,
+      "p_exact": 0.25,
+      "p_holm": 0.5
+     },
+     "LODO-Sec": {
+      "designs_a_better": 37,
+      "designs_b_better": 0,
+      "designs_tied": 73,
+      "n_designs": 110,
+      "p_exact": 1.4551915228366852e-11,
+      "p_holm": 5.820766091346741e-11
+     }
+    },
+    "SUPP_WSM": {
+     "WSM": {
+      "designs_a_better": 39,
+      "designs_b_better": 21,
+      "designs_tied": 50,
+      "n_designs": 110,
+      "p_exact": 0.027340133868077935,
+      "p_holm": 0.05468026773615587
+     },
+     "WSM-bonus": {
+      "designs_a_better": 36,
+      "designs_b_better": 30,
+      "designs_tied": 44,
+      "n_designs": 110,
+      "p_exact": 0.5385827752459464,
+      "p_holm": 0.5385827752459464
+     }
+    },
+    "H17_1": {
+     "PL-B": {
+      "designs_a_better": 0,
+      "designs_b_better": 1,
+      "designs_tied": 109,
+      "n_designs": 110,
+      "p_exact": 1.0
+     }
+    },
+    "H17_6": {
+     "AAF-14": {
+      "designs_a_better": 24,
+      "designs_b_better": 0,
+      "designs_tied": 86,
+      "n_designs": 110,
+      "p_exact": 1.1920928955078125e-07
+     }
+    },
+    "bootstrap": {
+     "AAF-14_minus_D-Sec-14": {
+      "diff": -0.164,
+      "ci95": [
+       -0.255,
+       -0.073
+      ],
+      "n_designs": 110
+     },
+     "AAF-14_minus_BlockAnyCVE": {
+      "diff": -0.15,
+      "ci95": [
+       -0.245,
+       -0.059
+      ],
+      "n_designs": 110
+     },
+     "AAF-14_minus_D-SRE-14": {
+      "diff": 0.291,
+      "ci95": [
+       0.173,
+       0.409
+      ],
+      "n_designs": 110
+     },
+     "AAF-15_minus_D-Sec-14": {
+      "diff": 0.0,
+      "ci95": [
+       -0.082,
+       0.082
+      ],
+      "n_designs": 110
+     },
+     "Abl-noR1_minus_D-Sec-14": {
+      "diff": 0.068,
+      "ci95": [
+       0.009,
+       0.132
+      ],
+      "n_designs": 110
+     }
+    }
+   }
+  },
+  "e2_plus_feature_loss": {
+   "mean_set_size": 1.955,
+   "mean_o1_set_size": 1.995,
+   "counts": {
+    "AAF-14": {
+     "n": 220,
+     "correct": 131
+    },
+    "AAF-15": {
+     "n": 220,
+     "correct": 186
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "correct": 213
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "correct": 198
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "correct": 195
+    },
+    "PL-B": {
+     "n": 220,
+     "correct": 132
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "correct": 93
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "correct": 50
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "correct": 60
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "correct": 37
+    },
+    "Dominant": {
+     "n": 220,
+     "correct": 110
+    },
+    "Canary": {
+     "n": 220,
+     "correct": 48
+    },
+    "SecGate": {
+     "n": 220,
+     "correct": 75
+    },
+    "Pipeline": {
+     "n": 220,
+     "correct": 54
+    },
+    "WSM": {
+     "n": 220,
+     "correct": 115
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "correct": 145
+    },
+    "B5-AD": {
+     "n": 220,
+     "correct": 77
+    },
+    "B6-AD": {
+     "n": 220,
+     "correct": 142
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "correct": 127
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "correct": 130
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "correct": 156
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "correct": 116
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "correct": 52
+    }
+   },
+   "tests": {
+    "H17_2": {
+     "D-DevOps-14": {
+      "designs_a_better": 52,
+      "designs_b_better": 0,
+      "designs_tied": 58,
+      "n_designs": 110,
+      "p_exact": 4.440892098500626e-16,
+      "p_holm": 2.6645352591003757e-15
+     },
+     "D-SRE-14": {
+      "designs_a_better": 45,
+      "designs_b_better": 29,
+      "designs_tied": 36,
+      "n_designs": 110,
+      "p_exact": 0.08050685743008212,
+      "p_holm": 0.16101371486016425
+     },
+     "D-FinOps-14": {
+      "designs_a_better": 61,
+      "designs_b_better": 12,
+      "designs_tied": 37,
+      "n_designs": 110,
+      "p_exact": 4.802196531399105e-09,
+      "p_holm": 2.4010982656995524e-08
+     },
+     "D-Sec-14": {
+      "designs_a_better": 8,
+      "designs_b_better": 49,
+      "designs_tied": 53,
+      "n_designs": 110,
+      "p_exact": 2.7168525665310916e-08,
+      "p_holm": 1.0867410266124367e-07
+     },
+     "AlwaysRollback": {
+      "designs_a_better": 60,
+      "designs_b_better": 0,
+      "designs_tied": 50,
+      "n_designs": 110,
+      "p_exact": 1.734723475976807e-18,
+      "p_holm": 1.214306433183765e-17
+     },
+     "Dominant": {
+      "designs_a_better": 42,
+      "designs_b_better": 28,
+      "designs_tied": 40,
+      "n_designs": 110,
+      "p_exact": 0.11960933562988493,
+      "p_holm": 0.16101371486016425
+     },
+     "BlockAnyCVE": {
+      "designs_a_better": 10,
+      "designs_b_better": 48,
+      "designs_tied": 52,
+      "n_designs": 110,
+      "p_exact": 4.5166191631196284e-07,
+      "p_holm": 1.3549857489358885e-06
+     }
+    },
+    "H17_3": {
+     "B6-14E-AD-GPT": {
+      "designs_a_better": 1,
+      "designs_b_better": 6,
+      "designs_tied": 100,
+      "n_designs": 107,
+      "p_exact": 0.125,
+      "p_holm": 0.5
+     },
+     "B5-AD-GPT": {
+      "designs_a_better": 35,
+      "designs_b_better": 29,
+      "designs_tied": 46,
+      "n_designs": 110,
+      "p_exact": 0.5323087760278421,
+      "p_holm": 1.0
+     },
+     "B6-AD-GPT": {
+      "designs_a_better": 5,
+      "designs_b_better": 34,
+      "designs_tied": 69,
+      "n_designs": 108,
+      "p_exact": 2.4299079086631536e-06,
+      "p_holm": 1.2149539543315768e-05
+     },
+     "B6-14E-AD": {
+      "designs_a_better": 14,
+      "designs_b_better": 11,
+      "designs_tied": 85,
+      "n_designs": 110,
+      "p_exact": 0.6900379657745361,
+      "p_holm": 1.0
+     },
+     "B5-AD": {
+      "designs_a_better": 42,
+      "designs_b_better": 3,
+      "designs_tied": 65,
+      "n_designs": 110,
+      "p_exact": 8.654978955746628e-10,
+      "p_holm": 5.192987373447977e-09
+     },
+     "B6-AD": {
+      "designs_a_better": 14,
+      "designs_b_better": 23,
+      "designs_tied": 73,
+      "n_designs": 110,
+      "p_exact": 0.18774155899882317,
+      "p_holm": 0.5632246769964695
+     }
+    },
+    "H17_7": {
+     "Canary": {
+      "designs_a_better": 53,
+      "designs_b_better": 1,
+      "designs_tied": 56,
+      "n_designs": 110,
+      "p_exact": 6.106226635438361e-15,
+      "p_holm": 1.8318679906315083e-14
+     },
+     "SecGate": {
+      "designs_a_better": 51,
+      "designs_b_better": 13,
+      "designs_tied": 46,
+      "n_designs": 110,
+      "p_exact": 1.8809621564294015e-06,
+      "p_holm": 1.8809621564294015e-06
+     },
+     "Pipeline": {
+      "designs_a_better": 51,
+      "designs_b_better": 1,
+      "designs_tied": 58,
+      "n_designs": 110,
+      "p_exact": 2.353672812205332e-14,
+      "p_holm": 4.707345624410664e-14
+     }
+    },
+    "H17_8": {
+     "LODO-DevOps": {
+      "designs_a_better": 3,
+      "designs_b_better": 51,
+      "designs_tied": 56,
+      "n_designs": 110,
+      "p_exact": 2.9187763317395365e-12,
+      "p_holm": 1.1675105326958146e-11
+     },
+     "LODO-SRE": {
+      "designs_a_better": 7,
+      "designs_b_better": 11,
+      "designs_tied": 92,
+      "n_designs": 110,
+      "p_exact": 0.480682373046875,
+      "p_holm": 0.5
+     },
+     "LODO-FinOps": {
+      "designs_a_better": 3,
+      "designs_b_better": 0,
+      "designs_tied": 107,
+      "n_designs": 110,
+      "p_exact": 0.25,
+      "p_holm": 0.5
+     },
+     "LODO-Sec": {
+      "designs_a_better": 39,
+      "designs_b_better": 0,
+      "designs_tied": 71,
+      "n_designs": 110,
+      "p_exact": 3.637978807091713e-12,
+      "p_holm": 1.1675105326958146e-11
+     }
+    },
+    "SUPP_WSM": {
+     "WSM": {
+      "designs_a_better": 34,
+      "designs_b_better": 26,
+      "designs_tied": 50,
+      "n_designs": 110,
+      "p_exact": 0.36629400670329104,
+      "p_holm": 0.6849419968397358
+     },
+     "WSM-bonus": {
+      "designs_a_better": 31,
+      "designs_b_better": 40,
+      "designs_tied": 39,
+      "n_designs": 110,
+      "p_exact": 0.3424709984198679,
+      "p_holm": 0.6849419968397358
+     }
+    },
+    "H17_1": {
+     "PL-B": {
+      "designs_a_better": 0,
+      "designs_b_better": 1,
+      "designs_tied": 109,
+      "n_designs": 110,
+      "p_exact": 1.0
+     }
+    },
+    "H17_6": {
+     "AAF-14": {
+      "designs_a_better": 35,
+      "designs_b_better": 0,
+      "designs_tied": 75,
+      "n_designs": 110,
+      "p_exact": 5.820766091346741e-11
+     }
+    },
+    "bootstrap": {
+     "AAF-14_minus_D-Sec-14": {
+      "diff": -0.305,
+      "ci95": [
+       -0.395,
+       -0.214
+      ],
+      "n_designs": 110
+     },
+     "AAF-14_minus_BlockAnyCVE": {
+      "diff": -0.291,
+      "ci95": [
+       -0.386,
+       -0.195
+      ],
+      "n_designs": 110
+     },
+     "AAF-14_minus_D-SRE-14": {
+      "diff": 0.173,
+      "ci95": [
+       0.045,
+       0.3
+      ],
+      "n_designs": 110
+     },
+     "AAF-15_minus_D-Sec-14": {
+      "diff": -0.055,
+      "ci95": [
+       -0.132,
+       0.023
+      ],
+      "n_designs": 110
+     },
+     "Abl-noR1_minus_D-Sec-14": {
+      "diff": 0.068,
+      "ci95": [
+       0.009,
+       0.132
+      ],
+      "n_designs": 110
+     }
+    }
+   }
+  }
+ },
+ "R_f_imperfect_actions": {
+  "both": {
+   "0.0": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.0,
+     "pct": 70.0
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 190.0,
+     "pct": 86.4
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 199.0,
+     "pct": 90.5
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 184.0,
+     "pct": 83.6
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 181.0,
+     "pct": 82.3
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 155.0,
+     "pct": 70.5
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 89.0,
+     "pct": 40.5
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 82.0,
+     "pct": 37.3
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 55.0,
+     "pct": 25.0
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 74.0,
+     "pct": 33.6
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 106.0,
+     "pct": 48.2
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 76.0,
+     "pct": 34.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 102.0,
+     "pct": 46.4
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 92.0,
+     "pct": 41.8
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 121.0,
+     "pct": 55.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 108.0,
+     "pct": 49.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 147.0,
+     "pct": 66.8
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.0,
+     "pct": 63.6
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 147.0,
+     "pct": 79.9
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.0,
+     "pct": 71.4
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 49.0,
+     "pct": 22.3
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -13.6,
+     "AAF-14_minus_BlockAnyCVE": -12.3,
+     "AAF-15_minus_D-Sec-14": 2.8,
+     "AAF-15_minus_BlockAnyCVE": 4.1,
+     "Abl-noR1_minus_D-Sec-14": 6.9,
+     "Abl-noR1_minus_BlockAnyCVE": 8.2
+    }
+   },
+   "0.1": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.62,
+     "pct": 70.3
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 187.23,
+     "pct": 85.1
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 193.22,
+     "pct": 87.8
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 179.72,
+     "pct": 81.7
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 177.02,
+     "pct": 80.5
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 155.52,
+     "pct": 70.7
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 93.95,
+     "pct": 42.7
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 88.52,
+     "pct": 40.2
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 64.22,
+     "pct": 29.2
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 78.42,
+     "pct": 35.6
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 109.15,
+     "pct": 49.6
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 83.32,
+     "pct": 37.9
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 107.42,
+     "pct": 48.8
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 96.42,
+     "pct": 43.8
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 122.62,
+     "pct": 55.7
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 139.72,
+     "pct": 63.5
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 112.23,
+     "pct": 51.0
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 146.22,
+     "pct": 66.5
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.62,
+     "pct": 63.5
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 142.36,
+     "pct": 64.7
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 143.71,
+     "pct": 78.1
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 136.92,
+     "pct": 71.3
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 58.22,
+     "pct": 26.5
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -11.4,
+     "AAF-14_minus_BlockAnyCVE": -10.2,
+     "AAF-15_minus_D-Sec-14": 3.4,
+     "AAF-15_minus_BlockAnyCVE": 4.6,
+     "Abl-noR1_minus_D-Sec-14": 6.1,
+     "Abl-noR1_minus_BlockAnyCVE": 7.3
+    }
+   },
+   "0.2": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 155.48,
+     "pct": 70.7
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 184.72,
+     "pct": 84.0
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 187.68,
+     "pct": 85.3
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 175.68,
+     "pct": 79.9
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 173.28,
+     "pct": 78.8
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 156.28,
+     "pct": 71.0
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 99.2,
+     "pct": 45.1
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 95.28,
+     "pct": 43.3
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 73.68,
+     "pct": 33.5
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 83.08,
+     "pct": 37.8
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 112.6,
+     "pct": 51.2
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 90.88,
+     "pct": 41.3
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 113.08,
+     "pct": 51.4
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 101.08,
+     "pct": 45.9
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 124.48,
+     "pct": 56.6
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 140.68,
+     "pct": 63.9
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 116.72,
+     "pct": 53.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 145.68,
+     "pct": 66.2
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 140.48,
+     "pct": 63.9
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 145.04,
+     "pct": 65.9
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 140.64,
+     "pct": 76.4
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.08,
+     "pct": 71.4
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 67.68,
+     "pct": 30.8
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -9.2,
+     "AAF-14_minus_BlockAnyCVE": -8.1,
+     "AAF-15_minus_D-Sec-14": 4.1,
+     "AAF-15_minus_BlockAnyCVE": 5.2,
+     "Abl-noR1_minus_D-Sec-14": 5.4,
+     "Abl-noR1_minus_BlockAnyCVE": 6.5
+    }
+   },
+   "0.3": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 156.58,
+     "pct": 71.2
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 182.47,
+     "pct": 82.9
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 182.38,
+     "pct": 82.9
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 171.88,
+     "pct": 78.1
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 169.78,
+     "pct": 77.2
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 157.28,
+     "pct": 71.5
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 104.75,
+     "pct": 47.6
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 102.28,
+     "pct": 46.5
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 83.38,
+     "pct": 37.9
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 87.98,
+     "pct": 40.0
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 116.35,
+     "pct": 52.9
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 98.68,
+     "pct": 44.9
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 118.98,
+     "pct": 54.1
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 105.98,
+     "pct": 48.2
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 126.58,
+     "pct": 57.5
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 141.88,
+     "pct": 64.5
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 121.47,
+     "pct": 55.2
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 145.38,
+     "pct": 66.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 141.58,
+     "pct": 64.4
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 148.04,
+     "pct": 67.3
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 137.79,
+     "pct": 74.9
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.48,
+     "pct": 71.6
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 77.38,
+     "pct": 35.2
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -6.9,
+     "AAF-14_minus_BlockAnyCVE": -6.0,
+     "AAF-15_minus_D-Sec-14": 4.8,
+     "AAF-15_minus_BlockAnyCVE": 5.7,
+     "Abl-noR1_minus_D-Sec-14": 4.8,
+     "Abl-noR1_minus_BlockAnyCVE": 5.7
+    }
+   },
+   "0.4": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 157.92,
+     "pct": 71.8
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 180.48,
+     "pct": 82.0
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 177.32,
+     "pct": 80.6
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 168.32,
+     "pct": 76.5
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 166.52,
+     "pct": 75.7
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 158.52,
+     "pct": 72.1
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 110.6,
+     "pct": 50.3
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 109.52,
+     "pct": 49.8
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 93.32,
+     "pct": 42.4
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 93.12,
+     "pct": 42.3
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 120.4,
+     "pct": 54.7
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 106.72,
+     "pct": 48.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 125.12,
+     "pct": 56.9
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 111.12,
+     "pct": 50.5
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 128.92,
+     "pct": 58.6
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 143.32,
+     "pct": 65.1
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 126.48,
+     "pct": 57.5
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 145.32,
+     "pct": 66.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 142.92,
+     "pct": 65.0
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 151.36,
+     "pct": 68.8
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 135.16,
+     "pct": 73.5
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 138.12,
+     "pct": 71.9
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 87.32,
+     "pct": 39.7
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -4.7,
+     "AAF-14_minus_BlockAnyCVE": -3.9,
+     "AAF-15_minus_D-Sec-14": 5.5,
+     "AAF-15_minus_BlockAnyCVE": 6.3,
+     "Abl-noR1_minus_D-Sec-14": 4.1,
+     "Abl-noR1_minus_BlockAnyCVE": 4.9
+    }
+   },
+   "0.5": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 159.5,
+     "pct": 72.5
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 178.75,
+     "pct": 81.2
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 172.5,
+     "pct": 78.4
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 165.0,
+     "pct": 75.0
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 163.5,
+     "pct": 74.3
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 160.0,
+     "pct": 72.7
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 116.75,
+     "pct": 53.1
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 117.0,
+     "pct": 53.2
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 103.5,
+     "pct": 47.0
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 98.5,
+     "pct": 44.8
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 124.75,
+     "pct": 56.7
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 115.0,
+     "pct": 52.3
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 131.5,
+     "pct": 59.8
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 116.5,
+     "pct": 53.0
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 131.5,
+     "pct": 59.8
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 145.0,
+     "pct": 65.9
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 131.75,
+     "pct": 59.9
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 145.5,
+     "pct": 66.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 144.5,
+     "pct": 65.7
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 155.0,
+     "pct": 70.5
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 132.75,
+     "pct": 72.1
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 139.0,
+     "pct": 72.4
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 97.5,
+     "pct": 44.3
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -2.5,
+     "AAF-14_minus_BlockAnyCVE": -1.8,
+     "AAF-15_minus_D-Sec-14": 6.2,
+     "AAF-15_minus_BlockAnyCVE": 6.9,
+     "Abl-noR1_minus_D-Sec-14": 3.4,
+     "Abl-noR1_minus_BlockAnyCVE": 4.1
+    }
+   }
+  },
+  "patch_only": {
+   "0.0": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.0,
+     "pct": 70.0
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 190.0,
+     "pct": 86.4
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 199.0,
+     "pct": 90.5
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 184.0,
+     "pct": 83.6
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 181.0,
+     "pct": 82.3
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 155.0,
+     "pct": 70.5
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 89.0,
+     "pct": 40.5
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 82.0,
+     "pct": 37.3
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 55.0,
+     "pct": 25.0
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 74.0,
+     "pct": 33.6
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 106.0,
+     "pct": 48.2
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 76.0,
+     "pct": 34.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 102.0,
+     "pct": 46.4
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 92.0,
+     "pct": 41.8
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 121.0,
+     "pct": 55.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 108.0,
+     "pct": 49.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 147.0,
+     "pct": 66.8
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.0,
+     "pct": 63.6
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 147.0,
+     "pct": 79.9
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.0,
+     "pct": 71.4
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 49.0,
+     "pct": 22.3
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -13.6,
+     "AAF-14_minus_BlockAnyCVE": -12.3,
+     "AAF-15_minus_D-Sec-14": 2.8,
+     "AAF-15_minus_BlockAnyCVE": 4.1,
+     "Abl-noR1_minus_D-Sec-14": 6.9,
+     "Abl-noR1_minus_BlockAnyCVE": 8.2
+    }
+   },
+   "0.1": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.1,
+     "pct": 70.0
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 187.5,
+     "pct": 85.2
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 193.7,
+     "pct": 88.0
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 177.9,
+     "pct": 80.9
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 175.2,
+     "pct": 79.6
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 154.9,
+     "pct": 70.4
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 96.1,
+     "pct": 43.7
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 86.9,
+     "pct": 39.5
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 62.4,
+     "pct": 28.4
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 77.6,
+     "pct": 35.3
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 110.8,
+     "pct": 50.4
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 82.5,
+     "pct": 37.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 105.6,
+     "pct": 48.0
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 95.6,
+     "pct": 43.5
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 123.2,
+     "pct": 56.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 140.3,
+     "pct": 63.8
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 111.0,
+     "pct": 50.5
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 145.5,
+     "pct": 66.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 142.0,
+     "pct": 64.5
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 144.0,
+     "pct": 78.3
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 136.6,
+     "pct": 71.1
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 56.4,
+     "pct": 25.6
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -10.9,
+     "AAF-14_minus_BlockAnyCVE": -9.6,
+     "AAF-15_minus_D-Sec-14": 4.3,
+     "AAF-15_minus_BlockAnyCVE": 5.6,
+     "Abl-noR1_minus_D-Sec-14": 7.1,
+     "Abl-noR1_minus_BlockAnyCVE": 8.4
+    }
+   },
+   "0.2": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.2,
+     "pct": 70.1
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 185.0,
+     "pct": 84.1
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 188.4,
+     "pct": 85.6
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 171.8,
+     "pct": 78.1
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 169.4,
+     "pct": 77.0
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 154.8,
+     "pct": 70.4
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 103.2,
+     "pct": 46.9
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 91.8,
+     "pct": 41.7
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 69.8,
+     "pct": 31.7
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 81.2,
+     "pct": 36.9
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 115.6,
+     "pct": 52.5
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 89.0,
+     "pct": 40.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 109.2,
+     "pct": 49.6
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 99.2,
+     "pct": 45.1
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 125.4,
+     "pct": 57.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 141.6,
+     "pct": 64.4
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 114.0,
+     "pct": 51.8
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 144.0,
+     "pct": 65.5
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 144.0,
+     "pct": 65.5
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 141.0,
+     "pct": 76.6
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 136.2,
+     "pct": 70.9
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 63.8,
+     "pct": 29.0
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -8.0,
+     "AAF-14_minus_BlockAnyCVE": -6.9,
+     "AAF-15_minus_D-Sec-14": 6.0,
+     "AAF-15_minus_BlockAnyCVE": 7.1,
+     "Abl-noR1_minus_D-Sec-14": 7.5,
+     "Abl-noR1_minus_BlockAnyCVE": 8.6
+    }
+   },
+   "0.3": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.3,
+     "pct": 70.1
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 182.5,
+     "pct": 83.0
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 183.1,
+     "pct": 83.2
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 165.7,
+     "pct": 75.3
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 163.6,
+     "pct": 74.4
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 154.7,
+     "pct": 70.3
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 110.3,
+     "pct": 50.1
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 96.7,
+     "pct": 44.0
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 77.2,
+     "pct": 35.1
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 84.8,
+     "pct": 38.5
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 120.4,
+     "pct": 54.7
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 95.5,
+     "pct": 43.4
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 112.8,
+     "pct": 51.3
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 102.8,
+     "pct": 46.7
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 127.6,
+     "pct": 58.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 142.9,
+     "pct": 65.0
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 117.0,
+     "pct": 53.2
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 142.5,
+     "pct": 64.8
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 146.0,
+     "pct": 66.4
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 138.0,
+     "pct": 75.0
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 135.8,
+     "pct": 70.7
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 71.2,
+     "pct": 32.4
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -5.2,
+     "AAF-14_minus_BlockAnyCVE": -4.3,
+     "AAF-15_minus_D-Sec-14": 7.7,
+     "AAF-15_minus_BlockAnyCVE": 8.6,
+     "Abl-noR1_minus_D-Sec-14": 7.9,
+     "Abl-noR1_minus_BlockAnyCVE": 8.8
+    }
+   },
+   "0.4": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.4,
+     "pct": 70.2
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 180.0,
+     "pct": 81.8
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 177.8,
+     "pct": 80.8
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 159.6,
+     "pct": 72.5
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 157.8,
+     "pct": 71.7
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 154.6,
+     "pct": 70.3
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 117.4,
+     "pct": 53.4
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 101.6,
+     "pct": 46.2
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 84.6,
+     "pct": 38.5
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 88.4,
+     "pct": 40.2
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 125.2,
+     "pct": 56.9
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 102.0,
+     "pct": 46.4
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 116.4,
+     "pct": 52.9
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 106.4,
+     "pct": 48.4
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 129.8,
+     "pct": 59.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 144.2,
+     "pct": 65.5
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 120.0,
+     "pct": 54.5
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 141.0,
+     "pct": 64.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 148.0,
+     "pct": 67.3
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 135.0,
+     "pct": 73.4
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 135.4,
+     "pct": 70.5
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 78.6,
+     "pct": 35.7
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -2.3,
+     "AAF-14_minus_BlockAnyCVE": -1.5,
+     "AAF-15_minus_D-Sec-14": 9.3,
+     "AAF-15_minus_BlockAnyCVE": 10.1,
+     "Abl-noR1_minus_D-Sec-14": 8.3,
+     "Abl-noR1_minus_BlockAnyCVE": 9.1
+    }
+   },
+   "0.5": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.5,
+     "pct": 70.2
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 177.5,
+     "pct": 80.7
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 172.5,
+     "pct": 78.4
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 153.5,
+     "pct": 69.8
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 152.0,
+     "pct": 69.1
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 154.5,
+     "pct": 70.2
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 124.5,
+     "pct": 56.6
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 106.5,
+     "pct": 48.4
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 92.0,
+     "pct": 41.8
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 92.0,
+     "pct": 41.8
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 130.0,
+     "pct": 59.1
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 108.5,
+     "pct": 49.3
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 120.0,
+     "pct": 54.5
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 110.0,
+     "pct": 50.0
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 132.0,
+     "pct": 60.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 145.5,
+     "pct": 66.1
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 123.0,
+     "pct": 55.9
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 139.5,
+     "pct": 63.4
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 150.0,
+     "pct": 68.2
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 132.0,
+     "pct": 71.7
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 135.0,
+     "pct": 70.3
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 86.0,
+     "pct": 39.1
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": 0.4,
+     "AAF-14_minus_BlockAnyCVE": 1.1,
+     "AAF-15_minus_D-Sec-14": 10.9,
+     "AAF-15_minus_BlockAnyCVE": 11.6,
+     "Abl-noR1_minus_D-Sec-14": 8.6,
+     "Abl-noR1_minus_BlockAnyCVE": 9.3
+    }
+   }
+  },
+  "mitigate_only": {
+   "0.0": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.0,
+     "pct": 70.0
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 190.0,
+     "pct": 86.4
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 199.0,
+     "pct": 90.5
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 184.0,
+     "pct": 83.6
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 181.0,
+     "pct": 82.3
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 155.0,
+     "pct": 70.5
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 89.0,
+     "pct": 40.5
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 82.0,
+     "pct": 37.3
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 55.0,
+     "pct": 25.0
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 74.0,
+     "pct": 33.6
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 106.0,
+     "pct": 48.2
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 76.0,
+     "pct": 34.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 102.0,
+     "pct": 46.4
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 92.0,
+     "pct": 41.8
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 121.0,
+     "pct": 55.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 108.0,
+     "pct": 49.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 147.0,
+     "pct": 66.8
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.0,
+     "pct": 63.2
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.0,
+     "pct": 63.6
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 147.0,
+     "pct": 79.9
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.0,
+     "pct": 71.4
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 49.0,
+     "pct": 22.3
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -13.6,
+     "AAF-14_minus_BlockAnyCVE": -12.3,
+     "AAF-15_minus_D-Sec-14": 2.8,
+     "AAF-15_minus_BlockAnyCVE": 4.1,
+     "Abl-noR1_minus_D-Sec-14": 6.9,
+     "Abl-noR1_minus_BlockAnyCVE": 8.2
+    }
+   },
+   "0.1": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.4,
+     "pct": 70.2
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 189.6,
+     "pct": 86.2
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 198.4,
+     "pct": 90.2
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 185.7,
+     "pct": 84.4
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 182.7,
+     "pct": 83.0
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 155.5,
+     "pct": 70.7
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 86.7,
+     "pct": 39.4
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 83.5,
+     "pct": 38.0
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 56.7,
+     "pct": 25.8
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 74.7,
+     "pct": 34.0
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 104.2,
+     "pct": 47.4
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 76.7,
+     "pct": 34.9
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 103.7,
+     "pct": 47.1
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 92.7,
+     "pct": 42.1
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 120.3,
+     "pct": 54.7
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 138.3,
+     "pct": 62.9
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 109.1,
+     "pct": 49.6
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 147.6,
+     "pct": 67.1
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 139.5,
+     "pct": 63.4
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.2,
+     "pct": 63.7
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 146.6,
+     "pct": 79.7
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.2,
+     "pct": 71.5
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 50.7,
+     "pct": 23.0
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -14.2,
+     "AAF-14_minus_BlockAnyCVE": -12.8,
+     "AAF-15_minus_D-Sec-14": 1.8,
+     "AAF-15_minus_BlockAnyCVE": 3.2,
+     "Abl-noR1_minus_D-Sec-14": 5.8,
+     "Abl-noR1_minus_BlockAnyCVE": 7.2
+    }
+   },
+   "0.2": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 154.8,
+     "pct": 70.4
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 189.2,
+     "pct": 86.0
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 197.8,
+     "pct": 89.9
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 187.4,
+     "pct": 85.2
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 184.4,
+     "pct": 83.8
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 156.0,
+     "pct": 70.9
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 84.4,
+     "pct": 38.4
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 85.0,
+     "pct": 38.6
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 58.4,
+     "pct": 26.5
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 75.4,
+     "pct": 34.3
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 102.4,
+     "pct": 46.5
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 77.4,
+     "pct": 35.2
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 105.4,
+     "pct": 47.9
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 93.4,
+     "pct": 42.5
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 119.6,
+     "pct": 54.4
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 137.6,
+     "pct": 62.5
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 110.2,
+     "pct": 50.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 148.2,
+     "pct": 67.4
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 140.0,
+     "pct": 63.6
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.4,
+     "pct": 63.8
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 146.2,
+     "pct": 79.5
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.4,
+     "pct": 71.6
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 52.4,
+     "pct": 23.8
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -14.8,
+     "AAF-14_minus_BlockAnyCVE": -13.4,
+     "AAF-15_minus_D-Sec-14": 0.8,
+     "AAF-15_minus_BlockAnyCVE": 2.2,
+     "Abl-noR1_minus_D-Sec-14": 4.7,
+     "Abl-noR1_minus_BlockAnyCVE": 6.1
+    }
+   },
+   "0.3": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 155.2,
+     "pct": 70.5
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 188.8,
+     "pct": 85.8
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 197.2,
+     "pct": 89.6
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 189.1,
+     "pct": 86.0
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 186.1,
+     "pct": 84.6
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 156.5,
+     "pct": 71.1
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 82.1,
+     "pct": 37.3
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 86.5,
+     "pct": 39.3
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 60.1,
+     "pct": 27.3
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 76.1,
+     "pct": 34.6
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 100.6,
+     "pct": 45.7
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 78.1,
+     "pct": 35.5
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 107.1,
+     "pct": 48.7
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 94.1,
+     "pct": 42.8
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 118.9,
+     "pct": 54.0
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 136.9,
+     "pct": 62.2
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 111.3,
+     "pct": 50.6
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 148.8,
+     "pct": 67.6
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 140.5,
+     "pct": 63.9
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.6,
+     "pct": 63.9
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 145.8,
+     "pct": 79.2
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.6,
+     "pct": 71.7
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 54.1,
+     "pct": 24.6
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -15.5,
+     "AAF-14_minus_BlockAnyCVE": -14.1,
+     "AAF-15_minus_D-Sec-14": -0.2,
+     "AAF-15_minus_BlockAnyCVE": 1.2,
+     "Abl-noR1_minus_D-Sec-14": 3.6,
+     "Abl-noR1_minus_BlockAnyCVE": 5.0
+    }
+   },
+   "0.4": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 155.6,
+     "pct": 70.7
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 188.4,
+     "pct": 85.6
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 196.6,
+     "pct": 89.4
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 190.8,
+     "pct": 86.7
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 187.8,
+     "pct": 85.4
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 157.0,
+     "pct": 71.4
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 79.8,
+     "pct": 36.3
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 88.0,
+     "pct": 40.0
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 61.8,
+     "pct": 28.1
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 76.8,
+     "pct": 34.9
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 98.8,
+     "pct": 44.9
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 78.8,
+     "pct": 35.8
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 108.8,
+     "pct": 49.5
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 94.8,
+     "pct": 43.1
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 118.2,
+     "pct": 53.7
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 136.2,
+     "pct": 61.9
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 112.4,
+     "pct": 51.1
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 149.4,
+     "pct": 67.9
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 141.0,
+     "pct": 64.1
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 140.8,
+     "pct": 64.0
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 145.4,
+     "pct": 79.0
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 137.8,
+     "pct": 71.8
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 55.8,
+     "pct": 25.4
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -16.0,
+     "AAF-14_minus_BlockAnyCVE": -14.7,
+     "AAF-15_minus_D-Sec-14": -1.1,
+     "AAF-15_minus_BlockAnyCVE": 0.2,
+     "Abl-noR1_minus_D-Sec-14": 2.7,
+     "Abl-noR1_minus_BlockAnyCVE": 4.0
+    }
+   },
+   "0.5": {
+    "AAF-14": {
+     "n": 220,
+     "expected_correct": 156.0,
+     "pct": 70.9
+    },
+    "AAF-15": {
+     "n": 220,
+     "expected_correct": 188.0,
+     "pct": 85.5
+    },
+    "Abl-noR1": {
+     "n": 220,
+     "expected_correct": 196.0,
+     "pct": 89.1
+    },
+    "D-Sec-14": {
+     "n": 220,
+     "expected_correct": 192.5,
+     "pct": 87.5
+    },
+    "BlockAnyCVE": {
+     "n": 220,
+     "expected_correct": 189.5,
+     "pct": 86.1
+    },
+    "PL-B": {
+     "n": 220,
+     "expected_correct": 157.5,
+     "pct": 71.6
+    },
+    "D-SRE-14": {
+     "n": 220,
+     "expected_correct": 77.5,
+     "pct": 35.2
+    },
+    "D-DevOps-14": {
+     "n": 220,
+     "expected_correct": 89.5,
+     "pct": 40.7
+    },
+    "D-FinOps-14": {
+     "n": 220,
+     "expected_correct": 63.5,
+     "pct": 28.9
+    },
+    "AlwaysRollback": {
+     "n": 220,
+     "expected_correct": 77.5,
+     "pct": 35.2
+    },
+    "Dominant": {
+     "n": 220,
+     "expected_correct": 97.0,
+     "pct": 44.1
+    },
+    "Canary": {
+     "n": 220,
+     "expected_correct": 79.5,
+     "pct": 36.1
+    },
+    "SecGate": {
+     "n": 220,
+     "expected_correct": 110.5,
+     "pct": 50.2
+    },
+    "Pipeline": {
+     "n": 220,
+     "expected_correct": 95.5,
+     "pct": 43.4
+    },
+    "WSM": {
+     "n": 220,
+     "expected_correct": 117.5,
+     "pct": 53.4
+    },
+    "WSM-bonus": {
+     "n": 220,
+     "expected_correct": 135.5,
+     "pct": 61.6
+    },
+    "B5-AD": {
+     "n": 220,
+     "expected_correct": 113.5,
+     "pct": 51.6
+    },
+    "B6-AD": {
+     "n": 220,
+     "expected_correct": 150.0,
+     "pct": 68.2
+    },
+    "B6-14E-AD": {
+     "n": 220,
+     "expected_correct": 141.5,
+     "pct": 64.3
+    },
+    "B5-AD-GPT": {
+     "n": 220,
+     "expected_correct": 141.0,
+     "pct": 64.1
+    },
+    "B6-AD-GPT": {
+     "n": 184,
+     "expected_correct": 145.0,
+     "pct": 78.8
+    },
+    "B6-14E-AD-GPT": {
+     "n": 192,
+     "expected_correct": 138.0,
+     "pct": 71.9
+    },
+    "AlwaysNone": {
+     "n": 220,
+     "expected_correct": 57.5,
+     "pct": 26.1
+    },
+    "diffs_pts": {
+     "AAF-14_minus_D-Sec-14": -16.6,
+     "AAF-14_minus_BlockAnyCVE": -15.2,
+     "AAF-15_minus_D-Sec-14": -2.0,
+     "AAF-15_minus_BlockAnyCVE": -0.6,
+     "Abl-noR1_minus_D-Sec-14": 1.6,
+     "Abl-noR1_minus_BlockAnyCVE": 3.0
+    }
+   }
+  }
+ },
+ "R_f_q0_reproduces_frozen": true
+}
