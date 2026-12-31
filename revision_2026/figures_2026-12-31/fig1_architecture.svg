@@ -30,37 +30,40 @@
   <text x="474" y="148" class="s">actions competing?</text>
 
   <rect x="670" y="60" width="190" height="96" rx="8" class="det"/>
-  <text x="684" y="86" class="t">Arbitration</text>
-  <text x="684" y="106" class="t">rules</text>
-  <text x="684" y="130" class="s">versioned (v1.4</text>
-  <text x="684" y="148" class="s">primary; v1.5)</text>
+  <text x="684" y="80" class="s" font-weight="bold" fill="#2e7d32">Pillar 1</text>
+  <text x="684" y="100" class="t">Arbitration rules</text>
+  <text x="684" y="124" class="s">cross-domain priorities;</text>
+  <text x="684" y="142" class="s">versioned (v1.4, v1.5)</text>
 
   <rect x="900" y="60" width="180" height="96" rx="8" class="det"/>
-  <text x="914" y="86" class="t">Recommendation</text>
-  <text x="914" y="110" class="s">one action label</text>
-  <text x="914" y="128" class="s">+ decision record</text>
+  <text x="914" y="86" class="t">Frozen</text>
+  <text x="914" y="106" class="t">recommendation</text>
+  <text x="914" y="128" class="s">action label +</text>
+  <text x="914" y="146" class="s">decision record</text>
 
   <rect x="1120" y="60" width="250" height="96" rx="8" class="hum"/>
   <text x="1134" y="86" class="t">Accountable person</text>
   <text x="1134" y="110" class="s">accepts, modifies or rejects;</text>
   <text x="1134" y="128" class="s">asks questions</text>
 
-  <rect x="460" y="210" width="170" height="104" rx="8" class="llm"/>
-  <text x="474" y="236" class="t">Investigator</text>
-  <text x="474" y="258" class="s">language model;</text>
-  <text x="474" y="276" class="s">read-only tools;</text>
-  <text x="474" y="294" class="s">returns evidence only</text>
+  <rect x="460" y="210" width="170" height="110" rx="8" class="llm"/>
+  <text x="474" y="230" class="s" font-weight="bold" fill="#1565c0">Pillar 2</text>
+  <text x="474" y="250" class="t">Bounded</text>
+  <text x="474" y="270" class="t">investigation</text>
+  <text x="474" y="290" class="s">LLM, read-only tools;</text>
+  <text x="474" y="306" class="s">returns evidence only</text>
 
-  <rect x="670" y="210" width="190" height="104" rx="8" class="det"/>
+  <rect x="670" y="210" width="190" height="110" rx="8" class="det"/>
   <text x="684" y="236" class="t">Normalisation</text>
   <text x="684" y="256" class="t">and provenance</text>
   <text x="684" y="280" class="s">deterministic</text>
 
-  <rect x="900" y="210" width="180" height="104" rx="8" class="llm"/>
-  <text x="914" y="236" class="t">Explanation</text>
-  <text x="914" y="258" class="s">language model;</text>
-  <text x="914" y="276" class="s">action field</text>
-  <text x="914" y="294" class="s">enforced</text>
+  <rect x="900" y="210" width="180" height="110" rx="8" class="llm"/>
+  <text x="914" y="230" class="s" font-weight="bold" fill="#1565c0">Pillar 3</text>
+  <text x="914" y="250" class="t">Protected</text>
+  <text x="914" y="270" class="t">explanation</text>
+  <text x="914" y="290" class="s">LLM; action field</text>
+  <text x="914" y="306" class="s">enforced</text>
 
   <path d="M200,108 L238,108" class="ln" marker-end="url(#a)"/>
   <path d="M420,108 L458,108" class="ln" marker-end="url(#a)"/>
