@@ -1,18 +1,23 @@
-measure qwen: 49 jobs
-B5-ADR OTA-22-W 2 Rollback to stable deployment
-B6-AD OTN-14-W 2 Patch or block release
-AAF-15 OTN-20 2 No action (observe)
-AAF-14 OTA-02-W 1 Rollback to stable deployment
-B5-AD OTN-21 2 Patch or block release
-AAF-15 OTA-06 1 Mitigate and monitor
-B5-ADR OTN-19 2 No action (observe)
-B5-ADR OTN-21-W 1 Mitigate and monitor
-B5-ADR OTA-34-W 1 Rollback to stable deployment
-B5-ADR OTA-06 3 Rollback to stable deployment
-AAF-15 OTN-10-W 1 Mitigate and monitor
-B6-AD OTA-14-W 3 Rollback to stable deployment
-B6-14E-AD OTA-18 3 No action (observe)
-B5-AD OTA-31 3 Patch or block release
+measure qwen: 35 jobs
+B6-AD OTA-33 2 Rollback to stable deployment
+B6-AD OTN-32-W 1 No action (observe)
+B5-AD OTN-26-W 3 Rollback to stable deployment
+AAF-15 OTA-26-W 1 Rollback to stable deployment
+AAF-14 OTA-06-W 3 Rollback to stable deployment
+B6-14E-AD OTN-08-W 1 Rollback to stable deployment
+B6-14E-AD OTN-22-W 3 Patch or block release
+AAF-14 OTA-22 1 Patch or block release
+B5-AD OTA-26 2 Rollback to stable deployment
+B5-ADR OTA-29 2 Rollback to stable deployment
+B6-14E-AD OTN-32 3 Mitigate and monitor
+AAF-14 OTA-29 3 Rollback to stable deployment
+AAF-14 OTA-30 2 Scale adjustment
+AAF-14 OTN-15 3 Rollback to stable deployment
+AAF-15 OTN-02 3 Rollback to stable deployment
+B5-ADR OTA-31 1 No action (observe)
+AAF-14 OTN-41 1 Patch or block release
+B5-ADR OTA-05 1 Rollback to stable deployment
+B5-ADR OTN-12 3 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -22,15 +27,15 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 217, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, RA.COORD_B6))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
-    call = runtime.domain_agent(agent, evidence, available)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
-    obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 213, in <lambda>
+    return lambda c: run_agentic_only(c, make_runtime(gpt, False, AR.COORDINATOR_SYSTEM))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 219, in run_agentic_only
+    coord = runtime.coordinator(outputs, known)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 248, in coordinator
+    obj, raw, usage, latency = self._call(COORDINATOR_SYSTEM, payload)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 199, in _call
     return super()._call(instructions, payload)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
