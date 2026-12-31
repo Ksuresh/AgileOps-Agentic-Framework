@@ -1,0 +1,31 @@
+# Post hoc robustness exercise (Addendum X item 2) — specification, frozen before execution
+
+**Status:** written 31 Dec 2026 before any analysis code was run; SHA-256 of this file and of `robustness_x.py` are recorded in the execution chronology and committed before the first run. **Explicitly post hoc:** specified after all registered results (Studies 17–19) were known. It does not alter the registered primary analyses, hypotheses, case sets, comparator decisions, oracles, rule sets or scoring, and its results are reported separately from the confirmatory results. No new experiments, infrastructure measurements, model calls or paid evaluations. After this exercise, analytical expansion is closed (author, 31 Dec, 16:41 IST).
+
+## Inputs (frozen, read-only)
+- Measurements and decisions: `outcome_study17a/` (Online Boutique, OB), `outcome_study17b/` (Sock Shop, SS), `outcome_study19/measure/` (OpenTelemetry Demo, OTel): `measurements/rep*/*.json`, `decisions/*.jsonl`, `calibration/calibration.json`.
+- Frozen functions imported unchanged from `outcome_study/analyze17.py` (sha256 39af967f…): `outcome_table`, `load_decisions` (primary majority-state rule), `score`, `compare_designs`, `design_bootstrap`, `summary`, family lists. `derive_b3` is **not** called (it writes files). `STATE_OF` (label → state) from `outcome_study/analyze.py`.
+- Primary fault set exactly as registered: fault cases with design stratum ≠ S1P (OB 74, SS 72, OTel 74; 220 executions, 110 designs).
+
+## Deciders reported
+All deciders present in the frozen decisions; headline set: AAF-14 (v1.4, primary), AAF-15 (v1.5, secondary), Abl-noR1, D-Sec-14, BlockAnyCVE, PL-B, D-SRE-14, D-DevOps-14, D-FinOps-14, AlwaysRollback, Dominant, Canary, SecGate, Pipeline, WSM, WSM-bonus, B5-AD, B6-AD, B6-14E-AD, B5-AD-GPT, B6-AD-GPT, B6-14E-AD-GPT, AlwaysNone. Language-model deciders are scored on the cases they decided, as in the frozen analysis.
+
+## Statistical conventions (unchanged from the registered analysis)
+Design-level exact two-sided sign test (AAF-14 vs each comparator), Holm within the same families as registered (H17.2 experts + fixed; H17.3 LLM six; H17.7 industry three; H17.8 LODO four; H17.6 AAF-15 vs AAF-14 single test; WSM pair as supplementary family of two); cluster bootstrap over designs (10,000 resamples, seed 1717) for AAF-14 − D-Sec-14, AAF-14 − BlockAnyCVE, AAF-14 − D-SRE-14, AAF-15 − D-Sec-14, Abl-noR1 − D-Sec-14. All p values are post hoc and are reported as such; none replaces a registered result.
+
+## Analyses
+
+**R-a. Excluding Online Boutique (SS + OTel).** Pool SS and OTel only (146 executions, 73 designs). Report O1/O2 per decider, the design-level tests above and the bootstraps. Rationale: OB validity depended on Amendment 20.
+
+**R-b. 27-setting oracle-threshold sweep.** The grid used for Studies 14–16 (`outcome_study/sensitivity_confirm.py`): reliability threshold factor f ∈ {1.5, 2.0, 3.0} × the service's healthy median p95 (healthy median = registered threshold / 2); error threshold e ∈ {0.5, 1.0, 2.0}%; cost threshold c ∈ {200, 300, 400} m. For each setting, O1 sets are recomputed from the frozen replicate measurements with the registered averaging (p95, error rate and footprint averaged over replicates; security violated if any replicate violates; p95 missing = reliability violation). Decisions are unchanged. Report per setting the pooled O1 accuracy of every decider; the min/max for the headline deciders; and the number of settings in which AAF-14 is ≥ and > each comparator, and AAF-15 ≥ / > D-Sec-14. Descriptive (no tests). Check: the default setting (2.0, 1.0, 300) must reproduce the frozen pooled O1 counts exactly.
+
+**R-c. Replicate-agreeing cases only.** Restrict the primary fault set to executions whose two measurement replicates give the same O1 set (frozen field `reps_agree_O1`). Report the number retained per application, O1/O2 per decider, the design-level tests and bootstraps (pooled three applications).
+
+**R-d. Analytical random-chance baseline.** Two action-selection distributions, defined in advance: (d1) uniform over the five measured action states {none, rollback, patch, mitigate, scale} (p = 1/5 each); (d2) uniform over the eight recommendation labels, mapped to states by the frozen mapping (none 3/8, rollback 2/8, patch 1/8, mitigate 1/8, scale 1/8). For each primary case, expected O1 correctness = Σ p(state)·1[state ∈ O1]; likewise O2. Report the expected count over 220 executions (and per application) with a 95% interval from the exact variance of a sum of independent Bernoulli variables (normal approximation), beside every decider's observed count.
+
+**R-e. Pareto non-dominance oracle.** For each case, an action state is Pareto-acceptable if no other state has a violation vector (reliability, security, cost; replicate-averaged as registered) that is ≤ in every component and < in at least one. The Pareto set contains the O1 set. (e1) three violation types (primary for this exercise); (e2) adds feature loss (feature not delivered = 1) as a fourth component. Report Pareto-set sizes, O1-style accuracy of every decider under e1 and e2, the design-level tests and bootstraps (pooled).
+
+**R-f. Hypothetical imperfect patch and mitigation.** Assumption (hypothetical; not measured): a patch (or mitigation) fails independently with probability q per case; a failed action leaves the system as measured under *none* (same violation vector, feature status and footprint as the measured *none* state). Variants: both actions fail with probability q (independently); patch only; mitigation only; q ∈ {0, 0.1, 0.2, 0.3, 0.4, 0.5}. For each case, the O1 set is recomputed in each of the (up to) four failure realisations, and each decider's expected O1 correctness is the probability-weighted indicator. Report pooled expected O1 accuracy for every decider and the expected differences AAF-14/AAF-15/Abl-noR1 − D-Sec-14 and − BlockAnyCVE. Descriptive (no tests). q = 0 must reproduce the frozen counts.
+
+## Reporting
+Every result is reported, supportive, contradictory or inconclusive, in `results.json` and `REPORT.md`. An independent verifier (separate agent, no access to this script's code before producing its own numbers) recomputes R-a to R-f from the raw files and the specification; discrepancies are reported, not hidden.
