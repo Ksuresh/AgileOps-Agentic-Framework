@@ -8,7 +8,7 @@ Scope: primary fault set, 220 executions / 110 designs (OB 74, SS 72, OTel 74). 
 
 | Finding in the registered analysis | R-a excl. OB | R-b 27 thresholds | R-c replicate-agreeing | R-e Pareto (3 types) | R-f imperfect actions | Verdict |
 |---|---|---|---|---|---|---|
-| v1.4 beats DevOps-, SRE-, FinOps-only, always-rollback, most-severe-domain, the three industry defaults, unguided Qwen | holds (all p_Holm ≤ 0.0007; SRE-only and most-severe-domain now significant) | holds in 27/27 settings | holds | holds | n/a (descriptive) | **Robust** |
+| v1.4 beats DevOps-, SRE-, FinOps-only, always-rollback, most-severe-domain, the three industry defaults, unguided Qwen | holds (all p_Holm ≤ 0.0034, security gate highest; SRE-only and most-severe-domain now significant) | holds in 27/27 settings | holds | holds (Pareto + feature loss: SRE-only and most severe domain no longer distinguishable, p_Holm 0.16) | n/a (descriptive) | **Robust, one exception** |
 | Security-only and BlockAnyCVE ahead of v1.4 | holds (−13.7 [−25.3, −2.1]; p_Holm 0.12) | holds in 27/27 (v1.4 never ≥ either) | holds (−14.0 [−24.3, −3.9]; p_Holm 0.098) | **strengthens: significant** (12/34 designs, p_Holm 0.0033; −16.4 [−25.5, −7.3]) | shrinks as patching becomes unreliable; ≈0 at 50% patch failure | **Robust; v1.4's deficit depends on perfect patching** |
 | v1.5 more accurate than v1.4 (H17.6) | holds (9/0) | holds 27/27 | holds (23/0) | holds (24/0) | holds | **Robust** |
 | v1.5 overall ahead of security-only (190 vs 184; descriptive) | **reverses** (121 vs 125; −2.7 [−13.0, 8.2]) | v1.5 ≥ security-only in 21/27, > in 19/27 | 178 vs 172 (+2.9 [−6.2, 11.9]) | **tie** (191 vs 191) | grows with patch failure; shrinks with mitigation failure | **Not robust: depends on Online Boutique, thresholds and oracle** |
@@ -67,6 +67,9 @@ A separate agent implemented R-a to R-f from SPEC.md and the raw files without r
 3. B3-14 has no OTel derived decisions (the frozen `derive_b3` was deliberately not run), so its rows cover 146 pooled cases; it is not a headline decider.
 4. R-b compares accuracy proportions; for GPT deciders with fewer decided cases, counts would give different tallies (v1.4 ≥ GPT v1.0 policy in 24/27 by count vs 0/27 by proportion; ≥ GPT full policy 27/27 vs 6/27). Proportions are the appropriate basis.
 5. R-b, R-e and R-f report the 23 headline deciders; R-a and R-c report all.
+
+## 8a. Correction (31 Dec 2026, after the independent claim check of manuscript v0.7)
+The §1 summary row originally stated "all p_Holm ≤ 0.0007" for R-a; the security gate's value is 0.0034 (§2 lists SecGate 29/10, p_Holm 0.0034). The same row now also records the e2 exception from §6. No result changed.
 
 ## 9. Implications for the manuscript (post hoc; separate from the confirmatory results)
 1. The arbitration findings against single-domain, simple fixed, compensatory and default policies are robust to every perturbation tested.
