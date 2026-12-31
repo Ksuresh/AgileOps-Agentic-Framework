@@ -9,4 +9,5 @@
   the only change is the registered data-folder substitution (DIRS → outcome_study19/measure).
 - Qwen coverage: 2,944 of 2,952 decisions (8 B6-AD single runs missing after 2 retry rounds; majority over the
   available runs, as the frozen analysis specifies; failures-as-escalation sensitivity reported).
-- Independent verification: pending (separate scorer, own code).
+- Independent verification: `independent_scorer/` (separate agent, own code, 31 Dec): all primary counts, tests, bootstraps, coverage and boundary measures match; corrections: 2 (not 3) missing B6-AD keys on primary cases; errors-as-escalation reported under the frozen per-error-row reading and the per-key reading.
+- `frozen_analysis_2026-12-31/oracle_sensitivity_study19.json`: frozen `oracle_sensitivity17.py` (23b960ac…) run on Study 19 in a detached worktree (Amendment 22 orderings).
