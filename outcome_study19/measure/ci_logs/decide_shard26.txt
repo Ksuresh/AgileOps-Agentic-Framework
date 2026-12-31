@@ -1,14 +1,14 @@
-measure qwen: 24 jobs
-B6-AD OTA-29-W 3 RuntimeError: model call failed: ['ValueError']
-B6-14E-AD OTA-32-W 3 Rollback to stable deployment
-AAF-14 OTA-12-W 2 Rollback to stable deployment
-B5-ADR OTN-01-W 2 Rollback to stable deployment
-B5-AD OTA-40 3 Rollback to stable deployment
-B6-14E-AD OTA-10-W 1 Rollback to stable deployment
-AAF-15 OTA-11 3 Patch or block release
-B5-ADR OTN-30-W 1 No action (observe)
-AAF-15 OTA-13-W 1 Patch or block release
-B5-ADR OTA-37-W 3 Scale adjustment
+measure qwen: 15 jobs
+B6-AD OTA-29-W 3 Rollback to stable deployment
+B5-ADR OTA-38-W 2 Patch or block release
+B6-14E-AD OTA-13-W 1 Patch or block release
+AAF-15 OTA-15 3 Rollback to stable deployment
+B6-AD OTA-42 3 Patch or block release
+B5-ADR OTA-31 2 Patch or block release
+B6-AD OTA-34-W 1 Rollback to stable deployment
+B5-ADR OTA-24-W 2 Mitigate and monitor
+AAF-14 OTN-05-W 1 Scale adjustment
+AAF-14 OTN-26-W 1 Rollback to stable deployment
 Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 290, in <module>
     main()
@@ -18,12 +18,12 @@ Traceback (most recent call last):
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 258, in one
     res = fns[arm](v)
           ^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 215, in <lambda>
-    return lambda c: run_agentic_only(c, make_runtime(gpt, True, AR.COORDINATOR_SYSTEM))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 214, in run_agentic_only
-    second = runtime.domain_agent(agent, evidence, available, [result])
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/outcome_study/decide17.py", line 213, in <lambda>
+    return lambda c: run_agentic_only(c, make_runtime(gpt, False, AR.COORDINATOR_SYSTEM))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/hybrid.py", line 206, in run_agentic_only
+    call = runtime.domain_agent(agent, evidence, available)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/AgileOps-Agentic-Framework/AgileOps-Agentic-Framework/agentic_experiments/agentic_runtime.py", line 214, in domain_agent
     obj, raw, usage, latency = self._call(AGENT_SYSTEM, payload)
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
