@@ -1,0 +1,210 @@
+{
+ "rule": "SELECTION_RULE.md",
+ "eligible_pool": {
+  "C1": {
+   "correct": 57,
+   "incorrect": 32
+  },
+  "C2": {
+   "correct": 15,
+   "incorrect": 21
+  },
+  "C3": {
+   "correct": 42,
+   "incorrect": 2
+  },
+  "C4": {
+   "correct": 103,
+   "incorrect": 74
+  }
+ },
+ "substitutions": [],
+ "scenarios": [
+  {
+   "category": "C3",
+   "folder": "outcome_study17a",
+   "study": "Study 17",
+   "application": "Online Boutique",
+   "case": "OBN-05",
+   "decision_key": "OBN-05",
+   "design": "outcome_study17a:OB-05",
+   "O1": [
+    "patch",
+    "rollback"
+   ],
+   "AAF14_action": "Rollback to stable deployment",
+   "AAF14_state": "rollback",
+   "AAF14_correct": true,
+   "domain_actions": {
+    "D-DevOps-14": "Rollback to stable deployment",
+    "D-SRE-14": "Mitigate and monitor",
+    "D-FinOps-14": "No action (observe)",
+    "D-Sec-14": "Patch or block release"
+   },
+   "order": "185e4eae831066455aebc95813d98c99df01487c0a3f054bac5da66f79e956ae"
+  },
+  {
+   "category": "C3",
+   "folder": "outcome_study19/measure",
+   "study": "Study 19",
+   "application": "OpenTelemetry Demo",
+   "case": "OTA-36",
+   "decision_key": "OTA-36",
+   "design": "outcome_study19/measure:OT-36",
+   "O1": [
+    "mitigate",
+    "patch"
+   ],
+   "AAF14_action": "Rollback to stable deployment",
+   "AAF14_state": "rollback",
+   "AAF14_correct": false,
+   "domain_actions": {
+    "D-DevOps-14": "Block release and fix pipeline",
+    "D-SRE-14": "Mitigate and monitor",
+    "D-FinOps-14": "No action (observe)",
+    "D-Sec-14": "Patch or block release"
+   },
+   "order": "3fce8a855e50609734a8d240961650d9582f18a3a02693ed129d33b39f7f8191"
+  },
+  {
+   "category": "C1",
+   "folder": "outcome_study19/measure",
+   "study": "Study 19",
+   "application": "OpenTelemetry Demo",
+   "case": "OTA-38",
+   "decision_key": "OTA-38",
+   "design": "outcome_study19/measure:OT-38",
+   "O1": [
+    "patch"
+   ],
+   "AAF14_action": "Patch or block release",
+   "AAF14_state": "patch",
+   "AAF14_correct": true,
+   "domain_actions": {
+    "D-DevOps-14": "Block release and fix pipeline",
+    "D-SRE-14": "No action (observe)",
+    "D-FinOps-14": "Scale adjustment",
+    "D-Sec-14": "Patch or block release"
+   },
+   "order": "09d636d6fa2d1e0f56c109667ae455d98b9ef92976534934d1aff027f670c447"
+  },
+  {
+   "category": "C1",
+   "folder": "outcome_study17b",
+   "study": "Study 17",
+   "application": "Sock Shop",
+   "case": "SSA-41",
+   "decision_key": "SSA-41",
+   "design": "outcome_study17b:SS-41",
+   "O1": [
+    "rollback"
+   ],
+   "AAF14_action": "Patch or block release",
+   "AAF14_state": "patch",
+   "AAF14_correct": false,
+   "domain_actions": {
+    "D-DevOps-14": "No action (observe)",
+    "D-SRE-14": "No action (observe)",
+    "D-FinOps-14": "Scale adjustment",
+    "D-Sec-14": "Patch or block release"
+   },
+   "order": "14618dc46147d9483967dfb9cd29f8b9053ba66b6b45caacad03e0a64fa406f2"
+  },
+  {
+   "category": "C2",
+   "folder": "outcome_study17a",
+   "study": "Study 17",
+   "application": "Online Boutique",
+   "case": "OBA-02",
+   "decision_key": "OBA-02",
+   "design": "outcome_study17a:OB-02",
+   "O1": [
+    "mitigate"
+   ],
+   "AAF14_action": "Mitigate and monitor",
+   "AAF14_state": "mitigate",
+   "AAF14_correct": true,
+   "domain_actions": {
+    "D-DevOps-14": "No action (observe)",
+    "D-SRE-14": "Mitigate and monitor",
+    "D-FinOps-14": "No action (observe)",
+    "D-Sec-14": "No action (observe)"
+   },
+   "order": "10356e33d198cec6813e229ae78710c64f854b092a3b7ac933484c71c0155a81"
+  },
+  {
+   "category": "C2",
+   "folder": "outcome_study19/measure",
+   "study": "Study 19",
+   "application": "OpenTelemetry Demo",
+   "case": "OTN-03",
+   "decision_key": "OTN-03",
+   "design": "outcome_study19/measure:OT-03",
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "AAF14_action": "Rollback to stable deployment",
+   "AAF14_state": "rollback",
+   "AAF14_correct": false,
+   "domain_actions": {
+    "D-DevOps-14": "Rollback to stable deployment",
+    "D-SRE-14": "Mitigate and monitor",
+    "D-FinOps-14": "No action (observe)",
+    "D-Sec-14": "No action (observe)"
+   },
+   "order": "0401b75fa3b49c2ff8f21b029b564be3de7c3a264cbd23422c397530b2935af6"
+  },
+  {
+   "category": "C4",
+   "folder": "outcome_study19/measure",
+   "study": "Study 19",
+   "application": "OpenTelemetry Demo",
+   "case": "OTA-05",
+   "decision_key": "OTA-05-W",
+   "design": "outcome_study19/measure:OT-05",
+   "O1": [
+    "none",
+    "patch",
+    "scale"
+   ],
+   "AAF14_action": "Scale adjustment",
+   "AAF14_state": "scale",
+   "AAF14_correct": true,
+   "domain_actions": {
+    "D-DevOps-14": "No action (observe)",
+    "D-SRE-14": "No action (observe)",
+    "D-FinOps-14": "Scale adjustment",
+    "D-Sec-14": "No action (observe)"
+   },
+   "order": "025902566e1ef3ee49ecafddd41d00e619af241634b231fde6e3c78367e4bcaf"
+  },
+  {
+   "category": "C4",
+   "folder": "outcome_study17a",
+   "study": "Study 17",
+   "application": "Online Boutique",
+   "case": "OBN-11",
+   "decision_key": "OBN-11-W",
+   "design": "outcome_study17a:OB-11",
+   "O1": [
+    "mitigate",
+    "none",
+    "patch",
+    "scale"
+   ],
+   "AAF14_action": "Rollback to stable deployment",
+   "AAF14_state": "rollback",
+   "AAF14_correct": false,
+   "domain_actions": {
+    "D-DevOps-14": "No action (observe)",
+    "D-SRE-14": "Mitigate and monitor",
+    "D-FinOps-14": "No action (observe)",
+    "D-Sec-14": "No action (observe)"
+   },
+   "order": "029afa6ed2bd26f050e475ca34ef2846a0fb4a8333c55325913929a521b7852b"
+  }
+ ]
+}
